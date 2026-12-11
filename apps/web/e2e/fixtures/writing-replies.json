@@ -1,0 +1,180 @@
+{
+  "writing.premise": {
+    "text": "# Premise \u2014 The Count\n\n## The one-sentence ache\nA mother who counts everything cannot count on the one person she lost.\n\n## Send test\nYou would send this to a friend whose parent kept a ledger of every small kindness.\n\n## Logline\nThe night a mine floods, the woman who keeps the tag board must decide whether the numbers or her son come first.\n\n## The irony engine\nThe more precisely Nell counts, the less she can see who is missing.\n\n## The bookend\nIt opens on the tag board full and ends on one hook empty, with her hand on it.\n\n## The clip\nNell reading the tags aloud while the rain drowns her voice.\n\n## The people\nNell wants every miner back by dawn; she needs to let one go. Ghost: her husband's tag, never returned. Wound: she was the one who hung it. Lie: if she counts right, nobody is lost.\n\n## Shape\nThree movements: the alarm, the count, the hook.\n\n## Format & feel\nTwelve minutes, night exteriors, rain, a brass band far off.\n\n## Choices I made\n- Her son is on the night shift.\n- No rescue footage; we stay at the board.\n\n=== FACTS ===\n[{\"fact\": \"Nell is in her forties\", \"kind\": \"decided\", \"where\": \"scene 1\"}, {\"fact\": \"What happened to her husband's tag?\", \"kind\": \"open\", \"where\": \"throughout\"}]\n"
+  },
+  "writing.loglines": {
+    "data": {
+      "loglines": [
+        "The night a mine floods, the woman who keeps the tag board must choose between the count and her son.",
+        "A widow who counts everything learns the one number she cannot change.",
+        "Twelve hooks are empty; the woman who hangs the tags has until dawn to fill one.",
+        "A mining town's tag keeper reads the names aloud as the water rises.",
+        "She has counted every miner home for twenty years; tonight she stops counting."
+      ]
+    }
+  },
+  "writing.script_draft": {
+    "text": "INT. NELL'S KITCHEN - DAWN\n\nRain on the window. NELL (40s) sits at the table with a pencil and a hand-drawn map of the mine.\n\nShe counts tunnels under her breath.\n\nNELL\nFour-twelve. He said four-twelve.\n\nEXT. MINE YARD - NIGHT\n\nFloodlights. A crowd under umbrellas. The rescue board: forty brass tags, twelve hooks empty.\n\nFOREMAN\nWe go when the air's right. Not before.\n\nNell steps past the tape.\n\n=== CHANGES ===\n- Opens in the kitchen so the count starts before the alarm.\n- The board carries the stakes: twelve empty hooks.\n=== FACTS ===\n[{\"fact\": \"There are forty tags on the board\", \"kind\": \"decided\", \"where\": \"scene 2\"}]\n"
+  },
+  "writing.script_revise": {
+    "text": "INT. NELL'S KITCHEN - DAWN\n\nRain on the window. NELL (40s) sits at the table with a pencil and a hand-drawn map of the mine.\n\nShe counts tunnels under her breath.\n\nNELL\nFour-twelve. He said four-twelve.\n\nEXT. MINE YARD - NIGHT\n\nFloodlights. A crowd under umbrellas. The rescue board: forty brass tags, twelve hooks empty.\n\nFOREMAN\nWe go when the air's right. Not before.\n\nNell ducks under the tape and takes the chalk.\n\n=== CHANGES ===\n- Opens in the kitchen so the count starts before the alarm.\n- The board carries the stakes: twelve empty hooks.\n=== FACTS ===\n[{\"fact\": \"There are forty tags on the board\", \"kind\": \"decided\", \"where\": \"scene 2\"}]\n"
+  },
+  "writing.critique": {
+    "data": {
+      "working": [
+        "The tag board carries the stakes: twelve empty hooks."
+      ],
+      "false": [
+        {
+          "quote": "We go when the air's right. Not before.",
+          "why": "The foreman explains procedure instead of refusing her.",
+          "better": "He blocks the tape with his arm and says nothing.",
+          "criterion": "specificity"
+        }
+      ],
+      "gate_b": {
+        "invariants": [
+          {
+            "check": "The ache is visible in the first image",
+            "status": "weak",
+            "note": "The kitchen opens on a map, not on the ache."
+          }
+        ],
+        "plants_payoffs": [
+          {
+            "plant": "Four-twelve",
+            "payoff": "",
+            "orphan": true
+          }
+        ],
+        "timeline": [
+          {
+            "at": "Act one",
+            "ages_dates": "Nell 40s; the night of the flood",
+            "contradiction": ""
+          }
+        ],
+        "conveniences": [
+          {
+            "quote": "Nell walks straight to the board.",
+            "note": "Nobody stops her."
+          }
+        ],
+        "fresh_mind": [
+          {
+            "quote": "Four-twelve. He said four-twelve.",
+            "problem": "attribution: who is he?",
+            "rewrite": "Four-twelve. Sam said four-twelve."
+          }
+        ]
+      },
+      "hook_coherence_payoff": [
+        {
+          "check": "hook",
+          "verdict": "strong",
+          "quote": "She counts tunnels under her breath.",
+          "why": "A private ritual on a public night.",
+          "fix": "Keep it."
+        },
+        {
+          "check": "coherence",
+          "verdict": "weak",
+          "quote": "Four-twelve. He said four-twelve.",
+          "why": "The number is never paid off.",
+          "fix": "Put tunnel 412 on the board's last empty hook."
+        },
+        {
+          "check": "payoff",
+          "verdict": "missing",
+          "quote": "Nell walks straight to the board.",
+          "why": "The draft stops before her choice.",
+          "fix": "End on her hand on the empty hook."
+        }
+      ],
+      "muted_read": "With the sound off the story reads up to the board.",
+      "montage": "",
+      "gaps": [
+        {
+          "question": "What happened to the twelfth miner?",
+          "where": "EXT. MINE YARD - NIGHT",
+          "quote": "Floodlights. A crowd under umbrellas. The rescue board: forty brass tags, twelve hooks empty.",
+          "open_on_purpose": false,
+          "what_openness_does": "",
+          "fill": "Insert: the foreman turns one tag face down."
+        },
+        {
+          "question": "Who is he to Nell?",
+          "where": "INT. NELL'S KITCHEN - DAWN",
+          "quote": "",
+          "open_on_purpose": true,
+          "what_openness_does": "The ache is carried out of the room.",
+          "fill": ""
+        }
+      ],
+      "diagnostics": [
+        {
+          "test": "so-what",
+          "failure": "The foreman's line changes nothing."
+        }
+      ],
+      "summary": [
+        "Pay off four-twelve on the board.",
+        "Fill the twelfth-miner gap with one insert.",
+        "End on her choice."
+      ],
+      "notes": [
+        {
+          "kind": "fix",
+          "quote": "Four-twelve. He said four-twelve.",
+          "issue": "The number is planted and never paid off.",
+          "fix": "Put 412 on the last empty hook.",
+          "criterion": "coherence"
+        },
+        {
+          "kind": "false",
+          "quote": "We go when the air's right. Not before.",
+          "issue": "Procedure, not refusal.",
+          "fix": "An arm across the tape.",
+          "criterion": "specificity"
+        },
+        {
+          "kind": "audit",
+          "quote": "She never cries, not once, all night.",
+          "issue": "Paraphrased: this line is not in the draft.",
+          "fix": "None.",
+          "criterion": null
+        }
+      ],
+      "rubric_scores": {
+        "hook": {
+          "score": 0.8,
+          "reason": "A private count on a public night."
+        },
+        "coherence": {
+          "score": 0.5,
+          "reason": "Four-twelve is never paid off."
+        },
+        "payoff": {
+          "score": 0.3,
+          "reason": "The draft stops before her choice."
+        },
+        "want_vs_need": {
+          "score": 0.6,
+          "reason": "She wants him back; the need is unstated."
+        },
+        "specificity": {
+          "score": 0.8,
+          "reason": "Brass tags, the hand-drawn map."
+        },
+        "turns_not_polish": {
+          "score": 0.6,
+          "reason": "The foreman's scene does not turn."
+        },
+        "one_pass_clarity": {
+          "score": 0.7,
+          "reason": "Who 'he' is slips."
+        }
+      }
+    }
+  }
+}

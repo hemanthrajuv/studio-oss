@@ -1,0 +1,17 @@
+# Built-in template. A stage is {kind, name, gate, approver}; gate is the gate's display name
+# ("Gate A", "Sign-off", "Picture lock") or null; approver is {role: <role>} or {user_id: <uuid>}.
+# Checklists are not here: they come from studio/projects/checklists/<kind>.yaml at project creation.
+key: short-film
+name: Short film
+description: A narrative short, from premise to delivery, with gates A to D.
+settings: {}
+stages:
+  - {kind: premise, name: Premise, gate: Gate A, approver: {role: director}}
+  - {kind: script, name: Script, gate: Gate B, approver: {role: director}}
+  - {kind: breakdown, name: Breakdown, gate: Gate C, approver: {role: director}}
+  - {kind: preproduction, name: Pre-production, gate: null, approver: null}
+  - {kind: references, name: References, gate: Gate D, approver: {role: director}}
+  - {kind: generation, name: Generation, gate: null, approver: null}
+  - {kind: review, name: Review, gate: Sign-off, approver: {role: director}}
+  - {kind: edit, name: Edit, gate: Picture lock, approver: {role: director}}
+  - {kind: delivery, name: Delivery, gate: Sign-off, approver: {role: producer}}

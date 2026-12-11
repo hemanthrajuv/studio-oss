@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: CC-BY-4.0
+tests:
+- rule: rubric_weights_sum_to_one
+- rule: rubric_criteria
+  entries:
+  - keyframe-basics
+  keys:
+  - gaze
+  - identity
+  - outfit
+  - prop_count
+  - scale
+- rule: rubric_criteria
+  entries:
+  - take-basics
+  keys:
+  - gaze
+  - identity
+  - morph
+  - outfit
+  - prop_count
+  - scale
+- rule: rubric_criteria
+  entries:
+  - object-scene-basics
+  keys:
+  - clean
+  - colour
+  - count
+  - objects
+  - position
+- rule: linked_source

@@ -1,0 +1,36 @@
+{{/* SPDX-License-Identifier: AGPL-3.0-or-later */}}
+{{/* Migrations run once, before the new version serves. On upgrade this is a pre-upgrade hook: if it fails,
+     `helm upgrade` stops, the old pods keep serving, and the Job's log names the failing migration. On a
+     first install with the bundled database it runs after install (the database is created by the install);
+     the API and workers wait for the schema in an init container either way. */}}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-migrate-{{ .Release.Revision }}
+  labels: {{- include "studio.labels" . | nindent 4 }}
+    app.kubernetes.io/component: migrate
+  annotations:
+    "helm.sh/hook": {{ if .Values.postgres.bundled }}post-install,pre-upgrade{{ else }}pre-install,pre-upgrade{{ end }}
+    "helm.sh/hook-weight": "0"
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  backoffLimit: {{ .Values.migrations.backoffLimit }}
+  activeDeadlineSeconds: {{ .Values.migrations.activeDeadlineSeconds }}
+  template:
+    metadata:
+      labels: {{- include "studio.labels" . | nindent 8 }}
+        app.kubernetes.io/component: migrate
+    spec:
+      restartPolicy: Never
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- include "studio.podSecurity" . | nindent 6 }}
+      containers:
+        - name: migrate
+          image: {{ include "studio.apiImage" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          # the new release's doctor first: a missing required setting stops the upgrade before any migration
+          command: ["sh", "-c", "python -m studio.ops.wait_db --timeout 300 && python -m studio.doctor && alembic upgrade head"]
+          env: {{- include "studio.env" . | nindent 12 }}
+          {{- include "studio.containerSecurity" . | nindent 10 }}

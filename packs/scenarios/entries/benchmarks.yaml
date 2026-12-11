@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Benchmark priors: each model's overall arena Elo, read from the public leaderboard on the date shown.
+# Scenario `general` is the prior for every scenario that has no benchmark of its own for the model.
+# Normalise within one benchmark only (image and video arenas use different anchors).
+entries:
+  - id: bench-t2i-gpt-image-2.5-sunburst
+    kind: benchmark
+    title: GPT Image 2.5 Sunburst (max) on the text-to-image arena
+    scenario: general
+    model: gpt-image-2.5-sunburst
+    benchmark: Artificial Analysis AA-Image-T2I v2.1 (text-to-image arena)
+    metric: Elo (text-to-image, FLUX.2 [dev] = 1000)
+    score: 1226.9
+    date: 2026-12-10
+    note: Listed on the leaderboard as "GPT Image 2.5 Sunburst (max)"; overall score, not specific to a kind of shot.
+    sources:
+      - title: AA-Image-T2I v2.1 Leaderboard - Top AI Image Models | Artificial Analysis
+        url: https://artificialanalysis.ai/text-to-image/arena/leaderboard-text
+        accessed: 2026-12-10
+  - id: bench-t2i-nano-banana-2.1
+    kind: benchmark
+    title: Nano Banana 2.1 on the text-to-image arena
+    scenario: general
+    model: nano-banana-2.1
+    benchmark: Artificial Analysis AA-Image-T2I v2.1 (text-to-image arena)
+    metric: Elo (text-to-image, FLUX.2 [dev] = 1000)
+    score: 1171.41
+    date: 2026-12-10
+    note: Listed on the leaderboard as "Nano Banana 2.1"; overall score, not specific to a kind of shot.
+    sources:
+      - title: AA-Image-T2I v2.1 Leaderboard - Top AI Image Models | Artificial Analysis
+        url: https://artificialanalysis.ai/text-to-image/arena/leaderboard-text
+        accessed: 2026-12-10
+  - id: bench-t2i-qwen-image-2.1
+    kind: benchmark
+    title: Qwen-Image-2.1 on the text-to-image arena
+    scenario: general
+    model: qwen-image-2.1
+    benchmark: Artificial Analysis AA-Image-T2I v2.1 (text-to-image arena)
+    metric: Elo (text-to-image, FLUX.2 [dev] = 1000)
+    score: 1045.92
+    date: 2026-12-10
+    note: Listed on the leaderboard as "Qwen-Image-2.1"; overall score, not specific to a kind of shot.
+    sources:
+      - title: AA-Image-T2I v2.1 Leaderboard - Top AI Image Models | Artificial Analysis
+        url: https://artificialanalysis.ai/text-to-image/arena/leaderboard-text
+        accessed: 2026-12-10
+  - id: bench-t2i-krea2
+    kind: benchmark
+    title: Krea 2 Medium Turbo on the text-to-image arena
+    scenario: general
+    model: krea2
+    benchmark: Artificial Analysis AA-Image-T2I v2.1 (text-to-image arena)
+    metric: Elo (text-to-image, FLUX.2 [dev] = 1000)
+    score: 1018.61
+    date: 2026-12-10
+    note: Listed on the leaderboard as "Krea 2 Medium Turbo"; overall score, not specific to a kind of shot.
+    sources:
+      - title: AA-Image-T2I v2.1 Leaderboard - Top AI Image Models | Artificial Analysis
+        url: https://artificialanalysis.ai/text-to-image/arena/leaderboard-text
+        accessed: 2026-12-10
+  - id: bench-i2v-minimax-h3
+    kind: benchmark
+    title: MiniMax H3 (768p) on the image-to-video arena
+    scenario: general
+    model: minimax-h3
+    benchmark: Artificial Analysis AA-Video-I2V v2.1 (image-to-video arena)
+    metric: Elo (image-to-video, Kling 3.0 1080p (Pro) = 1000)
+    score: 1136.39
+    date: 2026-12-10
+    note: Listed on the leaderboard as "MiniMax H3 (768p)"; overall score, not specific to a kind of shot.
+    sources:
+      - title: AA-Video-I2V v2.1 Leaderboard - Top AI Video Models | Artificial Analysis
+        url: https://artificialanalysis.ai/video/leaderboard/image-to-video
+        accessed: 2026-12-10
+  - id: bench-i2v-wan-3.0
+    kind: benchmark
+    title: Wan 3.0 on the image-to-video arena
+    scenario: general
+    model: wan-3.0
+    benchmark: Artificial Analysis AA-Video-I2V v2.1 (image-to-video arena)
+    metric: Elo (image-to-video, Kling 3.0 1080p (Pro) = 1000)
+    score: 1111.66
+    date: 2026-12-10
+    note: Listed on the leaderboard as "Wan 3.0"; overall score, not specific to a kind of shot.
+    sources:
+      - title: AA-Video-I2V v2.1 Leaderboard - Top AI Video Models | Artificial Analysis
+        url: https://artificialanalysis.ai/video/leaderboard/image-to-video
+        accessed: 2026-12-10

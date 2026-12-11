@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: CC-BY-4.0
+tests:
+- rule: no_brand_names
+- rule: max_words
+  field: phrase
+  max: 20
+- rule: max_words
+  field: why
+  max: 25
+- rule: linked_source

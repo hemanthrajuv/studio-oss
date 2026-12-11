@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: CC-BY-4.0
+id: story-rubric
+version: 1
+name: story-rubric
+title: Story rubric
+licence: CC-BY-4.0
+description: >
+  The criteria a script draft is scored against in every critique: hook, coherence, payoff and the
+  craft tests behind them. Each criterion is scored 0 to 1; the weighted mean must reach the pass mark.
+files:
+  - rubric.yaml
+sources:
+  - Pixar's story rules and the "story spine" (Kenn Adams, "Once upon a time... Every day... Until one day..."), as taught in Pixar in a Box, Khan Academy (2015).
+  - Trey Parker and Matt Stone, "but / therefore" rule, NYU guest lecture (2011).
+  - Robert McKee, Story (1997): scenes turn on a value change; gap between expectation and result.
+  - Lisa Cron, Wired for Story (2012): the reader's need to know what is at stake, from the first line.
+  - Chekhov's gun (letter to A. S. Lazarev-Gruzinsky, 1889) and setup / payoff as described in Blake Snyder, Save the Cat! (2005).
+  - K. M. Weiland, Creating Character Arcs (2016): want vs need, the lie the character believes.

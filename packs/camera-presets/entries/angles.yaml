@@ -1,0 +1,97 @@
+# SPDX-License-Identifier: CC-BY-4.0
+entries:
+- id: angle-eye
+  kind: preset
+  title: Eye level
+  group: angle
+  label: Eye level
+  phrase: camera at the subject's eye level
+  why: 'Neutral: neither above nor below the person, as we meet people in life.'
+  match:
+    angle:
+    - eye
+    - eye level
+    - eye-level
+  sources:
+  - title: 'Camera Angles Explained: The Different Types of Camera Shots in Film (StudioBinder)'
+    url: https://www.studiobinder.com/blog/types-of-camera-shot-angles-in-film/
+    accessed: '2026-12-10'
+  - title: Camera angle - Wikipedia
+    url: https://en.wikipedia.org/wiki/Camera_angle
+    accessed: '2026-12-10'
+- id: angle-low
+  kind: preset
+  title: Low angle
+  group: angle
+  label: Low angle
+  phrase: low angle, camera below eye line looking up
+  why: Makes a person look strong, dominant or threatening.
+  match:
+    angle:
+    - low
+    - low angle
+  sources:
+  - title: Low-angle shot - Wikipedia
+    url: https://en.wikipedia.org/wiki/Low-angle_shot
+    accessed: '2026-12-10'
+  - title: 'Camera Angles Explained: The Different Types of Camera Shots in Film (StudioBinder)'
+    url: https://www.studiobinder.com/blog/types-of-camera-shot-angles-in-film/
+    accessed: '2026-12-10'
+- id: angle-high
+  kind: preset
+  title: High angle
+  group: angle
+  label: High angle
+  phrase: high angle, camera above looking down
+  why: Makes a person look smaller, exposed or powerless.
+  match:
+    angle:
+    - high
+    - high angle
+  sources:
+  - title: High-angle shot - Wikipedia
+    url: https://en.wikipedia.org/wiki/High-angle_shot
+    accessed: '2026-12-10'
+  - title: 'Camera Angles Explained: The Different Types of Camera Shots in Film (StudioBinder)'
+    url: https://www.studiobinder.com/blog/types-of-camera-shot-angles-in-film/
+    accessed: '2026-12-10'
+- id: angle-overhead
+  kind: preset
+  title: Overhead
+  group: angle
+  label: Overhead
+  phrase: overhead view looking straight down
+  why: Maps the space and how small the people are in it; good for patterns and layouts.
+  match:
+    angle:
+    - overhead
+    - top
+    - bird's-eye
+    - birds-eye
+    - top-down
+  sources:
+  - title: Bird's-eye view - Wikipedia
+    url: https://en.wikipedia.org/wiki/Bird%27s-eye_view
+    accessed: '2026-12-10'
+  - title: 'Camera Angles Explained: The Different Types of Camera Shots in Film (StudioBinder)'
+    url: https://www.studiobinder.com/blog/types-of-camera-shot-angles-in-film/
+    accessed: '2026-12-10'
+- id: angle-dutch
+  kind: preset
+  title: Dutch angle
+  group: angle
+  label: Dutch angle
+  phrase: tilted frame with the horizon on a slant
+  why: Unsettles the viewer; use sparingly for unease or disorientation.
+  match:
+    angle:
+    - dutch
+    - canted
+    - tilted
+  sources:
+  - title: Dutch angle - Wikipedia
+    url: https://en.wikipedia.org/wiki/Dutch_angle
+    accessed: '2026-12-10'
+  - title: 'Camera Angles Explained: The Different Types of Camera Shots in Film (StudioBinder)'
+    url: https://www.studiobinder.com/blog/types-of-camera-shot-angles-in-film/
+    accessed: '2026-12-10'

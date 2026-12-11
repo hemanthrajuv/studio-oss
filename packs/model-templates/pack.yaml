@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: CC-BY-4.0
+name: model-templates
+title: Model prompt templates
+version: 1.1.0
+licence: CC-BY-4.0
+description: >
+  Starter prompt templates for keyframes (image models) and takes (image-to-video models). Each template
+  is the frame a generation prompt is built in; the shot plan, chips and locks fill its variables.
+  Written fresh for Studio from the model makers' public prompting guides and our own house lessons.
+maintainers: [Studio]

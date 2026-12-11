@@ -1,0 +1,8 @@
+{
+  "blocking.script": {
+    "data": {
+      "script": "import bpy\nimport math\n\nscene = bpy.context.scene\nscene.render.resolution_x = 960\nscene.render.resolution_y = 540\nscene.render.fps = 24\n\nbpy.ops.mesh.primitive_cylinder_add(radius=0.25, depth=1.7, location=(0.0, 0.0, 0.85))\nmira = bpy.context.active_object\nmira.name = \"Mira\"\n\nbpy.ops.mesh.primitive_cube_add(size=0.5, location=(1.2, 0.4, 0.25))\nlamp = bpy.context.active_object\nlamp.name = \"Lamp\"\n\nbpy.ops.object.camera_add(location=(0.0, -4.0, 1.1), rotation=(math.radians(88), 0.0, 0.0))\ncam = bpy.context.active_object\ncam.data.lens = 35\nscene.camera = cam\n\nscene.render.filepath = \"/out/still.png\"\nbpy.ops.render.render(write_still=True)\n",
+      "notes": "Mira as a capsule at the bus stop, the lamp as a box to her right, camera at eye height on a 35 mm lens."
+    }
+  }
+}

@@ -1,0 +1,14 @@
+key: music-video
+name: Music video
+description: A video cut to a track, from treatment to delivery; no script stage.
+settings: {}
+stages:
+  - {kind: premise, name: Treatment, gate: Gate A, approver: {role: director}}
+  - {kind: music, name: Music, gate: Sign-off, approver: {role: director}}
+  - {kind: breakdown, name: Breakdown, gate: Gate C, approver: {role: director}}
+  - {kind: preproduction, name: Pre-production, gate: null, approver: null}
+  - {kind: references, name: References, gate: Gate D, approver: {role: director}}
+  - {kind: generation, name: Generation, gate: null, approver: null}
+  - {kind: review, name: Review, gate: null, approver: null}
+  - {kind: edit, name: Edit, gate: null, approver: null}
+  - {kind: delivery, name: Delivery, gate: null, approver: null}

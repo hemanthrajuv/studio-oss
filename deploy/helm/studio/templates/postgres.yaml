@@ -1,0 +1,24 @@
+{{/* SPDX-License-Identifier: AGPL-3.0-or-later */}}
+{{- if .Values.postgres.bundled }}
+# A CloudNativePG cluster (https://cloudnative-pg.io); install the operator first. Its `<name>-app` Secret
+# holds the studio role's password. The studio role may create the studio_app role (the migrations do).
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: {{ include "studio.pgCluster" . }}
+  labels: {{- include "studio.labels" . | nindent 4 }}
+spec:
+  instances: {{ .Values.postgres.instances }}
+  imageName: ghcr.io/cloudnative-pg/postgresql:17
+  bootstrap:
+    initdb:
+      database: studio
+      owner: studio
+      postInitSQL:
+        - ALTER ROLE studio WITH CREATEROLE
+  storage:
+    size: {{ .Values.postgres.storage }}
+    {{- with .Values.postgres.storageClass }}
+    storageClass: {{ . }}
+    {{- end }}
+{{- end }}

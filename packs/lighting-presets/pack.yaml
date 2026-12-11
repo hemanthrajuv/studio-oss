@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: CC-BY-4.0
+name: lighting-presets
+title: Lighting presets
+version: 1.0.0
+licence: CC-BY-4.0
+description: 'Preset chips for light: classic portrait setups, key styles, quality of light, times of day and colour.
+  Several light chips may be combined. Written fresh for Studio; every light names where it comes from in the scene.'
+maintainers:
+- Studio

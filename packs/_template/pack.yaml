@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Pack template: copy this folder to packs/<your-pack-name>/, set `name` to the folder name, and replace
+# the example entries. Folders starting with "_" are never installed, so this template stays inert.
+name: template
+title: Pack template
+version: 0.1.0
+licence: CC-BY-4.0
+description: An example pack showing one preset chip and one craft note, each with a cited public source
+  and the tests that keep them honest. Copy it to start your own pack.
+maintainers:
+- Studio

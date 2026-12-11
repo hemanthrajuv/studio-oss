@@ -1,0 +1,26 @@
+{
+  "name": "ace-step-music",
+  "label": "ACE-Step music (local)",
+  "kind": "audio",
+  "operation": "audio.music",
+  "max_refs": 0,
+  "default_gpu_seconds": 30,
+  "defaults": {"seconds": 60},
+  "graph": {
+    "40": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": "ace_step_v1_3.5b.safetensors"}},
+    "14": {"class_type": "TextEncodeAceStepAudio", "inputs": {"tags": "", "lyrics": "[inst]", "lyrics_strength": 0.99, "clip": ["40", 1]}},
+    "44": {"class_type": "ConditioningZeroOut", "inputs": {"conditioning": ["14", 0]}},
+    "17": {"class_type": "EmptyAceStepLatentAudio", "inputs": {"seconds": 60, "batch_size": 1}},
+    "51": {"class_type": "ModelSamplingSD3", "inputs": {"shift": 5.0, "model": ["40", 0]}},
+    "52": {"class_type": "KSampler", "inputs": {"seed": 0, "steps": 50, "cfg": 5.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0, "model": ["51", 0], "positive": ["14", 0], "negative": ["44", 0], "latent_image": ["17", 0]}},
+    "18": {"class_type": "VAEDecodeAudio", "inputs": {"samples": ["52", 0], "vae": ["40", 2]}},
+    "59": {"class_type": "SaveAudioMP3", "inputs": {"filename_prefix": "studio/music", "quality": "V0", "audio": ["18", 0]}}
+  },
+  "bindings": {
+    "prompt": [{"node": "14", "input": "tags"}],
+    "seed": [{"node": "52", "input": "seed"}],
+    "length": [{"node": "17", "input": "seconds", "unit": "seconds"}],
+    "params": {"lyrics": [{"node": "14", "input": "lyrics"}], "steps": [{"node": "52", "input": "steps"}]},
+    "output": {"node": "59", "kind": "audio"}
+  }
+}

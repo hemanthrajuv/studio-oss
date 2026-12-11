@@ -1,0 +1,39 @@
+{
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "url": "https://api.vendor.example/v1/jobs"
+   },
+   "response": {
+    "status": 200,
+    "json": {
+     "id": "job-3"
+    }
+   },
+   "paid": true
+  },
+  {
+   "request": {
+    "method": "POST",
+    "url": "https://api.vendor.example/v1/jobs/job-3/cancel"
+   },
+   "response": {
+    "status": 200,
+    "json": {}
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "https://api.vendor.example/v1/jobs/job-3"
+   },
+   "response": {
+    "status": 200,
+    "json": {
+     "state": "cancelled"
+    }
+   }
+  }
+ ]
+}

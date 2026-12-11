@@ -1,0 +1,37 @@
+{
+  "name": "qwen-image-edit",
+  "label": "Qwen-Image Edit (local, up to 3 references)",
+  "kind": "image",
+  "operation": "image.edit",
+  "max_refs": 3,
+  "default_gpu_seconds": 55,
+  "defaults": {"negative": ""},
+  "graph": {
+    "37": {"class_type": "UNETLoader", "inputs": {"unet_name": "qwen_image_edit_2509_fp8_e4m3fn.safetensors", "weight_dtype": "default"}},
+    "38": {"class_type": "CLIPLoader", "inputs": {"clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors", "type": "qwen_image", "device": "default"}},
+    "39": {"class_type": "VAELoader", "inputs": {"vae_name": "qwen_image_vae.safetensors"}},
+    "66": {"class_type": "ModelSamplingAuraFlow", "inputs": {"shift": 3.0, "model": ["37", 0]}},
+    "78": {"class_type": "LoadImage", "inputs": {"image": "placeholder.png"}},
+    "106": {"class_type": "LoadImage", "inputs": {"image": "placeholder.png"}},
+    "108": {"class_type": "LoadImage", "inputs": {"image": "placeholder.png"}},
+    "93": {"class_type": "ImageScaleToTotalPixels", "inputs": {"upscale_method": "lanczos", "megapixels": 1.0, "image": ["78", 0]}},
+    "88": {"class_type": "VAEEncode", "inputs": {"pixels": ["93", 0], "vae": ["39", 0]}},
+    "111": {"class_type": "TextEncodeQwenImageEditPlus", "inputs": {"prompt": "", "clip": ["38", 0], "vae": ["39", 0], "image1": ["93", 0], "image2": ["106", 0], "image3": ["108", 0]}},
+    "110": {"class_type": "TextEncodeQwenImageEditPlus", "inputs": {"prompt": "", "clip": ["38", 0], "vae": ["39", 0], "image1": ["93", 0], "image2": ["106", 0], "image3": ["108", 0]}},
+    "3": {"class_type": "KSampler", "inputs": {"seed": 0, "steps": 20, "cfg": 2.5, "sampler_name": "euler", "scheduler": "simple", "denoise": 1.0, "model": ["66", 0], "positive": ["111", 0], "negative": ["110", 0], "latent_image": ["88", 0]}},
+    "8": {"class_type": "VAEDecode", "inputs": {"samples": ["3", 0], "vae": ["39", 0]}},
+    "60": {"class_type": "SaveImage", "inputs": {"filename_prefix": "studio/edit", "images": ["8", 0]}}
+  },
+  "bindings": {
+    "prompt": [{"node": "111", "input": "prompt"}],
+    "negative": [{"node": "110", "input": "prompt"}],
+    "seed": [{"node": "3", "input": "seed"}],
+    "references": [
+      {"node": "78", "input": "image"},
+      {"node": "106", "input": "image", "optional": true},
+      {"node": "108", "input": "image", "optional": true}
+    ],
+    "params": {"steps": [{"node": "3", "input": "steps"}]},
+    "output": {"node": "60", "kind": "image"}
+  }
+}

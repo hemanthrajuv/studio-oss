@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Self-hosting: the production Compose stack, the Helm chart and backup/restore, each run from images built
+# here. The same scripts run by hand (docs/self-hosting/). Nothing is pushed or published.
+name: self-hosting
+
+on:
+  pull_request:
+    paths: ["deploy/**", "apps/**", "packages/**", ".github/workflows/self-hosting.yml"]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  PREFIX: studio-ci
+
+jobs:
+  images:
+    name: Build images
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build api, web and blender-sandbox images, and the two upgrade test releases
+        run: |
+          docker build -q -f apps/api/Dockerfile -t $PREFIX/studio-api:ci .
+          docker build -q -t $PREFIX/studio-web:ci apps/web
+          docker build --progress=plain -f apps/blender-sandbox/Dockerfile -t $PREFIX/studio-blender-sandbox:ci .
+          deploy/scripts/make-upgrade-images.sh $PREFIX ci
+          docker save $(docker images --format '{{.Repository}}:{{.Tag}}' "$PREFIX/*") | gzip -1 > images.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: images
+          path: images.tar.gz
+          retention-days: 1
+
+  compose:
+    name: Compose stack up from images, upgrade, failed upgrade
+    needs: images
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: images}
+      - run: gunzip -c images.tar.gz | docker load -q
+      - name: Sign-up page loads, /api/ready is ready; upgrade migrates once; a failed migration leaves the old API serving
+        run: UPGRADE_TO=ci-next FAILING_TO=ci-broken deploy/scripts/smoke-compose.sh $PREFIX ci
+
+  backup:
+    name: Backup, wipe, restore
+    needs: images
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: images}
+      - run: gunzip -c images.tar.gz | docker load -q
+      - name: Restored install has the seeded project and a working media URL
+        run: deploy/scripts/smoke-backup.sh $PREFIX ci
+
+  helm:
+    name: Helm chart on kind
+    needs: images
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      # kind copies every image into its node, so the runner needs room for a second set of them
+      - name: Free disk space (preinstalled toolchains this job does not use)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h / | tail -1
+      - uses: actions/download-artifact@v4
+        with: {name: images}
+      - run: gunzip -c images.tar.gz | docker load -q && rm images.tar.gz
+      - name: Install kind and helm
+        run: |
+          mkdir -p "$HOME/bin" && cd "$HOME/bin"
+          curl -fsSLo kind https://kind.sigs.k8s.io/dl/v0.31.0/kind-linux-amd64 && chmod +x kind
+          curl -fsSL https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz | tar -xz --strip-components=1 linux-amd64/helm
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+      - name: helm lint (default values and every option on)
+        run: |
+          helm lint deploy/helm/studio --set existingSecret=s --set publicUrl=https://x.example --set ingress.host=x.example
+          helm lint deploy/helm/studio --set existingSecret=s --set publicUrl=https://x.example --set ingress.host=x.example \
+            --set postgres.bundled=true --set objects.backend=local --set blenderSandbox.enabled=true
+      - name: Installs and becomes ready; upgrades across a new migration; a failed migration leaves the old version serving
+        run: deploy/scripts/smoke-helm.sh $PREFIX ci ci-next ci-broken

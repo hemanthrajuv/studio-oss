@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: CC-BY-4.0
+id: story-rubric
+kind: rubric
+title: Story rubric
+sources:
+  - Lisa Cron, Wired for Story (2012)
+  - Trey Parker and Matt Stone, "but / therefore" rule, NYU guest lecture (2011)
+  - Robert McKee, Story (1997)
+  - Blake Snyder, Save the Cat! (2005)
+  - K. M. Weiland, Creating Character Arcs (2016)
+version: 1
+pass_mark: 0.70
+scale: "0 to 1 per criterion; 1 = a cold viewer would not notice a problem here"
+criteria:
+  - id: hook
+    name: Hook
+    question: Do the first ten seconds make a specific promise a viewer wants kept?
+    guidance: >
+      Look at the opening image and first line only. A hook is a question, an irony or an ache the
+      viewer can name, set by something on screen, not by a title card or explanation.
+    weight: 1.5
+    source: Lisa Cron, Wired for Story (2012), ch. 1
+  - id: coherence
+    name: Coherence
+    question: Does every event cause the next, so the story can be told with "but" and "therefore"?
+    guidance: >
+      Retell the draft beat by beat. Every "and then" is a weak link; every plant needs a payoff and
+      every payoff a plant; ages, dates and who-knows-what-when never contradict.
+    weight: 1.5
+    source: Trey Parker and Matt Stone, NYU lecture (2011); Chekhov's gun
+  - id: payoff
+    name: Payoff
+    question: Does the ending land on a visible choice and a final image that the opening set up?
+    guidance: >
+      The last image should answer or transform the first (the bookend). The decisive moment is a
+      choice the character makes on screen, not something that happens to them or is told.
+    weight: 1.5
+    source: Blake Snyder, Save the Cat! (2005), opening and final image
+  - id: want_vs_need
+    name: Want vs need
+    question: Can a viewer tell what the lead wants, and feel the different thing they need?
+    guidance: >
+      The want drives the scenes; the need is what the ending gives or denies. The wound behind the
+      need stays off screen but shapes every choice.
+    weight: 1.0
+    source: K. M. Weiland, Creating Character Arcs (2016)
+  - id: specificity
+    name: Specificity
+    question: Are the people, places and objects particular enough that only this film could have them?
+    guidance: >
+      Generic lines ("I miss you", a rainy window) score low. Particular names, props, habits and
+      places score high. Restraint over melodrama; ordinary wounds, not tragedies.
+    weight: 1.0
+    source: House rules (studio system brief); Robert McKee, Story (1997), on cliché
+  - id: turns_not_polish
+    name: Turns, not polish
+    question: Does each scene turn a value, so something is different at its end?
+    guidance: >
+      A scene that ends where it began is cut or merged. Conveniences (the story bending because the
+      writer needed it to) are turned into shown choices.
+    weight: 1.0
+    source: Robert McKee, Story (1997), the scene as a value change
+  - id: one_pass_clarity
+    name: One-pass clarity
+    question: Would a tired viewer get every line, every name and every "he" or "she" in one pass?
+    guidance: >
+      Read as a cold viewer who knows only what the film has shown. Unclear attribution, unexplained
+      names and unintended gaps lower the score; questions kept open on purpose do not.
+    weight: 1.0
+    source: House rules (studio system brief), Fresh-Mind Audit (FILM_HARNESS Gate B)

@@ -1,0 +1,25 @@
+# Licence facts Studio ships for known models. A company's own entries (Settings → Models, kept in
+# model_licences) replace these field by field. `match` is a model id or a glob over model ids.
+# Sources: the prototype's model notes (prototype/server/registry.py) and each model's licence page.
+- match: "comfyui:qwen-image*"
+  research_only: true
+  commercial_use: false
+  credit_line: "Images made with Qwen-Image (Alibaba Qwen team)."
+  source_url: "https://huggingface.co/Qwen/Qwen-Image"
+  checked_at: 2026-12-10
+  note: "Research licence: non-commercial use, drafts only."
+- match: "*:minimax-h3"
+  commercial_use: true
+  barred_territories: [US, EU, UK, KR]
+  credit_line: "Video made with MiniMax H3."
+  source_url: "https://www.minimax.io/"
+  checked_at: 2026-12-10
+  note: "Use and display of outputs barred in the US, EU, UK and South Korea."
+- match: "comfyui:wan-i2v"
+  commercial_use: true
+  credit_line: "Video made with Wan (Alibaba Wan team)."
+  source_url: "https://huggingface.co/Wan-AI"
+  checked_at: 2026-12-10
+- match: "mock:*"
+  commercial_use: true
+  note: "Test provider."

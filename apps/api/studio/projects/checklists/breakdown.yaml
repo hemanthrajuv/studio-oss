@@ -1,0 +1,8 @@
+# Gate C (breakdown). Ported word for word from prototype/server/films.py GATES["breakdown"].
+# Shipped by preproduction-and-references.
+checks:
+  - "Every beat has Shown / Said / Music / Conveys / Moves forward"
+  - Iconic frame named for every beat
+  - "Budgets audited with counts (runtime, faces, VO share, thesis lines)"
+  - "Image-first audit: every VO line the image already says is cut"
+  - Music licensing decided (soundalike originals planned)

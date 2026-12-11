@@ -1,0 +1,6 @@
+{"type":"system","subtype":"init","cwd":"/tmp/studio-writing-engine","session_id":"9a2d","tools":[],"model":"claude-opus-5-5"}
+{"type":"stream_event","event":{"type":"content_block_start","index":0,"content_block":{"type":"tool_use","id":"toolu_01","name":"StructuredOutput","input":{}}},"session_id":"9a2d"}
+{"type":"stream_event","event":{"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"{\"shots\": [{\"n\": 1, "}},"session_id":"9a2d"}
+{"type":"stream_event","event":{"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"\"size\": \"wide\"}]}"}},"session_id":"9a2d"}
+{"type":"stream_event","event":{"type":"content_block_stop","index":0},"session_id":"9a2d"}
+{"type":"result","subtype":"success","is_error":false,"result":"","session_id":"9a2d","total_cost_usd":0.0031,"structured_output":{"shots":[{"n":1,"size":"wide"}]}}

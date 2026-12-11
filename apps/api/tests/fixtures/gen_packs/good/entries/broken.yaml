@@ -1,0 +1,24 @@
+entries:
+- id: angle-no-source
+  kind: preset
+  title: Low angle
+  group: angle
+  label: Low angle
+  phrase: low angle looking up
+  why: Power.
+- id: angle-no-phrase
+  kind: preset
+  title: High angle
+  group: angle
+  label: High angle
+  why: Smallness.
+  sources: [{title: High-angle shot, url: "https://en.wikipedia.org/wiki/High-angle_shot"}]
+- id: angle-eye
+  kind: preset
+  title: Eye level
+  group: angle
+  label: Eye level
+  phrase: eye-level camera
+  why: Neutral.
+  match: {angle: [eye level, eye-level]}
+  sources: [{title: Eye-level shot, url: "https://en.wikipedia.org/wiki/Eye-level_shot"}]

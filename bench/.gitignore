@@ -1,0 +1,3 @@
+# Generated pictures stay out of git; items.jsonl, summary.json and method.md are what gets published.
+results/*/images/
+results/*/work/

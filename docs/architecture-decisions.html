@@ -1,0 +1,533 @@
+<title>Studio Architecture Record</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* Layout: an engineering record — fixed index rail on wide screens, one reading column, decision cards with status chips. Palette borrows a clapperboard: slate neutrals, chalk white, one tungsten-amber accent. */
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --ink:#1b2226; --muted:#5b666c; --line:#d9dedb;
+  --accent:#b8650e; --accent-soft:#fbefe1; --code-bg:#eef1ee;
+  --ok:#2f7a4b; --ok-soft:#e3f2e8; --warn:#9a6a00; --warn-soft:#fbf1d6; --open:#a8361f; --open-soft:#f9e4df; --built:#2b5f8f; --built-soft:#e1ecf6;
+  --display:"Fraunces",Georgia,serif; --sans:"Instrument Sans",system-ui,-apple-system,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14191c; --surface:#1b2226; --ink:#e7ebe8; --muted:#9aa6ab; --line:#2c363b;
+  --accent:#f0a04b; --accent-soft:#3a2a17; --code-bg:#20292d;
+  --ok:#6cc391; --ok-soft:#1d3326; --warn:#e3b84d; --warn-soft:#352c14; --open:#f08a72; --open-soft:#3a201a; --built:#7fb2e3; --built-soft:#18293a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14191c; --surface:#1b2226; --ink:#e7ebe8; --muted:#9aa6ab; --line:#2c363b;
+  --accent:#f0a04b; --accent-soft:#3a2a17; --code-bg:#20292d;
+  --ok:#6cc391; --ok-soft:#1d3326; --warn:#e3b84d; --warn-soft:#352c14; --open:#f08a72; --open-soft:#3a201a; --built:#7fb2e3; --built-soft:#18293a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.62 var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:3rem}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}nav.rail{display:none}}
+nav.rail{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;padding-top:2.5rem;max-height:100vh;overflow:auto;font-size:.82rem}
+nav.rail a{display:block;color:var(--muted);text-decoration:none;padding:.18rem 0 .18rem .7rem;border-left:2px solid var(--line)}
+nav.rail a:hover,nav.rail a:focus-visible{color:var(--ink);border-left-color:var(--accent);outline:none}
+nav.rail .grp{font:500 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:1.2rem 0 .5rem}
+main{min-width:0;padding-top:2.5rem}
+header.top{border-bottom:1px solid var(--line);padding-bottom:1.8rem;margin-bottom:2rem}
+.slate{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font:500 .75rem/1.4 var(--mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.slate b{color:var(--ink);font-weight:500}
+h1{font:600 clamp(2.1rem,5vw,3.2rem)/1.05 var(--display);letter-spacing:-.01em;margin:.9rem 0 .8rem;text-wrap:balance}
+h2{font:600 1.6rem/1.2 var(--display);margin:3.2rem 0 .9rem;text-wrap:balance;scroll-margin-top:1rem}
+h3{font:600 1.08rem/1.3 var(--sans);margin:1.6rem 0 .5rem}
+p,li{max-width:70ch}
+.lede{font-size:1.12rem;color:var(--muted);max-width:68ch}
+a{color:var(--accent)}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{background:var(--code-bg);padding:.08em .35em;border-radius:4px}
+pre.code{background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:1rem 1.1rem;overflow-x:auto;font:13px/1.55 var(--mono);margin:1rem 0}
+.legend{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0 0}
+.chip{display:inline-flex;align-items:center;gap:.35rem;font:500 .7rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:.35rem .55rem;border-radius:999px;white-space:nowrap}
+.chip::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:currentColor}
+.decided{color:var(--ok);background:var(--ok-soft)} .proposed{color:var(--warn);background:var(--warn-soft)} .open{color:var(--open);background:var(--open-soft)} .built{color:var(--built);background:var(--built-soft)}
+.tbl{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:.6rem .8rem;border-bottom:1px solid var(--line)}
+th{font:500 .72rem/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--code-bg)}
+tr:last-child td{border-bottom:0}
+td a{text-decoration:none}
+.adr{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.3rem 1.4rem 1.1rem;margin:1.4rem 0;scroll-margin-top:1rem}
+.adr-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem;margin-bottom:.4rem}
+.adr-id{font:500 .78rem var(--mono);color:var(--accent)}
+.adr h3{margin:0;font-size:1.18rem;flex:1 1 20rem}
+.adr dl{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.55rem 1.2rem;margin:.9rem 0 0}
+@media (max-width:600px){.adr dl{grid-template-columns:minmax(0,1fr)}.adr dt{margin-top:.4rem}}
+.adr dt{font:500 .72rem/1.9 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.adr dd{margin:0;min-width:0}
+.adr dd ul{margin:.1rem 0;padding-left:1.1rem}
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0}
+.callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:.8rem 1rem;border-radius:0 6px 6px 0;margin:1.2rem 0;max-width:75ch}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin:1rem 0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem 1.1rem;min-width:0}
+.panel h4{margin:0 0 .4rem;font:600 .95rem var(--sans)}
+.panel p,.panel ul{font-size:.92rem;margin:.3rem 0}
+.panel ul{padding-left:1.1rem}
+footer{margin-top:4rem;border-top:1px solid var(--line);padding-top:1rem;color:var(--muted);font-size:.85rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+
+<div class="wrap">
+<nav class="rail" aria-label="Contents">
+  <div class="grp">Record</div>
+  <a href="#summary">Summary</a>
+  <a href="#context">Where we start</a>
+  <a href="#scope">Product scope</a>
+  <a href="#system">System overview</a>
+  <div class="grp">Decisions</div>
+  <a href="#index">Decision index</a>
+  <a href="#adr-001">001 Prototype → template</a>
+  <a href="#adr-002">002 Stack</a>
+  <a href="#adr-003">003 Workflow engine</a>
+  <a href="#adr-004">004 Tenancy &amp; roles</a>
+  <a href="#adr-005">005 Storage adapters</a>
+  <a href="#adr-006">006 Asset &amp; tag library</a>
+  <a href="#adr-007">007 Lineage &amp; feedback</a>
+  <a href="#adr-008">008 Render workers</a>
+  <a href="#adr-009">009 Prompt versions</a>
+  <a href="#adr-010">010 Evals</a>
+  <a href="#adr-011">011 Observability</a>
+  <a href="#adr-012">012 Deployment</a>
+  <a href="#adr-013">013 Monorepo &amp; CI</a>
+  <a href="#adr-014">014 Auth</a>
+  <a href="#adr-015">015 Payments</a>
+  <a href="#adr-016">016 Licence &amp; business</a>
+  <a href="#adr-017">017 Video editor</a>
+  <a href="#adr-018">018 Build process</a>
+  <div class="grp">Cross-cutting</div>
+  <a href="#testing">Testing strategy</a>
+  <a href="#margin">Unit economics</a>
+  <a href="#security">Security posture</a>
+  <a href="#open">Open questions</a>
+</nav>
+
+<main>
+<header class="top">
+  <div class="slate"><span>Project <b>Studio</b></span><span>Doc <b>Architecture record</b></span><span>Rev <b>1</b></span><span>Date <b>2026-11-30</b></span><span>Status <b>For review — nothing built until approved</b></span></div>
+  <h1>Studio: from one filmmaker's tool to a multi-tenant film studio platform</h1>
+  <p class="lede">Every decision made in this conversation, with the context, the alternatives we weighed, and what each choice costs. Status chips say plainly whether you decided it, I proposed it, it is already built, or it is still open.</p>
+  <div class="legend">
+    <span class="chip decided">Decided by you</span>
+    <span class="chip proposed">Proposed by me</span>
+    <span class="chip built">Built &amp; tested</span>
+    <span class="chip open">Open — needs your call</span>
+  </div>
+</header>
+
+<section id="summary">
+<h2>Summary</h2>
+<p>Studio becomes an open-source, self-hostable platform that creative studios use to run AI film and ad production as <strong>repeatable, governed workflows</strong>, with a paid hosted version as the business. Three product pillars sit on one platform:</p>
+<div class="grid2">
+  <div class="panel"><h4>1 · Organisations &amp; workflows</h4><p>Company → organisations → projects, members with pre-production and production roles. Admins own workflow templates, custom prompts, model routing. Today's film pipeline ships as the default template.</p></div>
+  <div class="panel"><h4>2 · Assets &amp; the look library</h4><p>Global and project assets, found by tag. Camera, lens, look, lighting pickers that add tested prompt fragments. Server-side Blender + LLM workflows for 3D renders.</p></div>
+  <div class="panel"><h4>3 · Wasted-generation research</h4><p>Reject a generation, say why, and the record links everything that made it: prompt (original + enhanced), tags, model, workflow step, iterations. An LLM proposes workflow fixes.</p></div>
+</div>
+<p>The engine: <strong>Python (FastAPI) + Next.js</strong>, workflows compiled to <strong>LangGraph</strong> graphs that run reviewed or autonomous (draft) mode, Postgres with row-level tenant isolation, an S3-shaped object store, and a <strong>k3s + Helm</strong> deployment observed through OpenTelemetry into Prometheus, Loki, Tempo and Grafana.</p>
+</section>
+
+<section id="context">
+<h2>Where we start</h2>
+<p>The cloned repo (the prototype repository, Apache-2.0 at the time, 3 commits) is a working proof of concept, ~3,700 lines:</p>
+<div class="tbl"><table>
+<tr><th>Part</th><th>What it does</th><th>Fate</th></tr>
+<tr><td><code>server/serve.py</code></td><td>stdlib <code>ThreadingHTTPServer</code>, JSON API, SSE job streams</td><td>Replaced by FastAPI</td></tr>
+<tr><td><code>server/films.py</code></td><td>Film folders, <code>film.json</code> index, append-only versions, approvals, staleness ("Needs a look")</td><td>Semantics kept, moved to Postgres + object store</td></tr>
+<tr><td><code>server/briefs.py</code></td><td>The craft: stage prompts, loads skills + house lessons into system prompts</td><td>Becomes versioned prompt records on workflow steps</td></tr>
+<tr><td><code>server/engine.py</code></td><td>Runs headless <code>claude -p</code>, parses stream-json, tracks cost</td><td>Becomes an LLM provider behind the workflow runtime</td></tr>
+<tr><td><code>server/registry.py</code></td><td>Model catalog, draft/final tiers</td><td>Becomes per-org model routing</td></tr>
+<tr><td><code>server/storage/</code></td><td>DB + object-store adapters, migrations, 11 contract tests (added today)</td><td>Ported as-is into the new backend</td></tr>
+<tr><td><code>web/</code></td><td>Preact + htm, no build step</td><td>Reference for UX; rebuilt in Next.js</td></tr>
+<tr><td><code>craft/house-lessons.md</code></td><td>~30 rules from rejected outputs (added today)</td><td>Seeds the default template's prompts</td></tr>
+</table></div>
+<p>Two files the briefs expect are missing on disk: <code>FILM_HARNESS.md</code> and <code>ai_filmmaking/STORY_STAGE_CHECKS.md</code>. The prototype silently runs without them. The default template must carry its own gate checklists so nothing depends on files outside the repo.</p>
+</section>
+
+<section id="scope">
+<h2>Product scope</h2>
+<h3>Who uses it</h3>
+<div class="tbl"><table>
+<tr><th>Role</th><th>Scope</th><th>Can</th></tr>
+<tr><td>Company owner</td><td>Tenant</td><td>Billing, create organisations, SSO, all admin</td></tr>
+<tr><td>Org admin</td><td>Organisation</td><td>Members, workflow templates, prompts, model routing, global assets, budgets</td></tr>
+<tr><td>Producer</td><td>Project</td><td>Create projects, pick workflow, assign people, approve any gate</td></tr>
+<tr><td>Pre-production (writer, designer, art)</td><td>Project</td><td>Work and approve gates tagged pre-production</td></tr>
+<tr><td>Production (generation, edit, sound)</td><td>Project</td><td>Work and approve gates tagged production; spend credits within budget</td></tr>
+<tr><td>Reviewer / client</td><td>Project</td><td>Read, comment, approve final gates only</td></tr>
+</table></div>
+<h3>Non-goals for v1</h3>
+<ul>
+<li>A full desktop-class NLE. We own a timeline format and embed a permissive editor (ADR-017).</li>
+<li>Training models. We route to models; we don't host training.</li>
+<li>Real-time multi-cursor editing of scripts. Versions + comments first.</li>
+</ul>
+<h3>Anti-goals — failure even if it works</h3>
+<ul>
+<li>One tenant ever seeing another tenant's prompt, asset or generation.</li>
+<li>A hosted plan where a heavy user costs more than they pay (generation bundled into seats).</li>
+<li>Silent rewrites: anything regenerated without a person or a recorded draft-mode run deciding it.</li>
+</ul>
+</section>
+
+<section id="system">
+<h2>System overview</h2>
+<div class="diagram"><pre class="mermaid">
+flowchart LR
+  subgraph Client
+    W[Next.js web app]
+    E[Timeline editor<br/>Omniclip, embedded]
+  end
+  subgraph API["API pods (FastAPI)"]
+    A[REST + SSE]
+    AU[Auth / RBAC]
+    WF[Workflow service]
+  end
+  subgraph Workers["Worker pods"]
+    LG[LangGraph runtime<br/>reviewed + draft mode]
+    GEN[Generation lanes<br/>Kie · Higgsfield · fal · ComfyUI]
+    BL[Blender + LLM<br/>3D render jobs]
+    FF[ffmpeg timeline render]
+  end
+  subgraph Data
+    PG[(Postgres<br/>RLS per tenant)]
+    OS[(Object store<br/>MinIO / S3 / R2)]
+  end
+  subgraph Obs["Observability"]
+    OT[OTel collector]
+    PR[Prometheus]
+    LK[Loki]
+    TP[Tempo]
+    GF[Grafana]
+    PX[Phoenix<br/>LLM traces · evals]
+    GT[GlitchTip<br/>errors]
+  end
+  W --> A
+  E --> A
+  A --> AU --> PG
+  A --> WF --> PG
+  WF -- enqueue --> LG
+  LG --> GEN
+  LG --> BL
+  LG --> FF
+  LG --> PG
+  GEN --> OS
+  BL --> OS
+  FF --> OS
+  W -. signed / same-origin URLs .-> OS
+  A & LG & GEN & BL --> OT
+  OT --> PR & LK & TP & PX
+  PR & LK & TP --> GF
+  A & W --> GT
+</pre></div>
+</section>
+
+<section id="index">
+<h2>Decision index</h2>
+<div class="tbl"><table>
+<tr><th>ADR</th><th>Decision</th><th>Status</th></tr>
+<tr><td><a href="#adr-001">001</a></td><td>Rebuild; today's pipeline becomes the default, clonable workflow template</td><td><span class="chip decided">Decided</span></td></tr>
+<tr><td><a href="#adr-002">002</a></td><td>Python FastAPI backend + Next.js frontend in one monorepo</td><td><span class="chip proposed">Proposed</span></td></tr>
+<tr><td><a href="#adr-003">003</a></td><td>Workflows are data, compiled to LangGraph; reviewed and draft modes</td><td><span class="chip decided">Decided</span></td></tr>
+<tr><td><a href="#adr-004">004</a></td><td>Shared Postgres, tenant column + row-level security; company → org → project</td><td><span class="chip proposed">Proposed</span></td></tr>
+<tr><td><a href="#adr-005">005</a></td><td>Pluggable SQL + S3-shaped object store, chosen by config</td><td><span class="chip built">Built</span></td></tr>
+<tr><td><a href="#adr-006">006</a></td><td>Tagged asset library with prompt-fragment presets (camera, lens, look…)</td><td><span class="chip decided">Decided</span></td></tr>
+<tr><td><a href="#adr-007">007</a></td><td>Every generation carries full lineage; rejections become research data</td><td><span class="chip decided">Decided</span></td></tr>
+<tr><td><a href="#adr-008">008</a></td><td>Postgres-backed job queue; GPU/Blender workers as separate pools</td><td><span class="chip proposed">Proposed</span></td></tr>
+<tr><td><a href="#adr-009">009</a></td><td>Prompt versioning in our own database, not a separate tool</td><td><span class="chip proposed">Proposed</span></td></tr>
+<tr><td><a href="#adr-010">010</a></td><td>Evals: promptfoo + DeepEval in CI, LLM judges online</td><td><span class="chip decided">Decided</span></td></tr>
+<tr><td><a href="#adr-011">011</a></td><td>OTel → Prometheus/Loki/Tempo/Grafana; Phoenix; GlitchTip; rrweb</td><td><span class="chip proposed">Proposed</span></td></tr>
+<tr><td><a href="#adr-012">012</a></td><td>k3s + Helm umbrella chart</td><td><span class="chip decided">Decided</span></td></tr>
+<tr><td><a href="#adr-013">013</a></td><td>Package-scoped CI on commit; nightly integration only on days with commits</td><td><span class="chip decided">Decided</span></td></tr>
+<tr><td><a href="#adr-014">014</a></td><td>Authentication provider</td><td><span class="chip open">Open</span></td></tr>
+<tr><td><a href="#adr-015">015</a></td><td>Stripe: seats + metered generation credits; BYO provider keys</td><td><span class="chip proposed">Proposed</span></td></tr>
+<tr><td><a href="#adr-016">016</a></td><td>AGPL-3.0 core + commercial <code>ee/</code>; hosted SaaS is the business</td><td><span class="chip open">Open</span></td></tr>
+<tr><td><a href="#adr-017">017</a></td><td>Own timeline JSON + ffmpeg renderer; Omniclip as embedded UI</td><td><span class="chip proposed">Proposed</span></td></tr>
+<tr><td><a href="#adr-018">018</a></td><td>Parallel build in Herdr sessions, one per package, after the plan</td><td><span class="chip decided">Decided</span></td></tr>
+</table></div>
+</section>
+
+<section id="decisions">
+<h2>Decisions</h2>
+
+<article class="adr" id="adr-001">
+  <div class="adr-head"><span class="adr-id">ADR-001</span><h3>Rebuild; the prototype becomes the default workflow template</h3><span class="chip decided">Decided</span></div>
+  <dl>
+    <dt>Context</dt><dd>The README calls the UI a sketch to be rebuilt on standard frameworks. The stdlib server, folders-as-database and no auth cannot carry multiple tenants.</dd>
+    <dt>Decision</dt><dd>Rebuild. Premise → Script → Breakdown → Pre-production → References → Generation, with its gates and craft prompts, ships as the built-in template <code>film.short.v1</code>. Admins clone it or build new ones from scratch with an AI copilot.</dd>
+    <dt>Consequences</dt><dd><ul><li>The craft in <code>briefs.py</code> has to be lifted into data: prompts, skill bundles and gate checklists per step.</li><li>Migration tool imports existing film folders into projects on the default template.</li></ul></dd>
+  </dl>
+</article>
+
+<article class="adr" id="adr-002">
+  <div class="adr-head"><span class="adr-id">ADR-002</span><h3>Python FastAPI backend, Next.js frontend, one monorepo</h3><span class="chip proposed">Proposed</span></div>
+  <dl>
+    <dt>Context</dt><dd>Everything heavy is already Python: Blender scripting, ComfyUI, the briefs, the Claude runner, the storage layer. LangGraph, DeepEval and Inspect are Python-first.</dd>
+    <dt>Decision</dt><dd>FastAPI + SQLAlchemy 2 + Alembic + Pydantic on the backend; Next.js (App Router) + TypeScript on the frontend; OpenAPI-generated TS client so the contract is typed end to end.</dd>
+    <dt>Rejected</dt><dd><ul><li><strong>All-TypeScript</strong>: still needs Python for Blender/ComfyUI, so two languages anyway, plus a rewrite of the craft code.</li><li><strong>Grow the prototype</strong>: no auth, no tenancy, no build tooling.</li></ul></dd>
+    <dt>Consequences</dt><dd>Two toolchains (uv + pnpm). The OpenAPI client keeps them honest; a contract test fails CI when they drift.</dd>
+  </dl>
+</article>
+
+<article class="adr" id="adr-003">
+  <div class="adr-head"><span class="adr-id">ADR-003</span><h3>Workflows are versioned data compiled to LangGraph graphs</h3><span class="chip decided">Decided</span></div>
+  <dl>
+    <dt>Context</dt><dd>You want admins to define workflows, AI to draft them, and draft runs with no human review steps.</dd>
+    <dt>Decision</dt><dd>A workflow template is a versioned JSON document: steps, edges, and per step a prompt version, skill bundle, model route, tool permissions, gate checklist and approver roles. At run time it compiles to a LangGraph <code>StateGraph</code>; state is checkpointed in Postgres. Projects pin the template version they started on.</dd>
+    <dt>Two modes</dt><dd><ul><li><strong>Reviewed</strong>: each gate is an <code>interrupt()</code> waiting for a member with an approver role.</li><li><strong>Draft</strong>: each gate becomes a judge node that scores the output against the gate checklist; below threshold it loops to a revise node, capped at N rounds and a credit budget, then continues. A draft run can be promoted to reviewed at any checkpoint.</li></ul></dd>
+    <dt>Copilot</dt><dd>"Describe a workflow" → the copilot emits template JSON validated against the schema, shown as a diff before saving.</dd>
+  </dl>
+<pre class="code">{
+  "id": "film.short", "version": 1,
+  "steps": [
+    {"key": "premise", "kind": "write", "prompt": "prm_premise@7",
+     "skills": ["storycraft", "hooks-retention"], "model": "route:writing.premise",
+     "gate": {"checklist": "chk_premise@2", "approvers": ["producer", "preprod"],
+              "draft_judge": {"model": "route:judge", "pass": 0.8, "max_rounds": 3}}},
+    {"key": "script", "kind": "write_loop", "after": ["premise"], "...": "..."}
+  ]
+}</pre>
+</article>
+
+<article class="adr" id="adr-004">
+  <div class="adr-head"><span class="adr-id">ADR-004</span><h3>Shared Postgres with row-level security; company → organisation → project</h3><span class="chip proposed">Proposed</span></div>
+  <dl>
+    <dt>Context</dt><dd>One company can run several organisations (e.g. agency + in-house brand team). Isolation failures are the worst possible bug.</dd>
+    <dt>Decision</dt><dd>Every tenant-owned table carries <code>tenant_id</code> and <code>org_id</code>. Postgres RLS policies filter on <code>current_setting('app.tenant_id')</code>, set per transaction by the API. The app role has no <code>BYPASSRLS</code>. Object keys are prefixed <code>t/&lt;tenant&gt;/o/&lt;org&gt;/…</code>.</dd>
+    <dt>Rejected</dt><dd><ul><li>Database per tenant: strong isolation, heavy ops at 1,000 users. Kept as an <code>ee</code> option for enterprise.</li><li>Schema per tenant: migrations multiply.</li></ul></dd>
+    <dt>Roles</dt><dd>RBAC with scoped grants (tenant / org / project) and role tags <code>preprod</code> / <code>prod</code> that gates reference. Permission checks are one policy function, tested as a matrix.</dd>
+  </dl>
+<pre class="code">ALTER TABLE generations ENABLE ROW LEVEL SECURITY;
+CREATE POLICY tenant_isolation ON generations
+  USING (tenant_id = current_setting('app.tenant_id')::uuid);</pre>
+</article>
+
+<article class="adr" id="adr-005">
+  <div class="adr-head"><span class="adr-id">ADR-005</span><h3>Pluggable SQL and S3-shaped object storage, chosen by config</h3><span class="chip built">Built</span></div>
+  <dl>
+    <dt>Built today</dt><dd><code>server/storage/</code>: <code>Database</code> interface (SQLite built in; Postgres and MySQL adapters by URL scheme), <code>ObjectStore</code> interface (local folder or S3/R2/MinIO by <code>backend</code>), numbered migrations, <code>GET /api/storage</code>, 11 contract tests passing, <code>data/</code> and <code>.env</code> gitignored, <code>.env.example</code> added.</dd>
+    <dt>In the rebuild</dt><dd>SQLAlchemy replaces the hand-written DB adapter (it already speaks every engine); the object-store interface and its contract tests port unchanged. Local dev keeps SQLite + local folder; production uses CloudNativePG + MinIO or R2.</dd>
+  </dl>
+</article>
+
+<article class="adr" id="adr-006">
+  <div class="adr-head"><span class="adr-id">ADR-006</span><h3>Tagged asset library with prompt-fragment presets</h3><span class="chip decided">Decided</span></div>
+  <dl>
+    <dt>Decision</dt><dd>Two asset kinds share one table and one tag system, scoped global (org) or project:
+      <ul><li><strong>Media assets</strong>: images, plates, clips, audio, 3D files.</li>
+      <li><strong>Presets</strong>: camera, lens, look, lighting, film stock, movement. Each preset has a thumbnail, a prompt fragment, negative notes, model compatibility, and a version.</li></ul></dd>
+    <dt>Picker</dt><dd>Visual grid with thumbnails, filter chips by tag, search, recent and favourites. Selecting a preset appends its fragment to the prompt builder in a fixed slot order (subject → camera → lens → light → look), so prompts stay structured and diffable. The generation record stores which presets (and versions) were used.</dd>
+    <dt>Seed content</dt><dd>The new craft skills (composition-blocking, film-lighting, cinematic-language) become the seed preset library, with house lessons applied (no camera brand names in fragments, they render as objects).</dd>
+  </dl>
+</article>
+
+<article class="adr" id="adr-007">
+  <div class="adr-head"><span class="adr-id">ADR-007</span><h3>Full lineage on every generation; rejections become research data</h3><span class="chip decided">Decided</span></div>
+  <dl>
+    <dt>Decision</dt><dd>A generation row is immutable and points to everything that produced it. Rejection is a separate feedback row with structured reasons plus free text. An analysis job clusters rejections per workflow step and asks an LLM for concrete fixes (prompt edits, preset changes, model reroutes), filed as suggestions an admin can apply as a new template version.</dd>
+    <dt>Why it matters</dt><dd>Our own playbook shows ~80% of discards were redo rounds. This turns that waste into measured, fixable data: cost of waste per step, per model, per preset.</dd>
+  </dl>
+<div class="diagram"><pre class="mermaid">
+erDiagram
+  WORKFLOW_RUN ||--o{ STEP_RUN : has
+  STEP_RUN ||--o{ GENERATION : produced
+  GENERATION }o--|| PROMPT_VERSION : "original prompt"
+  GENERATION ||--o| ENHANCED_PROMPT : "enhanced by LLM"
+  GENERATION }o--o{ PRESET_VERSION : "selected tags"
+  GENERATION }o--o{ ASSET : "reference inputs"
+  GENERATION ||--o| GENERATION : "iteration of"
+  GENERATION ||--o{ FEEDBACK : "flagged"
+  FEEDBACK }o--o{ REASON_CODE : tagged
+  SUGGESTION }o--o{ FEEDBACK : "derived from"
+  SUGGESTION ||--o| WORKFLOW_VERSION : "applied as"
+</pre></div>
+<p>Reason codes start from our real failure list: lens stare, morphed eyes, wrong wardrobe, duplicate prop, lighting direction drift, physics, scale, colour drift, plastic skin, lip-sync off. Each feedback row also links to its LLM trace in Phoenix and its cost.</p>
+</article>
+
+<article class="adr" id="adr-008">
+  <div class="adr-head"><span class="adr-id">ADR-008</span><h3>Postgres-backed job queue; separate worker pools</h3><span class="chip proposed">Proposed</span></div>
+  <dl>
+    <dt>Decision</dt><dd>Jobs live in Postgres (<code>SELECT … FOR UPDATE SKIP LOCKED</code>), via a small library or our own ~200 lines. No Redis or Kafka to run. Worker pools: <code>llm</code> (CPU), <code>gen</code> (calls paid APIs, rate-limited per tenant), <code>gpu</code> (ComfyUI, H3), <code>blender</code> (headless <code>blender -b -P</code> with LLM-written scene scripts, sandboxed), <code>render</code> (ffmpeg).</dd>
+    <dt>Blender + LLM</dt><dd>The LLM writes a scene script against a restricted helper API (place camera, add asset, set light, render). The script runs in a container with no network and a CPU/time limit; output frames go to the object store.</dd>
+    <dt>Revisit when</dt><dd>Throughput passes what one Postgres comfortably serves (thousands of jobs/min). Then a dedicated broker.</dd>
+  </dl>
+</article>
+
+<article class="adr" id="adr-009">
+  <div class="adr-head"><span class="adr-id">ADR-009</span><h3>Prompt versioning lives in our own database</h3><span class="chip proposed">Proposed</span></div>
+  <dl>
+    <dt>Decision</dt><dd>Prompts are append-only versioned rows with labels (<code>production</code>, <code>draft</code>, <code>eval-candidate</code>), owned by an org, referenced by workflow steps as <code>prm_x@7</code>. Diff view in the admin UI. Promotion to <code>production</code> requires the prompt's eval suite to pass.</dd>
+    <dt>Why not a tool</dt><dd>We already version everything with approval semantics; a second store would split lineage. Langfuse does this well but needs ClickHouse + Redis + S3 to self-host.</dd>
+  </dl>
+</article>
+
+<article class="adr" id="adr-010">
+  <div class="adr-head"><span class="adr-id">ADR-010</span><h3>Evals: offline in CI, judges online</h3><span class="chip decided">Decided</span></div>
+  <dl>
+    <dt>Offline</dt><dd><strong>promptfoo</strong> (MIT) for prompt regression suites, <strong>DeepEval</strong> (Apache-2.0) for Python-side metrics. A PR that changes a prompt, skill bundle or template runs its suite; a drop below baseline blocks merge.</dd>
+    <dt>Online</dt><dd>The draft-mode gate judges are evals too; their scores are logged per run, so judge drift is visible in Grafana.</dd>
+    <dt>Datasets</dt><dd>Rejected generations with feedback (ADR-007) become eval cases automatically: the system's own failures are its test suite.</dd>
+  </dl>
+</article>
+
+<article class="adr" id="adr-011">
+  <div class="adr-head"><span class="adr-id">ADR-011</span><h3>Light observability: OpenTelemetry everywhere</h3><span class="chip proposed">Proposed</span></div>
+  <dl>
+    <dt>Decided by you</dt><dd>k3s, Loki, Prometheus, Grafana, OpenTelemetry / OpenLIT, Helm.</dd>
+    <dt>Proposed</dt><dd><ul>
+      <li>Add <strong>Tempo</strong> (AGPL, fine internally): it is the trace store the list was missing.</li>
+      <li><strong>OpenLIT SDK only</strong> for GenAI auto-instrumentation. Its server needs ClickHouse, so we skip it and export to our collector.</li>
+      <li><strong>Arize Phoenix</strong> for LLM trace inspection and eval datasets: one container on our Postgres. Elastic License 2.0 allows internal use; we must not offer Phoenix itself as a service.</li>
+      <li><strong>GlitchTip</strong> (MIT) for errors, Sentry-SDK compatible, Postgres only. Sentry self-hosted rejected: FSL licence, dozens of containers.</li>
+      <li><strong>rrweb</strong> (MIT) for user session replay, events stored in our object store, small viewer we build. PostHog/OpenReplay rejected: ClickHouse + Kafka.</li></ul></dd>
+    <dt>Verified</dt><dd>Licences checked against GitHub on 2026-11-30. RAM figures and Helm-chart availability for GlitchTip and Phoenix still to verify.</dd>
+  </dl>
+<div class="tbl"><table>
+<tr><th>Tool</th><th>Licence</th><th>Runs on</th><th>Role</th></tr>
+<tr><td>Prometheus · Loki · Grafana</td><td>Apache · AGPL · AGPL</td><td>own pods</td><td>metrics, logs, dashboards</td></tr>
+<tr><td>Tempo</td><td>AGPL-3.0</td><td>object store</td><td>traces</td></tr>
+<tr><td>OpenLIT SDK</td><td>Apache-2.0</td><td>in-process</td><td>GenAI spans</td></tr>
+<tr><td>Phoenix</td><td>ELv2</td><td>Postgres</td><td>LLM traces, evals</td></tr>
+<tr><td>GlitchTip</td><td>MIT</td><td>Postgres</td><td>errors</td></tr>
+<tr><td>rrweb</td><td>MIT</td><td>object store</td><td>session replay</td></tr>
+<tr><td>promptfoo · DeepEval</td><td>MIT · Apache</td><td>CI</td><td>evals</td></tr>
+</table></div>
+</article>
+
+<article class="adr" id="adr-012">
+  <div class="adr-head"><span class="adr-id">ADR-012</span><h3>k3s with one Helm umbrella chart</h3><span class="chip decided">Decided</span></div>
+  <dl>
+    <dt>Decision</dt><dd>Chart <code>studio</code> with subcharts: api, web, workers (per pool), CloudNativePG cluster, MinIO (or external R2/S3), observability stack, GlitchTip, Phoenix. cert-manager + Traefik (k3s default) for TLS ingress. Secrets via External Secrets or SOPS, never in values files.</dd>
+    <dt>Environments</dt><dd><code>values-dev.yaml</code> (single node, SQLite-free but tiny), <code>values-staging.yaml</code>, <code>values-prod.yaml</code>. GPU nodes join as labelled agents; <code>gpu</code> and <code>blender</code> pools use node selectors.</dd>
+    <dt>Self-hosters</dt><dd>The same chart is the open-source install path, plus a docker-compose for laptops.</dd>
+  </dl>
+</article>
+
+<article class="adr" id="adr-013">
+  <div class="adr-head"><span class="adr-id">ADR-013</span><h3>Small packages, affected-only CI, nightly integration on active days</h3><span class="chip decided">Decided</span></div>
+  <dl>
+    <dt>Layout</dt><dd>
+<pre class="code">apps/
+  api/            FastAPI app (thin: routing, auth, wiring)
+  web/            Next.js
+  worker/         job runner entrypoints per pool
+packages/
+  core/           domain models, policies (pure, no IO)
+  tenancy/        RLS session, RBAC policy function
+  storage/        object store + DB session (ported from today)
+  workflows/      template schema, compiler → LangGraph
+  prompts/        versioned prompts, prompt builder, presets
+  assets/         library, tags
+  lineage/        generations, feedback, suggestions
+  generation/     provider lanes (kie, higgsfield, fal, comfy)
+  render3d/       Blender sandbox + helper API
+  timeline/       timeline schema + ffmpeg renderer
+  billing/        Stripe, credits ledger      (ee)
+  auth/           provider adapter            (ee for SSO)
+  evals/          suites, judges
+  telemetry/      OTel setup
+  ts-client/      generated API client
+deploy/helm/  ·  docs/  ·  tests/integration/  ·  tests/e2e/</pre></dd>
+    <dt>Per commit</dt><dd>A dependency graph (uv workspace + pnpm workspace) computes affected packages from the diff; CI runs lint, type-check and unit/contract tests only for those and their dependents. Prompt or template changes also trigger their eval suites.</dd>
+    <dt>Nightly</dt><dd>Scheduled job checks <code>git log --since=24.hours</code> on the default branch; if empty it exits green. Otherwise: full integration (Postgres + MinIO in containers, RLS isolation suite), e2e (Playwright), Helm install on a throwaway k3d cluster.</dd>
+  </dl>
+</article>
+
+<article class="adr" id="adr-014">
+  <div class="adr-head"><span class="adr-id">ADR-014</span><h3>Authentication provider</h3><span class="chip open">Open</span></div>
+  <dl>
+    <dt>Needs</dt><dd>Email + OAuth for small studios; SAML/OIDC SSO and SCIM for enterprise; self-hostable for the open-source edition; behind an adapter so hosted and self-hosted can differ.</dd>
+    <dt>Candidates</dt><dd>Self-hosted identity servers (e.g. Keycloak, Ory, Zitadel) versus a managed provider for the hosted edition. Licences and footprint to verify live before choosing; will be detailed in the security document.</dd>
+  </dl>
+</article>
+
+<article class="adr" id="adr-015">
+  <div class="adr-head"><span class="adr-id">ADR-015</span><h3>Payments: seats plus metered generation credits</h3><span class="chip proposed">Proposed</span></div>
+  <dl>
+    <dt>Decision</dt><dd>Stripe subscriptions per seat; generation sold as prepaid credits with ≥30% markup, or bring-your-own provider keys at no markup. An internal credits ledger (double-entry, append-only) is the source of truth; Stripe is the payment rail. Per-project budgets and hard caps enforced before any paid job is queued.</dd>
+    <dt>Rule</dt><dd>Paid image/video generation is never bundled into a seat price.</dd>
+  </dl>
+</article>
+
+<article class="adr" id="adr-016">
+  <div class="adr-head"><span class="adr-id">ADR-016</span><h3>Licence: AGPL-3.0 core, commercial <code>ee/</code>, hosted SaaS</h3><span class="chip open">Open</span></div>
+  <dl>
+    <dt>Context</dt><dd>You want open source that still earns from hosting, at ≥70% gross margin at 1,000 users.</dd>
+    <dt>Proposal</dt><dd>AGPL-3.0 core (cloud resellers must publish changes, which deters them; still OSI open source). Commercial licence for <code>ee/</code>: SSO/SAML, SCIM, audit logs, multi-org, advanced RBAC, workflow-improvement suggestions, DB-per-tenant.</dd>
+    <dt>Alternatives</dt><dd>Apache/MIT (anyone may resell); FSL/BSL (strongest protection, not open source).</dd>
+    <dt>Must do</dt><dd>Existing Apache commits stay Apache. Add a CLA for outside contributors. Have a lawyer review before launch.</dd>
+  </dl>
+</article>
+
+<article class="adr" id="adr-017">
+  <div class="adr-head"><span class="adr-id">ADR-017</span><h3>Own timeline format; Omniclip as the embedded editor</h3><span class="chip proposed">Proposed</span></div>
+  <dl>
+    <dt>Survey</dt><dd>Permissive and active: Omniclip (MIT), OpenCut (MIT, Rust core, quiet 2 months), HyperFrames (Apache, composition-first). Not permissive: Remotion, Twick, react-video-editor, Shotstack SDK, Etro, Diffusion Studio.</dd>
+    <dt>Decision</dt><dd><code>timeline.json</code> (tracks, clips with object keys, in/out, start, transitions, text, audio) is ours; the AI writes it from breakdown beats; <code>packages/timeline</code> renders it with ffmpeg. Omniclip, pinned as a submodule and built to static files, is the visual editor, with a converter both ways. Assets load from same-origin <code>/objects/…</code>.</dd>
+    <dt>Next</dt><dd>One-hour spike to confirm Omniclip's project format and URL import before committing.</dd>
+  </dl>
+</article>
+
+<article class="adr" id="adr-018">
+  <div class="adr-head"><span class="adr-id">ADR-018</span><h3>Build in parallel Herdr sessions after the plan</h3><span class="chip decided">Decided</span></div>
+  <dl>
+    <dt>Order</dt><dd><ol><li>Cleanup + monorepo skeleton + CI (one session, blocks the rest)</li><li>Platform: tenancy, auth adapter, RBAC</li><li>Workflows + LangGraph runtime</li><li>Assets + presets + picker UI</li><li>Lineage + feedback + suggestions</li><li>3D render workers</li><li>Deployment chart + observability</li></ol></dd>
+    <dt>Rules</dt><dd>Each session owns one or two packages, works in a git worktree on <code>/Volumes/ok</code>, and gets its own Herdr tab. Merges go through review; the integration suite gates each merge.</dd>
+  </dl>
+</article>
+</section>
+
+<section id="testing">
+<h2>Testing strategy</h2>
+<div class="tbl"><table>
+<tr><th>Layer</th><th>What</th><th>When</th></tr>
+<tr><td>Unit</td><td>Pure domain logic in <code>core</code>, prompt builder, template compiler, RBAC policy matrix</td><td>Every commit, affected packages</td></tr>
+<tr><td>Contract</td><td>Same suite against every adapter: object store (local / S3), DB, generation lanes (recorded fixtures), auth adapter</td><td>Every commit; live backends nightly</td></tr>
+<tr><td>Tenancy</td><td>Two tenants seeded; every endpoint and query tried cross-tenant must return nothing</td><td>Every commit touching data; full nightly</td></tr>
+<tr><td>Workflow</td><td>Templates compile; draft mode with a stub LLM reaches the end; interrupts resume</td><td>Every commit in <code>workflows</code></td></tr>
+<tr><td>Eval</td><td>promptfoo / DeepEval suites per prompt and template</td><td>When prompts or skills change</td></tr>
+<tr><td>Integration</td><td>API + Postgres + MinIO + workers in containers</td><td>Nightly, if commits that day</td></tr>
+<tr><td>E2E</td><td>Playwright user journeys: invite member → run workflow → reject generation → see suggestion</td><td>Nightly, and before release</td></tr>
+<tr><td>Deploy</td><td>Helm install on k3d, smoke tests, migration up/down</td><td>Nightly, and before release</td></tr>
+</table></div>
+<p>No paid generation in automated tests: provider lanes run against recorded responses. A separate, manual, budget-capped smoke run checks live providers before a release.</p>
+</section>
+
+<section id="margin">
+<h2>Unit economics</h2>
+<p>Target: ≥70% gross margin at 1,000 seats after LLM costs. Figures below are placeholders to show the shape; Claude prices must be checked live before pricing is set.</p>
+<div class="tbl"><table>
+<tr><th>Per seat per month</th><th>Amount</th><th>Lever</th></tr>
+<tr><td>Price</td><td>$49</td><td>Tiering</td></tr>
+<tr><td>LLM writing (capped)</td><td>$6–8</td><td>Prompt caching of skill blocks, Sonnet/Haiku default, Opus by step</td></tr>
+<tr><td>Hosting share</td><td>$2–3</td><td>k3s on commodity nodes, shared Postgres</td></tr>
+<tr><td>Payment fees</td><td>~$1.50</td><td>Annual plans</td></tr>
+<tr><td><strong>Gross margin</strong></td><td><strong>≈75–80%</strong></td><td>Keep LLM spend ≤15% of seat price</td></tr>
+<tr><td>Generation credits</td><td>cost + ≥30%</td><td>Never bundled; BYO keys allowed</td></tr>
+</table></div>
+</section>
+
+<section id="security">
+<h2>Security posture</h2>
+<p>The full security, authentication and payments document comes next. The decisions it builds on:</p>
+<div class="grid2">
+  <div class="panel"><h4>Isolation</h4><ul><li>RLS on every tenant table; app role cannot bypass</li><li>Object keys tenant-prefixed; signed URLs short-lived</li><li>Cross-tenant test suite gates merges</li></ul></div>
+  <div class="panel"><h4>Agentic risk</h4><ul><li>Web research content treated as untrusted; guarded against prompt injection</li><li>Tools enabled per workflow step, least privilege</li><li>LLM-written Blender scripts run sandboxed, no network</li></ul></div>
+  <div class="panel"><h4>Secrets &amp; money</h4><ul><li>Provider keys encrypted per tenant, never in prompts or logs</li><li>Budgets checked before paid jobs queue</li><li>Stripe webhooks verified; ledger append-only</li></ul></div>
+</div>
+</section>
+
+<section id="open">
+<h2>Open questions for you</h2>
+<div class="tbl"><table>
+<tr><th>#</th><th>Question</th><th>Why it matters</th></tr>
+<tr><td>1</td><td>AGPL core + commercial <code>ee/</code>?</td><td>Sets the licence header on every new file and the CLA</td></tr>
+<tr><td>2</td><td>Session replay: user sessions (rrweb) or only AI-run replay (Phoenix)?</td><td>rrweb adds a privacy surface (masking, consent)</td></tr>
+<tr><td>3</td><td>Auth: self-hosted identity server for both editions, or managed for hosted?</td><td>Drives the security doc and SSO roadmap</td></tr>
+<tr><td>4</td><td>Missing <code>FILM_HARNESS.md</code> / <code>STORY_STAGE_CHECKS.md</code>: recover or rewrite?</td><td>They are the default template's gate checklists</td></tr>
+<tr><td>5</td><td>Approve the Omniclip spike?</td><td>Confirms the editor before ADR-017 is final</td></tr>
+</table></div>
+</section>
+
+<footer>Studio architecture record · rev 1 · 2026-11-30 · Licence checks via GitHub, 2026-11-30. Prices and RAM figures marked as placeholders are not verified.</footer>
+</main>
+</div>

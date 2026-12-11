@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Test register for the harness: the tiny fixture benchmark (five items, deterministic scorer). Not published.
+benchmarks:
+  tiny:
+    name: "Tiny fixture benchmark"
+    version: "bench/fixtures/tiny v1 (5 items)"
+    source_url: "bench/fixtures/tiny/items.jsonl"
+    licence: "AGPL-3.0-or-later (written for Studio's tests)"
+    scorer: "sha256 of the picture's bytes, first byte / 255 (deterministic; measures nothing)"
+    kind: image
+    adapter: tiny
+    checked_on: "2026-12-11"
+    checked_by: "st-lsweb (fixture)"
+  unchecked:
+    name: "Unchecked fixture entry"
+    version: "v0"
+    source_url: "bench/fixtures/tiny/items.jsonl"
+    licence: "not verified"
+    scorer: "tiny"
+    adapter: tiny

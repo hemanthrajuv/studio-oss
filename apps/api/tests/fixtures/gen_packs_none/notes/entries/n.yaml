@@ -1,0 +1,5 @@
+id: a-note
+kind: note
+title: A note
+text: Nothing to choose here.
+sources: [{title: Somewhere}]

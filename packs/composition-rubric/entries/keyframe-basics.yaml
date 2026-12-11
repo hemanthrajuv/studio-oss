@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: CC-BY-4.0
+id: keyframe-basics
+kind: rubric
+title: Keyframe basics
+version: 1
+pass_threshold: 0.7
+applies_to:
+- keyframe
+scale: 0 to 1 per criterion; 1 = a director would not reject the frame for this
+criteria:
+- key: gaze
+  name: Gaze
+  how: 'Nobody looks into the lens. Each person looks at a named target: another person, an object, or off frame
+    in a stated direction.'
+  weight: 0.25
+  critical: true
+  source:
+    title: Fourth wall - Wikipedia
+    url: https://en.wikipedia.org/wiki/Fourth_wall
+    accessed: '2026-12-10'
+- key: identity
+  name: Identity
+  how: 'Every person matches their reference picture: face shape, age, skin, hair. Two shots of the same person
+    read as the same person.'
+  weight: 0.25
+  critical: true
+  source:
+    title: How to Create Consistent AI Characters (Runway)
+    url: https://runwayml.com/resources/create-consistent-ai-characters
+    accessed: '2026-12-10'
+- key: outfit
+  name: Outfit
+  how: Clothes match the reference picture or the written outfit, garment by garment and in true colour.
+  weight: 0.2
+  critical: false
+  source:
+    title: Script supervisor - Wikipedia
+    url: https://en.wikipedia.org/wiki/Script_supervisor
+    accessed: '2026-12-10'
+- key: prop_count
+  name: Prop count
+  how: Each named prop appears exactly as often as the shot says (usually once); nothing is duplicated, and hands
+    hold objects plausibly.
+  weight: 0.15
+  critical: false
+  source:
+    title: Text-to-Image Diffusion Models Cannot Count, and Prompt Refinement Cannot Help (arXiv 2503.06884)
+    url: https://arxiv.org/abs/2503.06884
+    accessed: '2026-12-10'
+- key: scale
+  name: Scale
+  how: People, props and places have believable sizes relative to each other and to something familiar in frame.
+  weight: 0.15
+  critical: false
+  source:
+    title: Depth perception - Wikipedia
+    url: https://en.wikipedia.org/wiki/Depth_perception
+    accessed: '2026-12-10'
+sources:
+- title: Fourth wall - Wikipedia
+  url: https://en.wikipedia.org/wiki/Fourth_wall
+  accessed: '2026-12-10'
+- title: How to Create Consistent AI Characters (Runway)
+  url: https://runwayml.com/resources/create-consistent-ai-characters
+  accessed: '2026-12-10'
+- title: Text-to-Image Diffusion Models Cannot Count, and Prompt Refinement Cannot Help (arXiv 2503.06884)
+  url: https://arxiv.org/abs/2503.06884
+  accessed: '2026-12-10'
+- House lessons (craft/house-lessons.md), "People and performance", "Props, places, physics"

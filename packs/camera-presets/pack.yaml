@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: CC-BY-4.0
+name: camera-presets
+title: Camera presets
+version: 1.0.0
+licence: CC-BY-4.0
+description: Preset chips for shot size, camera angle, lens (as field of view) and camera move. Each chip adds one
+  short, brand-free phrase to the prompt and says why you would pick it. Written fresh for Studio; folds in generation-core's
+  camera-basics.
+maintainers:
+- Studio

@@ -1,0 +1,75 @@
+# Built-in rubrics for automatic checks (review-and-approval). learning-loop's evals replace this source with
+# the live company rubric version; a check records the rubric key and version it used.
+#
+# Each criterion is scored 0..1 by the judge. The overall score is the weight-weighted mean. An output passes
+# when the score is at least `threshold` and no `critical` criterion fails (score below `fail_below`).
+# Usable spans (takes) are the time ranges of tiles where no critical criterion failed.
+
+keyframe-basics:
+  version: 1
+  kind: keyframe
+  threshold: 0.75
+  fail_below: 0.5
+  criteria:
+    - key: gaze
+      label: Gaze
+      weight: 2
+      critical: true
+      question: Is anyone looking straight into the lens when the shot does not call for it?
+    - key: identity
+      label: Identity
+      weight: 2
+      critical: true
+      question: Does each character look like the same person as in their references (face, age, build)?
+    - key: outfit
+      label: Outfit
+      weight: 1
+      critical: false
+      question: Is each character wearing the outfit their references show?
+    - key: props
+      label: Prop count
+      weight: 1
+      critical: false
+      question: Are props present the right number of times (no duplicated lamps, cups, hands)?
+    - key: scale
+      label: Scale
+      weight: 1
+      critical: false
+      question: Are people and objects the right size relative to each other and the room?
+
+take-basics:
+  version: 1
+  kind: take
+  threshold: 0.75
+  fail_below: 0.5
+  criteria:
+    - key: gaze
+      label: Gaze
+      weight: 2
+      critical: true
+      question: Is anyone looking straight into the lens when the shot does not call for it?
+    - key: identity
+      label: Identity
+      weight: 2
+      critical: true
+      question: Does each character stay the same person across the frames (face, age, build)?
+    - key: outfit
+      label: Outfit
+      weight: 1
+      critical: false
+      question: Does each character keep the same outfit across the frames?
+    - key: props
+      label: Prop count
+      weight: 1
+      critical: false
+      question: Do props keep their count across the frames (nothing appears, duplicates or vanishes)?
+    - key: scale
+      label: Scale
+      weight: 1
+      critical: false
+      question: Do people and objects keep a believable size across the frames?
+    - key: morph
+      label: Morph
+      weight: 2
+      critical: true
+      question: Does any face, hand or body melt, warp or morph between frames?

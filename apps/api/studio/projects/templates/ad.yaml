@@ -1,0 +1,13 @@
+key: ad
+name: Ad
+description: A commercial from the client brief to delivery, with client review.
+settings: {}
+stages:
+  - {kind: premise, name: Brief, gate: Gate A, approver: {role: producer}}
+  - {kind: script, name: Script, gate: Gate B, approver: {role: director}}
+  - {kind: breakdown, name: Storyboard, gate: Gate C, approver: {role: director}}
+  - {kind: references, name: References, gate: Gate D, approver: {role: director}}
+  - {kind: generation, name: Generation, gate: null, approver: null}
+  - {kind: review, name: Client review, gate: Sign-off, approver: {role: producer}}
+  - {kind: edit, name: Edit, gate: null, approver: null}
+  - {kind: delivery, name: Delivery, gate: null, approver: null}

@@ -1,0 +1,9 @@
+{"5c0f6a1e-rec0-4b7e-9d3a-0c1f2e3d4a5b": {
+  "prompt": [7, "5c0f6a1e-rec0-4b7e-9d3a-0c1f2e3d4a5b", {}, {"client_id": "CLIENT"}, ["60"]],
+  "outputs": {"60": {"images": [{"filename": "keyframe_00001_.png", "subfolder": "studio", "type": "output"}]}},
+  "status": {"status_str": "success", "completed": true, "messages": [
+    ["execution_start", {"prompt_id": "5c0f6a1e-rec0-4b7e-9d3a-0c1f2e3d4a5b", "timestamp": 1765386000000}],
+    ["execution_cached", {"nodes": ["37", "38", "39"], "prompt_id": "5c0f6a1e-rec0-4b7e-9d3a-0c1f2e3d4a5b", "timestamp": 1765386000010}],
+    ["execution_success", {"prompt_id": "5c0f6a1e-rec0-4b7e-9d3a-0c1f2e3d4a5b", "timestamp": 1765386012000}]]},
+  "meta": {"60": {"node_id": "60", "display_node": "60", "parent_node": null, "real_node_id": "60"}}
+}}

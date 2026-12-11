@@ -1,0 +1,55 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* edit-and-delivery: Edit tab (07-edit) and Delivery tab (08-delivery). Ported from the prototype's preview.css
+   (.viewer, .tl, .track, .clip, .powered) under an .ed prefix; clips are placed by frame so gaps show. */
+
+.ed .viewer { background: #111315; aspect-ratio: 16 / 9; position: relative; max-width: 860px; margin: 0 auto; overflow: hidden; }
+.ed .viewer video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; background: #111315; }
+.ed .viewer video[data-active="false"] { visibility: hidden; }
+.ed .viewer .tc { position: absolute; right: 10px; bottom: 8px; font-family: var(--script); color: #e9e2cf; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ed .viewer .blackframe { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #8d8a80; font-size: 14px; }
+
+.ed .transport { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0 0; }
+.ed .transport .spacer { flex: 1; }
+.ed .transport input[type="range"] { width: 120px; accent-color: var(--ink); }
+
+.ed .tl { margin-top: 12px; overflow-x: auto; position: relative; }
+.ed .tl .lanes { position: relative; }
+.ed .track { position: relative; height: 56px; margin-bottom: 4px; background: var(--desk-2); }
+.ed .track .clip { position: absolute; top: 0; bottom: 0; background: #17191c; overflow: hidden; cursor: pointer; border: 0; padding: 0; text-align: left; }
+.ed .track .clip video { width: 100%; height: 100%; object-fit: cover; opacity: .9; pointer-events: none; display: block; }
+.ed .track .clip .thumb { position: absolute; inset: 0; opacity: .9; }
+.ed .track .clip span { position: absolute; left: 4px; bottom: 2px; font-family: var(--script); font-size: 11px; color: #e9e2cf; white-space: nowrap; }
+.ed .track .clip[aria-pressed="true"] { outline: 2px solid var(--stamp); outline-offset: -2px; z-index: 1; }
+.ed .track .clip.drop { box-shadow: inset 3px 0 0 var(--flag); }
+.ed .track .clip .pill { position: absolute; right: 3px; top: 3px; font-size: 10.5px; padding: 0 5px; }
+.ed .track .clip .handle { position: absolute; top: 0; bottom: 0; width: 7px; background: var(--stamp); opacity: .85; cursor: ew-resize; z-index: 2; }
+.ed .track .clip .handle.in { left: 0; }
+.ed .track .clip .handle.out { right: 0; }
+.ed .track.audio { height: 26px; }
+.ed .track.audio .clip { background: var(--rev-green); }
+.ed .track.audio.voice .clip { background: var(--rev-blue); }
+.ed .track.audio span { color: var(--ink); top: 4px; bottom: auto; }
+.ed .track .lane-label { position: sticky; left: 0; z-index: 3; font-size: 11px; color: var(--graphite); background: var(--desk-2); padding: 1px 5px; display: inline-block; }
+.ed .playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--error); pointer-events: none; z-index: 4; }
+.ed .powered { font-size: 12px; color: var(--pencil); margin-top: 8px; }
+
+.ed .inspector dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0 0 14px; font-size: 14px; }
+.ed .inspector dt { color: var(--graphite); }
+.ed .inspector dd { margin: 0; font-variant-numeric: tabular-nums; }
+.ed .inspector .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.ed .versions ol { list-style: none; padding: 0; margin: 0; }
+.ed .versions li { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+
+/* Delivery */
+.ed .presets { list-style: none; padding: 0; margin: 0 0 14px; }
+.ed .presets li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.ed .presets .reframe { display: flex; gap: 10px; align-items: center; margin: 6px 0 0 26px; font-size: 13.5px; }
+.ed .presets .reframe input[type="range"] { width: 140px; accent-color: var(--ink); }
+.ed table.ledger { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ed table.ledger td, .ed table.ledger th { padding: 7px 6px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+.ed table.ledger th { font-size: 12.5px; font-weight: 600; color: var(--graphite); }
+.ed table.ledger td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ed .checks { list-style: none; padding: 0; margin: 0; }
+.ed .checks li { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.ed .checks li .label { flex: 1; }
+.ed .captions input.input { width: 100%; }

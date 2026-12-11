@@ -1,0 +1,55 @@
+{
+ "logline": "A miner's wife carries his safety lamp to the pit gate every dawn for a year.",
+ "acts": [
+  {"id": "1", "title": "The lamp", "purpose": "Show the ritual before we know why.",
+   "scenes": [
+    {"id": "1", "heading": "INT. KITCHEN - NIGHT", "int_ext": "INT", "time": "NIGHT",
+     "location": "Kitchen", "title": "Wick turned down",
+     "summary": "Mom sets the lamp down; June asks about Dad; Mom will not answer.",
+     "characters": ["MOM", "JUNE"], "script_lines": [3, 15],
+     "beats": [
+      {"id": "1A", "shown": "Coal-dusted hands set a safety lamp on a bare table.", "said": "",
+       "music": "silent", "conveys": "Work lives in this house.", "moves_forward": "Introduces the lamp.",
+       "iconic_frame": "The lamp centred on the table, hands withdrawing.", "seconds": 6,
+       "script_lines": [5, 7]},
+      {"id": "1B", "shown": "June in the doorway; Mom does not look up.",
+       "said": "JUNE: Is Dad on nights again? MOM: Eat your tea.", "music": "silent",
+       "conveys": "Something is not being said.", "moves_forward": "Raises the question of Dad.",
+       "iconic_frame": "June small in the doorway, Mom's back to her.", "seconds": 8,
+       "script_lines": [9, 13]},
+      {"id": "1C", "shown": "Mom turns the wick down to a bead.", "said": "", "music": "under: low drone",
+       "conveys": "She is keeping something alive, barely.", "moves_forward": "Plants the lamp as ritual.",
+       "iconic_frame": "A bead of flame in the dark.", "seconds": 5, "script_lines": [15, 15]}
+     ]},
+    {"id": "2", "heading": "EXT. PIT HEAD - DAWN", "int_ext": "EXT", "time": "DAWN",
+     "location": "Pit head", "title": "Waiting at the gate",
+     "summary": "Mom waits at the pit gate with the unlit lamp until the wheel turns.",
+     "characters": ["MOM", "JUNE"], "script_lines": [17, 26],
+     "beats": [
+      {"id": "2A", "shown": "A still winding wheel; Mom at the gate with the unlit lamp.", "said": "",
+       "music": "under: low drone", "conveys": "Waiting that has become habit.",
+       "moves_forward": "Moves the ritual outside.", "iconic_frame": "Mom tiny under the still wheel.",
+       "seconds": 7, "script_lines": [19, 21]},
+      {"id": "2B", "shown": "The wheel starts to turn.", "said": "JUNE (V.O.): She carried it every morning for a year.",
+       "music": "foreground: strings enter", "conveys": "Grief carried as routine.",
+       "moves_forward": "Reveals the year of waiting.", "iconic_frame": "The wheel's first turn against grey sky.",
+       "seconds": 9, "script_lines": [23, 26]}
+     ]}
+   ]}
+ ],
+ "cast": [
+  {"name": "MOM", "role": "lead", "tracked": true, "description": "40s, coal dust in the creases of her hands.", "first_line": 5},
+  {"name": "JUNE", "role": "daughter, narrator", "tracked": false, "description": "Nine, watchful.", "first_line": 7}
+ ],
+ "locations": [
+  {"name": "Kitchen", "description": "Narrow terraced-house kitchen at night.", "first_line": 3},
+  {"name": "Pit head", "description": "Colliery gate under the winding wheel at dawn.", "first_line": 17}
+ ],
+ "props": [
+  {"name": "Safety lamp", "why": "Dad's lamp; the thing she cannot put down.", "first_line": 5},
+  {"name": "Winding wheel", "why": "The pit's clock; it turning is the day starting without him.", "first_line": 19}
+ ],
+ "budgets": {"runtime_seconds": 35, "tracked_faces": 1, "vo_share_percent": 50, "thesis_lines": 1,
+             "longest_despair_chain": 3, "notes": "Short and quiet; one VO line."},
+ "audit": ["1C and 2A both carry the lamp ritual; keep both, they change place."]
+}

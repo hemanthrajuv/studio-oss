@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+apiVersion: v2
+name: studio
+description: Studio, the film-production workspace (API, web app, background workers, Postgres optional)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

@@ -1,0 +1,188 @@
+# SPDX-License-Identifier: CC-BY-4.0
+entries:
+- id: size-ecu
+  kind: preset
+  title: Extreme close-up
+  group: size
+  label: Extreme close-up
+  phrase: extreme close-up on a single detail that fills the frame
+  why: Makes one detail (eyes, a hand, an object) the whole story of the shot.
+  match:
+    size:
+    - ECU
+    - extreme close-up
+    - extreme-close-up
+  sources:
+  - title: 50+ Types of Camera Shots, Angles, and Techniques (StudioBinder)
+    url: https://www.studiobinder.com/blog/ultimate-guide-to-camera-shots/
+    accessed: '2026-12-10'
+- id: size-cu
+  kind: preset
+  title: Close-up
+  group: size
+  label: Close-up
+  phrase: close-up, the face fills most of the frame
+  why: Reads small emotions and reactions; use it for the moments that matter.
+  match:
+    size:
+    - CU
+    - close-up
+    - close up
+  sources:
+  - title: Close-up - Wikipedia
+    url: https://en.wikipedia.org/wiki/Close-up
+    accessed: '2026-12-10'
+  - title: 50+ Types of Camera Shots, Angles, and Techniques (StudioBinder)
+    url: https://www.studiobinder.com/blog/ultimate-guide-to-camera-shots/
+    accessed: '2026-12-10'
+- id: size-mcu
+  kind: preset
+  title: Medium close-up
+  group: size
+  label: Medium close-up
+  phrase: medium close-up framed from the chest up
+  why: Favours the face while keeping a little of the body and the room.
+  match:
+    size:
+    - MCU
+    - medium close-up
+    - medium-close-up
+  sources:
+  - title: 50+ Types of Camera Shots, Angles, and Techniques (StudioBinder)
+    url: https://www.studiobinder.com/blog/ultimate-guide-to-camera-shots/
+    accessed: '2026-12-10'
+- id: size-ms
+  kind: preset
+  title: Medium shot
+  group: size
+  label: Medium shot
+  phrase: medium shot framed from the waist up
+  why: Shows face and body language together; the workhorse of dialogue scenes.
+  match:
+    size:
+    - MS
+    - medium
+    - medium shot
+  sources:
+  - title: Medium shot - Wikipedia
+    url: https://en.wikipedia.org/wiki/Medium_shot
+    accessed: '2026-12-10'
+  - title: 50+ Types of Camera Shots, Angles, and Techniques (StudioBinder)
+    url: https://www.studiobinder.com/blog/ultimate-guide-to-camera-shots/
+    accessed: '2026-12-10'
+- id: size-mws
+  kind: preset
+  title: Medium wide
+  group: size
+  label: Medium wide
+  phrase: medium wide shot framed from just above the knees
+  why: Keeps faces readable while showing stance and the people around them.
+  match:
+    size:
+    - MWS
+    - MLS
+    - medium wide
+    - medium-wide
+    - cowboy
+  sources:
+  - title: American shot - Wikipedia
+    url: https://en.wikipedia.org/wiki/Cowboy_shot
+    accessed: '2026-12-10'
+  - title: 50+ Types of Camera Shots, Angles, and Techniques (StudioBinder)
+    url: https://www.studiobinder.com/blog/ultimate-guide-to-camera-shots/
+    accessed: '2026-12-10'
+- id: size-ws
+  kind: preset
+  title: Wide
+  group: size
+  label: Wide
+  phrase: wide shot showing the whole figure within the setting
+  why: Places a person in the space so the viewer reads where they are.
+  match:
+    size:
+    - WS
+    - LS
+    - wide
+    - long
+    - full
+  sources:
+  - title: Wide shot - Wikipedia
+    url: https://en.wikipedia.org/wiki/Long_shot
+    accessed: '2026-12-10'
+  - title: 50+ Types of Camera Shots, Angles, and Techniques (StudioBinder)
+    url: https://www.studiobinder.com/blog/ultimate-guide-to-camera-shots/
+    accessed: '2026-12-10'
+- id: size-ews
+  kind: preset
+  title: Extreme wide
+  group: size
+  label: Extreme wide
+  phrase: extreme wide shot, people small within the landscape
+  why: Establishes the place, or makes a person look small and alone in it.
+  match:
+    size:
+    - EWS
+    - ELS
+    - extreme wide
+    - establishing
+  sources:
+  - title: Establishing shot - Wikipedia
+    url: https://en.wikipedia.org/wiki/Establishing_shot
+    accessed: '2026-12-10'
+  - title: 50+ Types of Camera Shots, Angles, and Techniques (StudioBinder)
+    url: https://www.studiobinder.com/blog/ultimate-guide-to-camera-shots/
+    accessed: '2026-12-10'
+- id: size-ots
+  kind: preset
+  title: Over the shoulder
+  group: size
+  label: Over the shoulder
+  phrase: over-the-shoulder shot from behind one person toward the other
+  why: Ties two people together in a conversation and keeps the viewer oriented.
+  match:
+    size:
+    - OTS
+    - over the shoulder
+    - over-the-shoulder
+  sources:
+  - title: Over-the-shoulder shot - Wikipedia
+    url: https://en.wikipedia.org/wiki/Over_the_shoulder_shot
+    accessed: '2026-12-10'
+  - title: 50+ Types of Camera Shots, Angles, and Techniques (StudioBinder)
+    url: https://www.studiobinder.com/blog/ultimate-guide-to-camera-shots/
+    accessed: '2026-12-10'
+- id: size-two-shot
+  kind: preset
+  title: Two-shot
+  group: size
+  label: Two-shot
+  phrase: two-shot with both faces readable in one frame
+  why: Lets a pair's closeness or distance play out in the same frame.
+  match:
+    size:
+    - 2S
+    - two-shot
+    - two shot
+  sources:
+  - title: Two shot - Wikipedia
+    url: https://en.wikipedia.org/wiki/Two_shot
+    accessed: '2026-12-10'
+  - title: 50+ Types of Camera Shots, Angles, and Techniques (StudioBinder)
+    url: https://www.studiobinder.com/blog/ultimate-guide-to-camera-shots/
+    accessed: '2026-12-10'
+- id: size-insert
+  kind: preset
+  title: Insert
+  group: size
+  label: Insert
+  phrase: insert of the object and the hands handling it
+  why: Points at a story detail (a letter, a key, a lamp) the scene turns on.
+  match:
+    size:
+    - INS
+    - insert
+  sources:
+  - title: Insert (filmmaking) - Wikipedia
+    url: https://en.wikipedia.org/wiki/Insert_(filmmaking)
+    accessed: '2026-12-10'
+  - 'House lessons (craft/house-lessons.md), "Hands in inserts: describe them"'

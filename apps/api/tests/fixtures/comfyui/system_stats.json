@@ -1,0 +1,8 @@
+[
+  {"system": {"os": "posix", "ram_total": 67108864000, "ram_free": 40000000000, "comfyui_version": "0.3.75", "python_version": "3.12.3", "pytorch_version": "2.8.0+cu128", "embedded_python": false, "argv": ["main.py", "--listen", "127.0.0.1", "--port", "8188"]},
+   "devices": [{"name": "cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync", "type": "cuda", "index": 0, "vram_total": 33667612672, "vram_free": 20000000000, "torch_vram_total": 0, "torch_vram_free": 0}]},
+  {"system": {"os": "posix", "comfyui_version": "0.3.75"},
+   "devices": [{"name": "cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync", "type": "cuda", "index": 0, "vram_total": 33667612672, "vram_free": 6823571456, "torch_vram_total": 24000000000, "torch_vram_free": 900000000}]},
+  {"system": {"os": "posix", "comfyui_version": "0.3.75"},
+   "devices": [{"name": "cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync", "type": "cuda", "index": 0, "vram_total": 33667612672, "vram_free": 12000000000, "torch_vram_total": 24000000000, "torch_vram_free": 9000000000}]}
+]

@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: CC-BY-4.0
+entries:
+  - id: describe-motion-not-the-picture
+    kind: note
+    title: Image-to-video prompts describe motion, not the picture
+    text: >
+      The first frame already fixes who is in the shot, where, and how it looks. Spend the prompt on what
+      moves: the one camera move, what each person does in order, and what the background does. Describe
+      the picture again only for something new that enters or changes.
+    tags: [take, video]
+    sources:
+      - title: Prompting Guide | Runway Academy
+        url: https://academy.runwayml.com/prompt-guide
+        accessed: 2026-12-10
+      - title: "Image-to-Video Guide: How to Control Motion in Your Photos (Kling AI)"
+        url: https://kling.ai/quickstart/image-to-video-guide
+        accessed: 2026-12-10
+  - id: positive-phrasing
+    kind: note
+    title: Say what should be seen
+    text: >
+      Write what you want in frame rather than what to avoid: "bareheaded" works where "hat off" keeps the
+      hat. Where a model offers a separate negative field, list unwanted things there as plain nouns.
+    tags: [keyframe, take]
+    sources:
+      - title: Veo on Vertex AI video generation prompt guide
+        url: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide
+        accessed: 2026-12-10
+      - title: Prompting Guide | Runway Academy
+        url: https://academy.runwayml.com/prompt-guide
+        accessed: 2026-12-10
+      - House lessons (craft/house-lessons.md), "Keep image prompts lean and positive"
+  - id: one-move-slow-motion
+    kind: note
+    title: One camera move, slow continuous action
+    text: >
+      Short clips hold one camera move and one simple action best. Fast bursts (sprints, big jumps) and long
+      chains of actions break; if the action is complex, choose a longer duration or split it into shots.
+    tags: [take, video]
+    sources:
+      - title: Dreamina-Seedance-2.0 series prompt guide (BytePlus ModelArk)
+        url: https://docs.byteplus.com/docs/en/modelark/seedance-2-0-prompt-guide.md
+        accessed: 2026-12-10
+      - title: Text-to-video image-to-video prompt guide | Wan video generation - Alibaba Cloud Model Studio
+        url: https://www.alibabacloud.com/help/en/model-studio/text-to-video-prompt
+        accessed: 2026-12-10
+  - id: name-and-bind-references
+    kind: note
+    title: Name each reference and give it one role
+    text: >
+      When several reference pictures go in, number them and say what each one is for (this person, this
+      outfit, this place, this style), and call each person by the same name every time. A close-up plus a
+      full-figure picture holds a face better than a multi-view sheet.
+    tags: [keyframe, references]
+    sources:
+      - title: Image prompting (OpenAI API docs)
+        url: https://developers.openai.com/api/docs/guides/image-prompting
+        accessed: 2026-12-10
+      - title: Dreamina-Seedance-2.0 series prompt guide (BytePlus ModelArk)
+        url: https://docs.byteplus.com/docs/en/modelark/seedance-2-0-prompt-guide.md
+        accessed: 2026-12-10
+      - House lessons (craft/house-lessons.md), "3-view plates leak as 3 copies"
+  - id: no-brand-names
+    kind: note
+    title: No camera or lens brand names in prompts
+    text: >
+      Brand and model names of cameras, lenses and film stocks tend to appear in the frame as objects and
+      lettering. Describe the look instead: field of view, depth of field, grain, colour.
+    tags: [keyframe, take]
+    sources:
+      - title: Building a Good Prompt (FLUX, Black Forest Labs)
+        url: https://docs.bfl.ai/guides/prompting_unified_building
+        accessed: 2026-12-10
+      - House lessons (craft/house-lessons.md), "No camera or lens brand names in prompts"

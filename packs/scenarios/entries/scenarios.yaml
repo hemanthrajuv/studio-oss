@@ -1,0 +1,188 @@
+# SPDX-License-Identifier: CC-BY-4.0
+entries:
+- id: general
+  kind: scenario
+  title: General
+  key: general
+  label: General
+  description: Any shot no other scenario matches.
+  priority: 0
+  default: true
+  sources:
+  - title: 50+ Types of Camera Shots, Angles, and Techniques (StudioBinder)
+    url: https://www.studiobinder.com/blog/ultimate-guide-to-camera-shots/
+    accessed: '2026-12-10'
+- id: character-close-up
+  kind: scenario
+  title: Character close-up
+  key: character-close-up
+  label: Character close-up
+  description: One person's face carries the shot.
+  match:
+    size:
+    - ECU
+    - CU
+    - MCU
+    - extreme close-up
+    - close-up
+    - close up
+    - medium close-up
+    people:
+      min: 1
+      max: 1
+  priority: 20
+  sources:
+  - title: Close-up - Wikipedia
+    url: https://en.wikipedia.org/wiki/Close-up
+    accessed: '2026-12-10'
+  - title: 50+ Types of Camera Shots, Angles, and Techniques (StudioBinder)
+    url: https://www.studiobinder.com/blog/ultimate-guide-to-camera-shots/
+    accessed: '2026-12-10'
+  - House lessons (craft/house-lessons.md), "Photoreal skin is the bar"
+- id: dialogue-two-shot
+  kind: scenario
+  title: Two people talking
+  key: dialogue-two-shot
+  label: Two people talking
+  description: 'Two people in frame together: two-shots, over-the-shoulders, medium shots.'
+  match:
+    people:
+      min: 2
+      max: 2
+    size:
+    - MS
+    - MCU
+    - MWS
+    - MLS
+    - OTS
+    - 2S
+    - medium
+    - medium close-up
+    - medium wide
+    - two-shot
+    - two shot
+    - over the shoulder
+    - over-the-shoulder
+  priority: 20
+  sources:
+  - title: Two shot - Wikipedia
+    url: https://en.wikipedia.org/wiki/Two_shot
+    accessed: '2026-12-10'
+  - title: Over-the-shoulder shot - Wikipedia
+    url: https://en.wikipedia.org/wiki/Over_the_shoulder_shot
+    accessed: '2026-12-10'
+  - 'House lessons (craft/house-lessons.md), "Two-person shots: state exactly two people"'
+- id: group-wide
+  kind: scenario
+  title: Group in a wide
+  key: group-wide
+  label: Group in a wide
+  description: Three or more people in a wide frame; small faces tend to morph.
+  match:
+    people:
+      min: 3
+    size:
+    - WS
+    - LS
+    - EWS
+    - ELS
+    - wide
+    - long
+    - full
+    - extreme wide
+    - establishing
+    - MWS
+    - MLS
+    - medium wide
+  priority: 15
+  sources:
+  - title: Wide shot - Wikipedia
+    url: https://en.wikipedia.org/wiki/Long_shot
+    accessed: '2026-12-10'
+  - House lessons (craft/house-lessons.md), "Small faces in wides morph"
+- id: establishing-wide
+  kind: scenario
+  title: Establishing wide
+  key: establishing-wide
+  label: Establishing wide
+  description: A place with nobody, or nobody important, in frame.
+  match:
+    size:
+    - WS
+    - LS
+    - EWS
+    - ELS
+    - wide
+    - long
+    - full
+    - extreme wide
+    - establishing
+    people:
+      max: 0
+  priority: 15
+  sources:
+  - title: Establishing shot - Wikipedia
+    url: https://en.wikipedia.org/wiki/Establishing_shot
+    accessed: '2026-12-10'
+- id: hands-and-props-insert
+  kind: scenario
+  title: Hands and props insert
+  key: hands-and-props-insert
+  label: Hands and props insert
+  description: An insert on an object or hands handling it.
+  match:
+    size:
+    - INS
+    - insert
+  priority: 30
+  sources:
+  - title: Insert (filmmaking) - Wikipedia
+    url: https://en.wikipedia.org/wiki/Insert_(filmmaking)
+    accessed: '2026-12-10'
+  - title: Why AI Image Generators Can't Get Hands Right (PetaPixel)
+    url: https://petapixel.com/2023/03/02/why-ai-image-generators-cant-get-hands-right/
+    accessed: '2026-12-10'
+  - House lessons (craft/house-lessons.md), "One of each prop" and "Hands in inserts"
+- id: moving-camera
+  kind: scenario
+  title: Moving camera
+  key: moving-camera
+  label: Moving camera
+  description: A take where the camera travels with or around the action.
+  match:
+    output:
+    - take
+    move:
+    - track
+    - tracking
+    - follow
+    - dolly
+    - handheld
+    - hand-held
+    - crane
+    - jib
+    - arc
+    - orbit
+  priority: 25
+  sources:
+  - title: Tracking shot - Wikipedia
+    url: https://en.wikipedia.org/wiki/Tracking_shot
+    accessed: '2026-12-10'
+  - title: Definitive Guide to Every Type of Camera Movement in Film (StudioBinder)
+    url: https://www.studiobinder.com/blog/different-types-of-camera-movements-in-film/
+    accessed: '2026-12-10'
+- id: screen-text
+  kind: scenario
+  title: Text or screens in frame
+  key: screen-text
+  label: Text or screens in frame
+  description: Signs, phone screens or interfaces that must read correctly.
+  match:
+    has_text:
+    - true
+  priority: 40
+  sources:
+  - title: Text-to-Image Diffusion Models Cannot Count, and Prompt Refinement Cannot Help (arXiv 2503.06884)
+    url: https://arxiv.org/abs/2503.06884
+    accessed: '2026-12-10'
+  - 'House lessons (craft/house-lessons.md), "Phone screens, chats and UI: build them in HTML"'

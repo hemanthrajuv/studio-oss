@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: CC-BY-4.0
+tests:
+  - rule: prompt_renders
+    entries: [keyframe-still, keyframe-two-shot]
+    expect: ["not at the camera", "exactly as in"]
+  - rule: prompt_renders
+    entries: [keyframe-edit]
+    expect: ["Change only this", "Keep everything else"]
+  - rule: prompt_renders
+    entries: [take-image-to-video]
+    expect: ["one move", "no cuts"]
+  - rule: prompt_renders
+    entries: [take-text-to-video]
+    expect: ["nobody looks into the lens"]
+  - rule: prompt_renders
+    entries: [image-object-scene]
+    expect: ["Nothing else is in frame", "no text or lettering"]
+  - rule: no_brand_names
+    entries: [keyframe-still, keyframe-two-shot, take-image-to-video, take-text-to-video, image-object-scene]
+    field: text
+  - rule: linked_source

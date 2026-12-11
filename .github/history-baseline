@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The last commit of the private history. Commits reachable from it are exempt from the per-commit
+# DCO and gitleaks history checks in .github/workflows/repo-hygiene.yml; every commit after it is checked.
+# Why: the private history (390 commits up to here) predates DCO and holds dev-box addresses in old
+# commits; it never ships, because the public repository is a fresh single-commit export
+# (scripts/export-public.sh), whose tree is scanned in full. The tree at HEAD is still scanned in full
+# here too (scripts/check_private.py). Never move this line forward to hide a new commit.
+# In a repository that does not contain this commit (the public export), nothing is exempt.
+a206736a46750bfb682409c221937f9638aa4dcd

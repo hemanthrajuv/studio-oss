@@ -1,0 +1,13 @@
+# The default test set of a character lock (character-locks spec). A lock version holds only when an
+# image for every test is marked pass. `hint` is a short prompt hint for whoever makes the image
+# (generation-core adds a button that generates them; here they are uploaded).
+- purpose: Front close-up
+  hint: head and shoulders, facing the lens, eye level, soft even light
+- purpose: Three-quarter medium
+  hint: waist up, body turned three-quarters, face toward the lens
+- purpose: Profile
+  hint: head and shoulders in strict side profile
+- purpose: Full figure in motion
+  hint: whole body walking or turning, wardrobe readable
+- purpose: Wide with a small face
+  hint: wide frame, the character small in it, face still recognisable

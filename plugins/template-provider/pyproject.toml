@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: MIT-0
+# Rename the package (`studio-provider-template`, `studio_provider_template`), the entry point id and the
+# manifest name to your own, then pick your licence: this template is MIT-0, so you owe it nothing.
+[project]
+name = "studio-provider-template"
+version = "0.1.0"
+description = "A template generation provider plugin for Studio"
+license = "MIT-0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "studio-plugin-sdk>=1,<2",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.entry-points."studio.providers"]
+template = "studio_provider_template:TemplateProvider"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/studio_provider_template"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

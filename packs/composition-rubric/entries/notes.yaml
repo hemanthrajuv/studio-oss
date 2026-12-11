@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: CC-BY-4.0
+entries:
+- id: rule-of-thirds
+  kind: note
+  title: Rule of thirds
+  text: Place eyes, horizons and key objects on the lines that split the frame in thirds, not dead centre, unless
+    symmetry is the point.
+  sources:
+  - title: Rule of thirds - Wikipedia
+    url: https://en.wikipedia.org/wiki/Rule_of_thirds
+    accessed: '2026-12-10'
+- id: headroom
+  kind: note
+  title: Headroom
+  text: Keep the eyes about a third down from the top. Too much space above sinks the person; too little crowds
+    them and cuts the head when they move.
+  sources:
+  - title: Headroom (photographic framing) - Wikipedia
+    url: https://en.wikipedia.org/wiki/Headroom_(photographic_framing)
+    accessed: '2026-12-10'
+  - title: '8.5: Video Composition - Humanities LibreTexts (City College of San Francisco)'
+    url: https://human.libretexts.org/Courses/City_College_of_San_Francisco/Video_Production_Handbook_I/08:_Video_Aesthetics/8.05:_Video_Composition
+    accessed: '2026-12-10'
+- id: look-room
+  kind: note
+  title: Look room and lead room
+  text: Leave more space on the side a person looks or moves toward. A face in profile needs more room than one
+    turned to the camera.
+  sources:
+  - title: Lead room - Wikipedia
+    url: https://en.wikipedia.org/wiki/Lead_room
+    accessed: '2026-12-10'
+  - title: Where Should Your Actor Look? Eyelines, Explained | No Film School
+    url: https://nofilmschool.com/actor-gaze-180-degree-rule
+    accessed: '2026-12-10'
+- id: eyeline-and-the-lens
+  kind: note
+  title: Eyelines, and nobody looks at the lens
+  text: Every gaze needs a target the viewer can infer. A look into the lens breaks the fourth wall; in generated
+    shots it is usually a mistake, so name the target in the prompt.
+  sources:
+  - title: Eyeline match - Wikipedia
+    url: https://en.wikipedia.org/wiki/Eyeline_match
+    accessed: '2026-12-10'
+  - title: Fourth wall - Wikipedia
+    url: https://en.wikipedia.org/wiki/Fourth_wall
+    accessed: '2026-12-10'
+  - House lessons (craft/house-lessons.md), "Nobody looks into the lens"
+- id: the-180-line
+  kind: note
+  title: The 180-degree line and screen direction
+  text: Keep the camera on one side of the line between two people so each stays on their side of the frame, and
+    keep people moving in the same screen direction from shot to shot.
+  sources:
+  - title: 180-degree rule - Wikipedia
+    url: https://en.wikipedia.org/wiki/180-degree_rule
+    accessed: '2026-12-10'
+  - title: What is Screen Direction in Film — How to Preserve Continuity (StudioBinder)
+    url: https://www.studiobinder.com/blog/what-is-screen-direction-in-film/
+    accessed: '2026-12-10'
+- id: depth-layers
+  kind: note
+  title: Foreground, middle, background
+  text: 'Give the frame layers: something near, the subject in the middle, the place behind. Focus tells the eye
+    which layer matters.'
+  sources:
+  - title: Depth In Film (StudioBinder)
+    url: https://www.studiobinder.com/camera-shots/composition/depth-in-film/
+    accessed: '2026-12-10'
+- id: continuity
+  kind: note
+  title: Continuity across shots
+  text: Wardrobe, props, hair and light must match between shots of one scene. A script supervisor tracks this on
+    set; in Studio, references and locks do the same job.
+  sources:
+  - title: Continuity (fiction) - Wikipedia
+    url: https://en.wikipedia.org/wiki/Continuity_(fiction)
+    accessed: '2026-12-10'
+  - title: Script supervisor - Wikipedia
+    url: https://en.wikipedia.org/wiki/Script_supervisor
+    accessed: '2026-12-10'

@@ -1,0 +1,127 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Repository hygiene: licence headers, DCO sign-off, private-material scan, third-party licences.
+# Every check is a script in scripts/ that runs the same way locally (see CONTRIBUTING.md).
+name: repo-hygiene
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  headers:
+    name: SPDX licence headers
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check every public file
+        run: python3 scripts/check_headers.py
+
+  dco:
+    name: DCO sign-off
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Every commit signed off by its author
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/check_dco.py "$BASE_SHA" "$HEAD_SHA"
+
+  private-scan:
+    name: Private material and secrets
+    runs-on: ubuntu-24.04
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Private-material scan (VPN addresses and names, private words, craft database, emails, media)
+        run: python3 scripts/check_private.py
+      - name: Install gitleaks
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin gitleaks
+      # Commits up to .github/history-baseline (the private history, which never ships) are exempt;
+      # every later commit is scanned. Without that commit in the repository, nothing is exempt.
+      - name: Secrets and VPN patterns in every commit of the pull request after the history baseline
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          EXEMPT="$(python3 scripts/history_baseline.py)"
+          gitleaks git --config .gitleaks.toml --no-banner --redact --log-opts="${BASE_SHA}..${HEAD_SHA} ${EXEMPT}" .
+      - name: Secrets and VPN patterns in the whole history after the history baseline
+        if: github.event_name == 'push'
+        run: |
+          EXEMPT="$(python3 scripts/history_baseline.py)"
+          gitleaks git --config .gitleaks.toml --no-banner --redact --log-opts="HEAD ${EXEMPT}" .
+      # What ships: the export of HEAD (minus scripts/public-exclude.txt), scanned in full by
+      # check_private --dir, gitleaks dir and the header check. Nothing is created or published.
+      - name: The public export of HEAD has no private material or secrets
+        run: scripts/export-public.sh --dry-run "$RUNNER_TEMP/public-export"
+
+  licences:
+    name: Third-party licences and notices
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/web/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: apps/web/pnpm-lock.yaml
+      - name: Install dependencies
+        run: |
+          (cd apps/api && uv sync --frozen)
+          (cd apps/web && pnpm install --frozen-lockfile)
+      - name: Allowed licences only, and THIRD_PARTY_NOTICES.md up to date
+        working-directory: apps/api
+        run: uv run python ../../scripts/notices.py --check
+
+  plugin-template:
+    name: Plugin template works as a plugin
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Build the API image
+        run: docker build -q -f apps/api/Dockerfile -t studio-api:ci .
+      - name: Copy, rename, test and install the template; Studio lists it with its licence
+        run: scripts/check-plugin-template.sh studio-api:ci
+
+  bench:
+    name: Benchmark harness (mock provider, tiny fixture, no network)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install the API environment
+        working-directory: apps/api
+        run: uv sync --frozen
+      - name: Register refusal, paired runner, results writer and generated docs page
+        env:
+          STUDIO_ENV: test
+        run: uv run --project apps/api pytest bench/tests -q

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# One entry per file (or `entries:` with a list). Write the phrase in your own words and cite a public page.
+id: example-golden-hour
+kind: preset
+title: Golden hour
+group: light
+label: Golden hour
+phrase: low warm sunlight just after sunrise or before sunset, long soft shadows
+why: Warm and gentle; flatters faces and gives outdoor scenes depth.
+tags: [example]
+sources:
+- title: Golden hour (photography) - Wikipedia
+  url: https://en.wikipedia.org/wiki/Golden_hour_(photography)
+  accessed: '2026-12-11'

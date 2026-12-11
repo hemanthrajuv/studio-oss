@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# The pack's own tests: `uv run python -m studio.packs test ../../packs/<name>` runs them (from apps/api).
+tests:
+- rule: no_brand_names
+- rule: max_words
+  field: phrase
+  max: 25
+- rule: linked_source

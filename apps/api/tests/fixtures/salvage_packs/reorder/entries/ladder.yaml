@@ -1,0 +1,10 @@
+id: punch-first
+kind: salvage_ladder
+title: Punch-in first
+sources:
+  - title: Fixture for takes-and-edits salvage tests
+steps:
+  - op: punch_in
+    why: Framing faults are the commonest near miss in our takes.
+  - op: retrim
+    why: Then cut to the good seconds.

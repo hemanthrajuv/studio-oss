@@ -1,0 +1,835 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Studio: product overview</title><style>body{font:16px/1.6 -apple-system,system-ui,sans-serif;max-width:960px;margin:40px auto;padding:0 24px;color:#1d1d1f}
+h1{font-size:2em;border-bottom:2px solid #eee;padding-bottom:.3em}h2{margin-top:2em;border-bottom:1px solid #eee;padding-bottom:.2em}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:14px}th,td{border:1px solid #ddd;padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#f5f5f7}tr:nth-child(even) td{background:#fafafa}pre{background:#f5f5f7;padding:12px;overflow-x:auto;border-radius:6px}
+code{background:#f5f5f7;padding:1px 4px;border-radius:3px}strong{color:#0a7d2c}hr{border:0;border-top:1px solid #ddd;margin:2em 0}</style></head><body><h1>Studio: what it does and who it is for</h1>
+<p>Status: product overview, 2026-12-10. This is the reference for the OpenSpec planning that follows.
+Sources: <code>README.md</code>, <code>docs/spec.md</code>, <code>docs/scope-and-stack.md</code>, <code>docs/feature-brainstorm.md</code>,
+<code>craft/house-lessons.md</code> and the plan board (<code>../studio-plan/plan.json</code>).
+<strong>Built</strong> marks what exists in the prototype today. Everything else is planned.</p>
+<hr />
+<h2>1. In one sentence</h2>
+<p>Studio is where one person or a production house plans a film, makes it with AI models, reviews it and
+finishes it, with a copilot that learns from every rejected output.</p>
+<h2>2. The problem it solves</h2>
+<p>Making a film is many jobs at once: writing, structure, casting, locations, props, camera, light, music,
+editing and sound. Making one with AI models adds more: which model does which job, how to prompt each
+one, how to keep a face the same across 35 shots, and how not to waste money on re-rolls.</p>
+<p>What goes wrong today, from our own films and from published maker surveys:</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What it costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Makers jump between four or five tools (chat, image app, video app, editor, spreadsheet)</td>
+<td>Context is lost at every handoff, and no one knows which prompt made which frame</td>
+</tr>
+<tr>
+<td>Characters, outfits and places drift from shot to shot</td>
+<td>Shots are thrown away and re-rendered</td>
+</tr>
+<tr>
+<td>About 80% of our discarded generations were redo rounds</td>
+<td>Most of the spend goes on wrong attempts, not on finished seconds</td>
+</tr>
+<tr>
+<td>Lessons from a rejected take live in someone's head</td>
+<td>The same mistake is paid for again on the next film</td>
+</tr>
+<tr>
+<td>Teams re-learn the same craft and the same model quirks</td>
+<td>Nothing becomes a shared standard</td>
+</tr>
+<tr>
+<td>Paid generation runs without a clear price</td>
+<td>Budgets are blown before anyone looks</td>
+</tr>
+</tbody>
+</table>
+<h2>3. What Studio does about it</h2>
+<ol>
+<li><strong>One road from idea to finished film.</strong> A fixed series of stages, each with a gate where a human
+   looks and approves.</li>
+<li><strong>Every output is traceable.</strong> Each image or clip records the prompt, presets, references, model,
+   seed, settings and the versions before and after it.</li>
+<li><strong>Nothing paid runs without a quote and a yes.</strong> Cheap drafts find the right prompt; the paid final
+   is rendered only from the chosen draft.</li>
+<li><strong>Rejections teach the system.</strong> A rejected take is flagged with its reason; flags cluster into
+   patterns; a better prompt is proposed and goes live only if it wins an evaluation.</li>
+<li><strong>Experts set the standard once.</strong> Workflows, model choices, prompts and quality bars are set by
+   experienced people, and everyone else works inside them.</li>
+</ol>
+<h2>4. Who uses it</h2>
+<h3>Solo maker</h3>
+<p>One person who writes, directs, generates and edits, often on a home GPU or small credit packs.
+Needs: start in one click, one record per shot, a price before each run, consistent characters and
+places, and the ability to go back to an earlier take. Does <strong>not</strong> need roles, client rounds or
+per-member spend, and should never see them.</p>
+<h3>Production house (roughly 3 to 30 people)</h3>
+<p>Producer, director, writers, artists, editor, and clients who approve.
+Needs: tasks with owners and dates, roles and approvals at each stage, client review by link with
+rounds counted, spend per project and per person, strict isolation between clients, and a shared
+prompt library that improves.</p>
+<h3>Organisation admin / expert</h3>
+<p>Sets the house standard: workflows and their prompts, which model handles each step, quality rubrics,
+and what counts as good enough at each gate.</p>
+<h3>Client or guest reviewer</h3>
+<p>Sees only what is shared with them, comments without an account, and approves.</p>
+<h3>Claude (through MCP) and the in-app copilot</h3>
+<p>Can run a project by conversation, using exactly the same API and permissions as the signed-in user.</p>
+<h3>Self-hoster and open-source contributor</h3>
+<p>Runs Studio on their own machine or cluster, adds model vendors as plugins, and contributes presets and
+rubrics as content packs.</p>
+<h2>5. The workflow</h2>
+<pre><code>START ─► PREMISE ─► SCRIPT ─► BREAKDOWN ─► PRE-PRODUCTION ─► REFERENCES ─► GENERATION ─► REVIEW ─► EDIT ─► DELIVERY
+idea or  Gate A     Gate B    Gate C       cards, one by one   Gate D       draft → final  approve   timeline  exports
+script
+</code></pre>
+<p>Rules that hold at every stage (<strong>built</strong> for the writing stages):
+- Each item is <strong>Draft → Review → Approved</strong>, and approval is of a specific version.
+- A note creates a new version. Old versions are never overwritten. Hand edits are saved as versions "by you".
+- Each version records what it was based on. If something upstream is re-approved, downstream items
+  show <strong>Needs a look</strong>. Nothing is rewritten silently.
+- Each gate has a checklist. Approving with open boxes needs an explicit "approve anyway".</p>
+<hr />
+<h2>6. Use cases, stage by stage</h2>
+<p>Each use case is written as <em>who</em> → <em>what they do</em> → <em>what they get</em>.</p>
+<h3>6.1 Getting started</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Use case</th>
+<th>Persona</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Sign up and land in a workspace of one, with sensible defaults and no setup forms</td>
+<td>Solo</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>Turn a solo workspace into a team later without losing work</td>
+<td>Solo → House</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>Invite people by link or email and give each a role (owner, producer, director, artist, editor, reviewer, client)</td>
+<td>House</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Trust that a role's limits hold even if someone calls the API directly</td>
+<td>House</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>Know that one client's project can never be read by another team</td>
+<td>House</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>Start a project from a template: short film, ad, music video or episode, each with its own stages</td>
+<td>Both</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>S7</td>
+<td>Rename or remove stages in a project's template</td>
+<td>Both</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>S8</td>
+<td>Run Studio locally with one command and sample data</td>
+<td>Self-hoster</td>
+<td>Planned (prototype runs with one <code>python3</code> command)</td>
+</tr>
+</tbody>
+</table>
+<h3>6.2 Development: idea, premise and script</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Use case</th>
+<th>Persona</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>Start from a loose idea <strong>or</strong> paste a finished script (the premise is then drawn out of it)</td>
+<td>Both</td>
+<td><strong>Built</strong></td>
+</tr>
+<tr>
+<td>D2</td>
+<td>Turn the idea into a clear premise (one-sentence ache, send test, irony engine, the clip) and approve it at Gate A</td>
+<td>Both</td>
+<td><strong>Built</strong></td>
+</tr>
+<tr>
+<td>D3</td>
+<td>Brainstorm several loglines from a premise and keep the one you like, with history</td>
+<td>Writer</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>Get a script drafted, critiqued and revised in numbered, append-only rounds until a cold viewer would understand it (Gate B)</td>
+<td>Writer</td>
+<td><strong>Built</strong></td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Read a critique's <strong>Gaps</strong> table: every question a cold viewer is left with, marked open on purpose or filled with the smallest on-screen fix</td>
+<td>Writer, director</td>
+<td><strong>Built</strong></td>
+</tr>
+<tr>
+<td>D6</td>
+<td>Write by hand in screenplay format (Fountain), with named versions and a diff</td>
+<td>Writer</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>Get notes tied to specific lines, scored against a story rubric</td>
+<td>Writer</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>Keep facts as canon (decided / true / open on purpose) so later writing never contradicts them</td>
+<td>Both</td>
+<td><strong>Built</strong></td>
+</tr>
+<tr>
+<td>D9</td>
+<td>Have any document read aloud, with the current line highlighted and a remembered speed</td>
+<td>Both</td>
+<td><strong>Built</strong></td>
+</tr>
+<tr>
+<td>D10</td>
+<td>Collect a moodboard and attach its images to shots as references</td>
+<td>Director</td>
+<td>Planned</td>
+</tr>
+</tbody>
+</table>
+<h3>6.3 Pre-production: breakdown, cast, places, shots</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Use case</th>
+<th>Persona</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Break the script into acts, scenes and beats; each beat has Shown / Said / Music / Conveys / Moves forward / Iconic frame / seconds, with counted budgets (Gate C)</td>
+<td>Both</td>
+<td><strong>Built</strong></td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Get characters, locations, props, scene plans and a music brief drafted as cards, one at a time in a suggested order, and approve each</td>
+<td>Both</td>
+<td><strong>Built</strong></td>
+</tr>
+<tr>
+<td>P3</td>
+<td>Correct what the breakdown pulled out of the script, with manual edits surviving a re-run</td>
+<td>Producer</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Keep characters, places and props in an asset library, company-wide or per project, found by tags; each state (wet, night) is its own asset</td>
+<td>Both</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>Lock a character as a written descriptor plus a reference plate, with versions; a lock must pass a set of test images</td>
+<td>Director</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Plan each shot: size, angle, move, length, one action, and whether you will cut inside it; a complexity score suggests a model</td>
+<td>Director</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>See the film as storyboard cards with a keyframe slot per shot, reorder by drag</td>
+<td>Director</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>Drop in a song and get bars, downbeats and vocal regions to cut on; shot times snap to the grid</td>
+<td>Music-video maker</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>P9</td>
+<td>Group shots by location and day/night and export a call sheet (live-action, later, as a plugin)</td>
+<td>Line producer</td>
+<td>Later</td>
+</tr>
+</tbody>
+</table>
+<h3>6.4 References (Gate D)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Use case</th>
+<th>Persona</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Approving a character, location or prop card starts web research that proposes 6–8 pictures and up to 5 facts</td>
+<td>Both</td>
+<td><strong>Built</strong></td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Keep or skip each finding; add your own by paste, drop or link; "Research again" with a steer</td>
+<td>Both</td>
+<td><strong>Built</strong></td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Kept pictures are read when the card is written and become image references for generation</td>
+<td>Both</td>
+<td><strong>Built</strong> (generation side planned)</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Generation waits until no findings are left to review and every character, place and prop has a kept picture</td>
+<td>Both</td>
+<td><strong>Built</strong> as a gate</td>
+</tr>
+</tbody>
+</table>
+<h3>6.5 Generation</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Use case</th>
+<th>Persona</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>Pick which model draws keyframes, makes video, music and voice, for the company or one project (project overrides company)</td>
+<td>Both</td>
+<td>Partly built (tiers configurable, not connected)</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>Be warned before using a model whose licence does not fit the job (e.g. research-only models on client work)</td>
+<td>Producer</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>See the price before a run; nothing paid starts without a yes; caps per project; local runs show GPU time</td>
+<td>Both</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>Get cheap draft images to find the right prompt, then render the final only from the chosen draft</td>
+<td>Both</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>Generate start frames for a shot and see exactly what made each one (prompt, presets, references, model, seed, settings, earlier/later versions)</td>
+<td>Director</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>G6</td>
+<td>Attach characters and places to a shot and say what each reference carries; duplicates that teach the same thing are flagged</td>
+<td>Director</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>G7</td>
+<td>Click lens, move and light chips, and the right prompt text is added from the installed preset packs, with its source shown</td>
+<td>Director</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>G8</td>
+<td>Animate an approved keyframe as two takes and keep the better seconds</td>
+<td>Director</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>G9</td>
+<td>Run image, video and audio models on your own GPU (local ComfyUI)</td>
+<td>Solo with GPU</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>G10</td>
+<td>Connect a hosted vendor with your own key and pay them directly</td>
+<td>Team without GPU</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>G11</td>
+<td>Select several images and give one instruction (logo on the jacket, outfit B); one traced job per image, before and after kept</td>
+<td>Artist</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>G12</td>
+<td>Try retrim, punch-in, flip or an insert before paying for a new take (flip blocked where it breaks continuity)</td>
+<td>Editor</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>G13</td>
+<td>Fix one region or one second of a clip without a new take, where the model supports it</td>
+<td>Editor</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>G14</td>
+<td>Generate score and voice inside the project; outputs land on the timeline</td>
+<td>Both</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>G15</td>
+<td>Render a 3D blocking scene: an LLM writes a Blender script that runs in a server sandbox</td>
+<td>Director</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>G16</td>
+<td>See what is running, queued or failed, with the real error, and retry or cancel</td>
+<td>Both</td>
+<td>Planned</td>
+</tr>
+</tbody>
+</table>
+<h3>6.6 Review and approval</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Use case</th>
+<th>Persona</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1</td>
+<td>Reject a take and say why in two clicks (fixed reasons plus a note); the rejection becomes a flag linked to everything that made the take</td>
+<td>Director</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>V2</td>
+<td>Keyframes cannot be animated until the named approver signs them off; blocked actions explain why</td>
+<td>House</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>V3</td>
+<td>Compare two takes or versions side by side or as a wipe, with synced playback</td>
+<td>Director</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>V4</td>
+<td>Pin a comment to an exact frame and draw on it; comments can become tasks</td>
+<td>Reviewer</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>V5</td>
+<td>Send a client a link; they comment without an account; rounds are counted per deliverable; the link expires and can be revoked</td>
+<td>Producer, client</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>V6</td>
+<td>Obvious failures are caught by an automatic check (frame grid plus a rubric judge) before a human looks</td>
+<td>Both</td>
+<td>Planned</td>
+</tr>
+</tbody>
+</table>
+<h3>6.7 Learning loop</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Use case</th>
+<th>Persona</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td>Open any run and see each step, its cost and its time</td>
+<td>Both</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Keep prompts by model and scenario, one live version each (live / candidate / retired); every take records the version used</td>
+<td>Team</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>See that many rejections share one cause, with example takes</td>
+<td>Lead</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>Score a prompt against a rubric on a fixed test set</td>
+<td>Lead</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>L5</td>
+<td>A suggested prompt goes live only if it beats the live prompt in an evaluation</td>
+<td>Lead</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>L6</td>
+<td>See which model the team rates best for a kind of shot, starting from public benchmarks</td>
+<td>Both</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>L7</td>
+<td>Add presets and rubrics as plain files with a test (content packs)</td>
+<td>Contributor</td>
+<td>Planned</td>
+</tr>
+</tbody>
+</table>
+<h3>6.8 Copilot and Claude (MCP)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Use case</th>
+<th>Persona</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>Ask "what is next?" on any page and get an answer about this project</td>
+<td>Both</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Ask the copilot to do a step and confirm before it runs; anything that spends needs a quote</td>
+<td>Both</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>The copilot can never do more than the signed-in user; every action is traced</td>
+<td>Owner</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Connect Claude to Studio with one snippet and run a project by talking to it (project, script, shots, generate, review, export)</td>
+<td>Both</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Create and revoke scoped tokens, with a connection test</td>
+<td>Both</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>See why a suggestion was made: the answer names the craft-pack entry it used</td>
+<td>Learner</td>
+<td>Planned</td>
+</tr>
+</tbody>
+</table>
+<h3>6.9 Workflows (admin)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Use case</th>
+<th>Persona</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>Clone the film pipeline template and change the prompt and model at each step</td>
+<td>Admin</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>Build a workflow from scratch with an AI copilot</td>
+<td>Admin</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>Run a workflow in <strong>reviewed</strong> mode (a human approves each gate)</td>
+<td>Admin</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>Run a workflow in <strong>draft</strong> mode (an LLM judge scores each step and sends weak work back, capped by rounds and budget)</td>
+<td>Admin</td>
+<td>Planned</td>
+</tr>
+</tbody>
+</table>
+<h3>6.10 Project management</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Use case</th>
+<th>Persona</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>Open a film and see where it stands, what is next and what is blocked</td>
+<td>Both</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>See every piece of work on a board by stage and drag it along</td>
+<td>Producer</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Assign a task to a person with a date, tied to a shot or scene; the assignee is notified</td>
+<td>Producer</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>See everything waiting on me across all films, sorted by date (a plain to-do list for a solo maker)</td>
+<td>Both</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>See who changed what and when</td>
+<td>Producer</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>M6</td>
+<td>See credits and GPU hours against the budget, with a warning at 80%</td>
+<td>Producer</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>M7</td>
+<td>See spend by person, project and model, and export it as CSV</td>
+<td>Owner</td>
+<td>Planned</td>
+</tr>
+</tbody>
+</table>
+<h3>6.11 Edit and delivery</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Use case</th>
+<th>Persona</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>Approved takes drop onto a timeline in shot order, on the beat if there is music</td>
+<td>Editor</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>E2</td>
+<td>Trim and reorder in the browser without leaving Studio</td>
+<td>Editor</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Music and voice sit at the right loudness per platform, with fades and ducking</td>
+<td>Editor</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>Render the timeline to a file</td>
+<td>Editor</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>Upscale chosen shots on your own GPU (grade first, original kept)</td>
+<td>Editor</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>Export the versions each platform needs, tick a delivery checklist, and export OTIO for other editors</td>
+<td>Producer</td>
+<td>Planned</td>
+</tr>
+</tbody>
+</table>
+<h3>6.12 Self-hosting and open source</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Use case</th>
+<th>Persona</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O1</td>
+<td>Point Studio at local disk or any S3-compatible store, and SQLite, Postgres or MySQL, by config only</td>
+<td>Self-hoster</td>
+<td><strong>Built</strong> (adapters)</td>
+</tr>
+<tr>
+<td>O2</td>
+<td>Run on one machine with Compose or on a cluster with Helm, from the docs alone</td>
+<td>Self-hoster</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>O3</td>
+<td>Add a model vendor by writing <code>estimate()</code>, <code>generate()</code> and <code>status()</code></td>
+<td>Plugin author</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>O4</td>
+<td>Get useful presets and rubrics on day one from starter packs, each entry citing its source</td>
+<td>New user</td>
+<td>Planned</td>
+</tr>
+<tr>
+<td>O5</td>
+<td>See published evidence that the same model scores higher through Studio than with a plain prompt</td>
+<td>Visitor</td>
+<td>Planned</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Three end-to-end stories</h2>
+<p><strong>A solo maker's music video.</strong> Maya drops in a song and a one-paragraph idea. Studio draws out a
+premise, writes a treatment, breaks it into 35 shots snapped to the song's bars, and drafts the cast and
+places. Web research proposes reference photos; he keeps a few. He locks the lead's face against a set of
+test images. For each shot he clicks lens and light chips, generates cheap local drafts until the frame is
+right, approves the quote, and renders the final. He rejects one take for "looking into the lens"; the
+salvage menu offers a punch-in that saves it for free. Approved takes fall onto the timeline on the beat,
+he trims, mixes to platform loudness and exports.</p>
+<p><strong>A production house's ad.</strong> The producer starts an "Ad" project from the house template that the creative
+director set up months ago. The writer drafts; the director approves the script at Gate B. Artists are
+assigned shots with due dates and see them under "My tasks". Keyframes cannot be animated until the
+director signs them off. The client gets a review link, leaves frame comments, and round 2 is counted. The
+producer watches spend against budget and gets a warning at 80%.</p>
+<p><strong>Claude makes a film.</strong> A user connects Claude to Studio through MCP with a scoped token and says "make a
+two-minute film from this idea". Claude walks the same stages with the same API and permissions as the
+user; every paid step stops for a quote and a yes, and every action is traced.</p>
+<h2>8. Principles that every feature must keep</h2>
+<ol>
+<li>A solo maker never sees a team feature they do not need.</li>
+<li>The copilot has no hidden powers: it uses the same API as the buttons.</li>
+<li>Nothing paid runs without a quote and a yes.</li>
+<li>Every output can be traced to what made it.</li>
+<li>Nothing is rewritten behind the user's back; old versions are kept.</li>
+<li>Prompts, presets and rubrics are open, forkable files.</li>
+</ol>
+<h2>9. Out of scope for now</h2>
+<p>Social posting and ad publishing; marketplaces; mobile apps; live-action scheduling and call sheets (a
+later plugin); training our own models; the full private craft database (the open repo ships a lighter
+starter pack).</p>
+<h2>10. How we will know it works</h2>
+<ul>
+<li>Re-rolls per approved shot go down.</li>
+<li>Cost per finished second goes down.</li>
+<li>The same rejection reason repeats less often.</li>
+<li>On public benchmarks and blind A/B tests, the same model scores higher through Studio than with a
+  plain prompt.</li>
+<li>5 to 8 real makers finish a short with it and rate it on a usability questionnaire.</li>
+</ul>
+<h2>11. Open decisions to settle before planning</h2>
+<ol>
+<li>Licence: AGPL-3.0 core with a commercial <code>ee/</code> folder?</li>
+<li>Sign-in: self-hosted identity server, or a managed provider for the hosted edition?</li>
+<li>Session replay: rrweb for user sessions, or only replay of AI runs?</li>
+<li>Rebuild vs evolve: the prototype is stdlib Python plus Preact; the planned stack is FastAPI, Postgres,
+   Next.js and LangGraph. Do we rewrite, or grow the prototype?</li>
+<li>Browser editor: run the one-hour Omniclip test, or go with HyperFrames as the plan board says?</li>
+<li>The stage-checklist files (<code>FILM_HARNESS.md</code>) are missing: recover or rewrite?</li>
+<li>Scope evidence is thin on real per-shot tracking, client round counts and weekly routines; check with
+   5 to 8 real makers.</li>
+</ol></body></html>

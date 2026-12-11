@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: CC-BY-4.0
+id: take-basics
+kind: rubric
+title: Take basics
+version: 1
+pass_threshold: 0.7
+applies_to:
+- take
+scale: 0 to 1 per criterion, judged across the sampled frames; 1 = no frame shows the problem
+criteria:
+- key: gaze
+  name: Gaze
+  how: In no frame does anyone turn to look into the lens; eyelines stay on their targets through the move.
+  weight: 0.2
+  critical: true
+  source:
+    title: Fourth wall - Wikipedia
+    url: https://en.wikipedia.org/wiki/Fourth_wall
+    accessed: '2026-12-10'
+- key: identity
+  name: Identity
+  how: Faces and bodies stay the same person from the first frame to the last and match the keyframe.
+  weight: 0.2
+  critical: true
+  source:
+    title: How to Create Consistent AI Characters (Runway)
+    url: https://runwayml.com/resources/create-consistent-ai-characters
+    accessed: '2026-12-10'
+- key: morph
+  name: Morph
+  how: 'Faces, hands and objects keep their shape over time: no melting, swapping or extra fingers appearing mid-shot.'
+  weight: 0.2
+  critical: true
+  source:
+    title: Best AI Character Generators for Consistent Characters Across Images and Video (Luma AI)
+    url: https://lumalabs.ai/news/ai-character-generators-consistent-characters
+    accessed: '2026-12-10'
+- key: outfit
+  name: Outfit
+  how: Clothes keep their cut and colour through the whole take, including under weather and light changes.
+  weight: 0.15
+  critical: false
+  source:
+    title: Script supervisor - Wikipedia
+    url: https://en.wikipedia.org/wiki/Script_supervisor
+    accessed: '2026-12-10'
+- key: prop_count
+  name: Prop count
+  how: Props neither multiply nor vanish during the take.
+  weight: 0.15
+  critical: false
+  source:
+    title: Text-to-Image Diffusion Models Cannot Count, and Prompt Refinement Cannot Help (arXiv 2503.06884)
+    url: https://arxiv.org/abs/2503.06884
+    accessed: '2026-12-10'
+- key: scale
+  name: Scale
+  how: Sizes stay believable as the camera and people move.
+  weight: 0.1
+  critical: false
+  source:
+    title: Depth perception - Wikipedia
+    url: https://en.wikipedia.org/wiki/Depth_perception
+    accessed: '2026-12-10'
+sources:
+- title: Fourth wall - Wikipedia
+  url: https://en.wikipedia.org/wiki/Fourth_wall
+  accessed: '2026-12-10'
+- title: Best AI Character Generators for Consistent Characters Across Images and Video (Luma AI)
+  url: https://lumalabs.ai/news/ai-character-generators-consistent-characters
+  accessed: '2026-12-10'
+- title: Why AI Image Generators Can't Get Hands Right (PetaPixel)
+  url: https://petapixel.com/2023/03/02/why-ai-image-generators-cant-get-hands-right/
+  accessed: '2026-12-10'
+- House lessons (craft/house-lessons.md), "Small faces in wides morph"

@@ -1,0 +1,63 @@
+{{/* SPDX-License-Identifier: AGPL-3.0-or-later */}}
+{{- if .Values.blenderSandbox.enabled }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-blocking-jobs
+  labels: {{- include "studio.labels" . | nindent 4 }}
+spec:
+  accessModes: [{{ .Values.blenderSandbox.jobsVolume.accessMode }}]
+  {{- with .Values.blenderSandbox.jobsVolume.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+  resources: {requests: {storage: {{ .Values.blenderSandbox.jobsVolume.size }}}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-blender-sandbox
+  labels: {{- include "studio.labels" . | nindent 4 }}
+    app.kubernetes.io/component: blender-sandbox
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app.kubernetes.io/instance: {{ .Release.Name }}, app.kubernetes.io/component: blender-sandbox}
+  template:
+    metadata:
+      labels: {{- include "studio.labels" . | nindent 8 }}
+        app.kubernetes.io/component: blender-sandbox
+    spec:
+      automountServiceAccountToken: false
+      shareProcessNamespace: false
+      securityContext: {supplementalGroups: [10200], seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: sandbox
+          image: {{ .Values.image.prefix }}/studio-blender-sandbox:{{ include "studio.tag" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            runAsUser: 0          # only to start each job as an unprivileged uid (docs/blender-sandbox.md)
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL], add: [SETUID, SETGID, KILL]}
+          resources: {limits: {memory: 6Gi, cpu: "4"}}
+          volumeMounts:
+            - {name: jobs, mountPath: /jobs}
+            - {name: tmp, mountPath: /tmp}
+            - {name: work, mountPath: /work}
+      volumes:
+        - name: jobs
+          persistentVolumeClaim: {claimName: {{ .Release.Name }}-blocking-jobs}
+        - {name: tmp, emptyDir: {sizeLimit: 512Mi}}
+        - {name: work, emptyDir: {sizeLimit: 2Gi}}
+---
+# no traffic in or out of the sandbox pod
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Release.Name }}-blender-sandbox
+  labels: {{- include "studio.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/instance: {{ .Release.Name }}, app.kubernetes.io/component: blender-sandbox}
+  policyTypes: [Ingress, Egress]
+{{- end }}

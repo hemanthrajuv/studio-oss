@@ -1,0 +1,89 @@
+{
+  "patterns.suggest": {
+    "data": {
+      "explanation": "The live prompt names a gaze target, but the shot cards often leave it empty, so the model looks into the lens. Fill the gaze for every close-up and say never at the camera.",
+      "proposed_text": "{{style}}. {{framing}}. {{subject}} {{action}}, looking at {{gaze}}, never at the camera or the lens. {{setting}}. {{light}}.",
+      "entry_ids": [
+        "keyframe-basics",
+        "no-such-entry"
+      ]
+    }
+  },
+  "evals.score": {
+    "data": {
+      "criteria": [
+        {
+          "key": "gaze",
+          "score": 0.8,
+          "note": "Eyes on the lamp.",
+          "failed_tiles": []
+        },
+        {
+          "key": "identity",
+          "score": 0.9,
+          "note": "Same face as the plate.",
+          "failed_tiles": []
+        },
+        {
+          "key": "outfit",
+          "score": 0.85,
+          "note": "Coat matches.",
+          "failed_tiles": []
+        },
+        {
+          "key": "prop_count",
+          "score": 0.9,
+          "note": "One lamp.",
+          "failed_tiles": []
+        },
+        {
+          "key": "scale",
+          "score": 0.8,
+          "note": "Reads true.",
+          "failed_tiles": []
+        }
+      ],
+      "notes": "The gaze breaks the scene: she should be watching the road."
+    },
+    "when": [
+      {
+        "prompt_contains": "(candidate)",
+        "data": {
+          "criteria": [
+            {
+              "key": "gaze",
+              "score": 0.95,
+              "note": "Eyes on the lamp.",
+              "failed_tiles": []
+            },
+            {
+              "key": "identity",
+              "score": 0.95,
+              "note": "Same face as the plate.",
+              "failed_tiles": []
+            },
+            {
+              "key": "outfit",
+              "score": 0.95,
+              "note": "Coat matches.",
+              "failed_tiles": []
+            },
+            {
+              "key": "prop_count",
+              "score": 0.95,
+              "note": "One lamp.",
+              "failed_tiles": []
+            },
+            {
+              "key": "scale",
+              "score": 0.95,
+              "note": "Reads true.",
+              "failed_tiles": []
+            }
+          ],
+          "notes": "The gaze breaks the scene: she should be watching the road."
+        }
+      }
+    ]
+  }
+}

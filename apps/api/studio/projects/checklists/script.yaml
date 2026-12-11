@@ -1,0 +1,8 @@
+# Gate B (script). Ported word for word from prototype/server/films.py GATES["script"]
+# (FILM_HARNESS.md §4). Shipped by development-stages.
+checks:
+  - Every harness invariant present, checked one by one
+  - Plant/payoff ledger written and balanced
+  - Timeline ledger written (ages/dates at every act break)
+  - Conveniences turned into shown choices, or cut
+  - "Fresh-Mind Audit passed: one-pass parse, attribution check, callback ledger"

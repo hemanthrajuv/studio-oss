@@ -1,0 +1,8 @@
+#!/bin/sh
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# git textconv for library/*.sqlite (set up by `make setup`): print the file as SQL, opened read-only.
+# git passes the file path last, so this wraps `sqlite3 -readonly <file> .dump`. See library/README.md.
+if command -v sqlite3 >/dev/null 2>&1; then exec sqlite3 -readonly "$1" .dump; fi
+exec python3 -c 'import sqlite3, sys, urllib.parse as u
+c = sqlite3.connect("file:" + u.quote(sys.argv[1]) + "?mode=ro", uri=True)
+print("\n".join(c.iterdump()))' "$1"

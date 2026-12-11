@@ -1,0 +1,62 @@
+{{/* SPDX-License-Identifier: AGPL-3.0-or-later */}}
+{{- range $pool, $w := .Values.workers }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $.Release.Name }}-worker-{{ $pool }}
+  labels: {{- include "studio.labels" $ | nindent 4 }}
+    app.kubernetes.io/component: worker-{{ $pool }}
+spec:
+  replicas: {{ $w.replicas }}
+  selector:
+    matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name }}, app.kubernetes.io/component: worker-{{ $pool }}}
+  template:
+    metadata:
+      labels: {{- include "studio.labels" $ | nindent 8 }}
+        app.kubernetes.io/component: worker-{{ $pool }}
+    spec:
+      {{- with $.Values.imagePullSecrets }}
+      imagePullSecrets: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+        {{- if and (eq $pool "render") $.Values.blenderSandbox.enabled }}
+        supplementalGroups: [10200]
+        {{- end }}
+      terminationGracePeriodSeconds: 120   # running jobs finish; a lost lease is retried elsewhere
+      initContainers:
+        - name: wait-for-schema
+          image: {{ include "studio.apiImage" $ }}
+          imagePullPolicy: {{ $.Values.image.pullPolicy }}
+          command: ["python", "-m", "studio.ops.wait_schema", "--timeout", "900"]
+          env: {{- include "studio.env" $ | nindent 12 }}
+          {{- include "studio.containerSecurity" $ | nindent 10 }}
+      containers:
+        - name: worker
+          image: {{ include "studio.apiImage" $ }}
+          imagePullPolicy: {{ $.Values.image.pullPolicy }}
+          command: ["python", "-m", "studio.worker", "--pools", {{ $pool | quote }}, "--concurrency", {{ $w.concurrency | quote }}]
+          env:
+            {{- include "studio.env" $ | nindent 12 }}
+            - {name: OTEL_SERVICE_NAME, value: studio-worker-{{ $pool }}}
+            {{- if and (eq $pool "render") $.Values.blenderSandbox.enabled }}
+            - {name: STUDIO_BLOCKING_JOBS, value: /srv/blocking-jobs}
+            {{- end }}
+          resources: {{- toYaml $w.resources | nindent 12 }}
+          volumeMounts: {{- include "studio.objectsMount" $ | nindent 12 }}
+            - {name: tmp, mountPath: /tmp}
+            {{- if and (eq $pool "render") $.Values.blenderSandbox.enabled }}
+            - {name: blocking-jobs, mountPath: /srv/blocking-jobs}
+            {{- end }}
+          {{- include "studio.containerSecurity" $ | nindent 10 }}
+      volumes: {{- include "studio.objectsVolume" $ | nindent 8 }}
+        - {name: tmp, emptyDir: {}}
+        {{- if and (eq $pool "render") $.Values.blenderSandbox.enabled }}
+        - name: blocking-jobs
+          persistentVolumeClaim: {claimName: {{ $.Release.Name }}-blocking-jobs}
+        {{- end }}
+{{- end }}

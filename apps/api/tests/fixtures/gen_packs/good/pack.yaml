@@ -1,0 +1,4 @@
+name: good
+version: "1.2.0"
+licence: CC-BY-4.0
+description: Fixture preset pack for generation-core tests.

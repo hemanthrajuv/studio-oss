@@ -1,0 +1,35 @@
+# Curated fal.ai models offered by the `fal` provider (takes-and-edits 8.2).
+# name: the Studio model id is fal:<name>; endpoint: fal's endpoint id (owner/app[/sub-endpoint]);
+# inputs: which fal input field receives each part of the request; output: where the result's file URLs
+# are ("images" = a list of {url}, "video" / "audio" = one {url}); unit: the price unit expected from
+# fal's pricing API (the estimate refuses a price in another unit).
+- name: flux-dev
+  label: FLUX.1 [dev] (fal.ai)
+  endpoint: fal-ai/flux/dev
+  kind: image
+  operations: [image.generate]
+  max_refs: 0
+  supports_seed: true
+  unit: megapixels
+  inputs: {prompt: prompt, seed: seed, count: num_images, size: image_size}
+  output: images
+- name: flux-kontext
+  label: FLUX.1 Kontext [pro] edit (fal.ai)
+  endpoint: fal-ai/flux-pro/kontext
+  kind: image
+  operations: [image.edit]
+  max_refs: 1
+  supports_seed: true
+  unit: images
+  inputs: {prompt: prompt, seed: seed, count: num_images, image: image_url}
+  output: images
+- name: kling-i2v
+  label: Kling 2.1 image to video (fal.ai)
+  endpoint: fal-ai/kling-video/v2.1/standard/image-to-video
+  kind: video
+  operations: [video.i2v]
+  max_refs: 1
+  supports_seed: false
+  unit: seconds
+  inputs: {prompt: prompt, image: image_url, seconds: duration}
+  output: video

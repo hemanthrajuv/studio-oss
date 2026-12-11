@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Security checks (open-source-release 4.3): dependency audits and image scans. The secret scan (gitleaks) runs
+# in repo-hygiene.yml. Each step runs the same way locally: scripts/audit_deps.sh, and trivy on images built
+# with the commands below. Weekly as well, so a newly published advisory turns the run red without a commit.
+name: security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  dependencies:
+    name: Dependency audit (pip-audit, pnpm audit)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1  # v4
+        with:
+          package_json_file: apps/web/package.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: "22"
+      - name: The audit fails on a known vulnerability (self-test with a vulnerable pin)
+        run: |
+          printf 'jinja2==2.10\n' > "$RUNNER_TEMP/vulnerable.txt"
+          if scripts/audit_deps.sh --python "$RUNNER_TEMP/vulnerable.txt"; then
+            echo "pip-audit passed a package with published advisories"; exit 1
+          fi
+      - name: No known vulnerability in the locked Python packages; none high or critical in the web app's
+        run: scripts/audit_deps.sh
+
+  images:
+    name: Image scan (Trivy)
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: api, build: "docker build -q -f apps/api/Dockerfile -t studio-api:scan ."}
+          - {name: web, build: "docker build -q -t studio-web:scan apps/web"}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Build the ${{ matrix.name }} image
+        run: ${{ matrix.build }}
+      - name: No fixable high or critical vulnerability in the ${{ matrix.name }} image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          version: v0.70.0          # trivy-action v0.36.0's default; earlier releases are gone from GitHub
+          image-ref: studio-${{ matrix.name }}:scan
+          scanners: vuln          # secrets are gitleaks' job; Trivy's secret rules match SDK docstrings
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table

@@ -1,0 +1,172 @@
+# Studio in production on one machine, from published images (docs/self-hosting/compose.md).
+#   cp deploy/prod.env.example deploy/.env.prod     # fill in; every value is explained there
+#   docker compose -f deploy/compose.prod.yaml --env-file deploy/.env.prod up -d
+# With HTTPS from the bundled Caddy (needs a DNS name pointing at this machine, ports 80 and 443 open):
+#   docker compose -f deploy/compose.prod.yaml --env-file deploy/.env.prod --profile caddy up -d
+# Upgrades (UPGRADING.md): set STUDIO_VERSION to the new release, then migrate first and start second:
+#   C="docker compose -f deploy/compose.prod.yaml --env-file deploy/.env.prod"
+#   $C pull && $C run --rm migrate && $C up -d
+# If a migration fails, `run` prints the failing migration's name and `up` never runs, so the old version keeps
+# serving. (A bare `up -d` would recreate `migrate` and, with it, stop the API that depends on it before
+# knowing whether the migration works.) On a fresh install `up -d` alone is enough: `migrate` runs first.
+name: studio
+
+x-images:
+  api: &api-image ${STUDIO_IMAGE_PREFIX:-ghcr.io/studio-org}/studio-api:${STUDIO_VERSION:?set STUDIO_VERSION in deploy/.env.prod}
+
+x-api-env: &api-env
+  STUDIO_ENV: prod
+  STUDIO_DATABASE_URL: postgresql+psycopg://studio:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/studio
+  STUDIO_APP_DB_PASSWORD: ${STUDIO_APP_DB_PASSWORD:?set STUDIO_APP_DB_PASSWORD}
+  STUDIO_SECRET_KEY: ${STUDIO_SECRET_KEY:?set STUDIO_SECRET_KEY}
+  STUDIO_APP_ORIGIN: ${STUDIO_PUBLIC_URL:?set STUDIO_PUBLIC_URL (the address people open)}
+  STUDIO_OBJECTS_BACKEND: ${STUDIO_OBJECTS_BACKEND:-local}
+  STUDIO_OBJECTS_BUCKET: ${STUDIO_OBJECTS_BUCKET:-studio}
+  STUDIO_OBJECTS_ENDPOINT: ${STUDIO_OBJECTS_ENDPOINT:-}
+  STUDIO_OBJECTS_REGION: ${STUDIO_OBJECTS_REGION:-}
+  AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+  AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  STUDIO_LLM_ADAPTER: ${STUDIO_LLM_ADAPTER:-auto}
+  STUDIO_MAIL_BACKEND: ${STUDIO_MAIL_BACKEND:-console}
+  STUDIO_SMTP_URL: ${STUDIO_SMTP_URL:-}
+  STUDIO_MAIL_FROM: ${STUDIO_MAIL_FROM:-Studio <studio@localhost>}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+  SENTRY_DSN: ${SENTRY_DSN:-}
+  STUDIO_LOG_FORMAT: ${STUDIO_LOG_FORMAT:-json}
+
+x-after-migrate: &after-migrate
+  postgres:
+    condition: service_healthy
+  migrate:
+    condition: service_completed_successfully
+
+x-worker: &worker
+  image: *api-image
+  restart: unless-stopped
+  volumes:
+    - objects:/srv/data/objects
+  depends_on: *after-migrate
+
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: studio
+      POSTGRES_DB: studio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studio -d studio"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  # checks the settings (studio doctor), applies the migrations, then exits; everything else waits for it.
+  # A missing required setting stops it before any migration runs.
+  migrate:
+    image: *api-image
+    restart: "no"
+    environment: *api-env
+    command: ["sh", "-c", "python -m studio.doctor && alembic upgrade head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    image: *api-image
+    restart: unless-stopped
+    environment: *api-env
+    command: ["uvicorn", "studio.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers",
+              "--forwarded-allow-ips=*"]
+    volumes:
+      - objects:/srv/data/objects
+    depends_on: *after-migrate
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/ready', timeout=3).status == 200 else 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  # one worker per pool, so a busy pool never blocks another
+  worker-llm:
+    <<: *worker
+    command: ["python", "-m", "studio.worker", "--pools", "llm"]
+    environment:
+      <<: *api-env
+      OTEL_SERVICE_NAME: studio-worker-llm
+  worker-gen:
+    <<: *worker
+    command: ["python", "-m", "studio.worker", "--pools", "gen"]
+    environment:
+      <<: *api-env
+      OTEL_SERVICE_NAME: studio-worker-gen
+  worker-render:
+    <<: *worker
+    command: ["python", "-m", "studio.worker", "--pools", "render"]
+    environment:
+      <<: *api-env
+      OTEL_SERVICE_NAME: studio-worker-render
+      STUDIO_BLOCKING_JOBS: /srv/blocking-jobs
+    group_add: ["10200"]
+    volumes:
+      - objects:/srv/data/objects
+      - blocking-jobs:/srv/blocking-jobs
+
+  # Blender blocking renders: no network, separate uids, memory and process caps (docs/blender-sandbox.md).
+  # Needs no host changes; AppArmor and user namespaces are optional hardening (docs/self-hosting/compose.md).
+  blender-sandbox:
+    image: ${STUDIO_IMAGE_PREFIX:-ghcr.io/studio-org}/studio-blender-sandbox:${STUDIO_VERSION}
+    restart: unless-stopped
+    user: "0:0"
+    group_add: ["10200"]
+    init: true
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=512m
+      - /work:mode=1733,size=2g
+    cap_drop: [ALL]
+    cap_add: [SETUID, SETGID, KILL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+    mem_limit: 6g
+    cpus: ${STUDIO_BLENDER_CPUS:-4}   # Docker refuses more than the host has; lower it on small hosts
+    volumes:
+      - blocking-jobs:/jobs
+
+  web:
+    image: ${STUDIO_IMAGE_PREFIX:-ghcr.io/studio-org}/studio-web:${STUDIO_VERSION}
+    restart: unless-stopped
+    environment:
+      # OpenTelemetry for the web server: off while empty (docs/self-hosting/observability.md)
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_SERVICE_NAME: studio-web
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${STUDIO_WEB_BIND:-127.0.0.1}:${STUDIO_WEB_PORT:-3480}:3000"
+
+  # optional HTTPS: certificates from Let's Encrypt for STUDIO_DOMAIN
+  caddy:
+    image: caddy:2.10
+    profiles: ["caddy"]
+    restart: unless-stopped
+    command: ["caddy", "reverse-proxy", "--from", "${STUDIO_DOMAIN:-localhost}", "--to", "web:3000"]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy-data:/data
+    depends_on:
+      - web
+
+volumes:
+  pgdata:
+  objects:
+  blocking-jobs:
+  caddy-data:

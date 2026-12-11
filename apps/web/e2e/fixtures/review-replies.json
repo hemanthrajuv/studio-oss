@@ -1,0 +1,39 @@
+{
+  "review.judge": {
+    "data": {
+      "criteria": [
+        {
+          "key": "gaze",
+          "score": 0.1,
+          "note": "Mira looks straight into the lens.",
+          "failed_tiles": []
+        },
+        {
+          "key": "identity",
+          "score": 0.9,
+          "note": "Same face, age and build as her references.",
+          "failed_tiles": []
+        },
+        {
+          "key": "outfit",
+          "score": 0.85,
+          "note": "Raincoat matches the wardrobe picture.",
+          "failed_tiles": []
+        },
+        {
+          "key": "props",
+          "score": 0.9,
+          "note": "One bus-stop sign, one bag.",
+          "failed_tiles": []
+        },
+        {
+          "key": "scale",
+          "score": 0.8,
+          "note": "Shelter and figure in proportion.",
+          "failed_tiles": []
+        }
+      ],
+      "notes": "The gaze breaks the scene: she should be watching the road."
+    }
+  }
+}

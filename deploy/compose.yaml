@@ -1,0 +1,150 @@
+# Studio: the whole app with one command.
+#   cp deploy/.env.example deploy/.env    # then set the three secrets
+#   docker compose -f deploy/compose.yaml --env-file deploy/.env up -d --build
+# The web app is the only published port (loopback); it proxies /api to the API service.
+# Optional observability (traces, metrics, logs in Grafana; errors in GlitchTip), all local:
+#   docker compose -f deploy/compose.yaml -f deploy/compose.observability.yaml --env-file deploy/.env \
+#     --profile observability up -d
+#   see docs/self-hosting/observability.md
+name: studio
+
+x-api-env: &api-env
+  STUDIO_ENV: prod
+  STUDIO_DATABASE_URL: postgresql+psycopg://studio:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}@postgres:5432/studio
+  STUDIO_APP_DB_PASSWORD: ${STUDIO_APP_DB_PASSWORD:?set STUDIO_APP_DB_PASSWORD in deploy/.env}
+  STUDIO_SECRET_KEY: ${STUDIO_SECRET_KEY:?set STUDIO_SECRET_KEY in deploy/.env}
+  # must equal the address people open in the browser: it is checked against the Origin header
+  STUDIO_APP_ORIGIN: ${STUDIO_PUBLIC_URL:-http://localhost:3480}
+  STUDIO_OBJECTS_BACKEND: ${STUDIO_OBJECTS_BACKEND:-local}
+  STUDIO_OBJECTS_BUCKET: ${STUDIO_OBJECTS_BUCKET:-studio}
+  STUDIO_OBJECTS_ENDPOINT: ${STUDIO_OBJECTS_ENDPOINT:-}
+  STUDIO_OBJECTS_REGION: ${STUDIO_OBJECTS_REGION:-}
+  AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+  AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  # auto: anthropic when a key is set, else the claude CLI (absent in the image); fake for a demo stack
+  STUDIO_LLM_ADAPTER: ${STUDIO_LLM_ADAPTER:-auto}
+  # observability: empty means off (nothing is sent anywhere). With the observability profile use
+  # OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-lgtm:4318 and the DSN of a GlitchTip project.
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+  SENTRY_DSN: ${SENTRY_DSN:-}
+  STUDIO_LOG_FORMAT: ${STUDIO_LOG_FORMAT:-json}
+
+x-worker: &worker
+  image: studio-api:local
+  restart: unless-stopped
+  environment: *api-env
+  volumes:
+    - objects:/srv/data/objects
+  depends_on:
+    api:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: studio
+      POSTGRES_DB: studio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studio -d studio"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
+    image: studio-api:local
+    restart: unless-stopped
+    environment: *api-env
+    volumes:
+      - objects:/srv/data/objects
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # runs `alembic upgrade head` before serving (see apps/api/Dockerfile)
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3).status == 200 else 1)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  # one worker per pool, so a busy pool never blocks another
+  worker-llm:
+    <<: *worker
+    command: ["python", "-m", "studio.worker", "--pools", "llm"]
+    environment:
+      <<: *api-env
+      OTEL_SERVICE_NAME: studio-worker-llm
+  worker-gen:
+    <<: *worker
+    command: ["python", "-m", "studio.worker", "--pools", "gen"]
+    environment:
+      <<: *api-env
+      OTEL_SERVICE_NAME: studio-worker-gen
+  worker-render:
+    <<: *worker
+    command: ["python", "-m", "studio.worker", "--pools", "render"]
+    environment:
+      <<: *api-env
+      STUDIO_BLOCKING_JOBS: /srv/blocking-jobs
+      OTEL_SERVICE_NAME: studio-worker-render
+    # shares only the jobs volume with blender-sandbox, through group 10200 (docs/blender-sandbox.md)
+    group_add: ["10200"]
+    volumes:
+      - objects:/srv/data/objects
+      - blocking-jobs:/srv/blocking-jobs
+
+  # Blender blocking renders: no network at all; talks to worker-render only through the jobs volume.
+  # Root in the container holds only SETUID, SETGID and KILL, to start each job as an unprivileged uid.
+  blender-sandbox:
+    build:
+      context: ..
+      dockerfile: apps/blender-sandbox/Dockerfile
+    image: studio-blender-sandbox:local
+    restart: unless-stopped
+    user: "0:0"
+    group_add: ["10200"]
+    init: true                    # reaps the orphans of killed jobs
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=512m
+      - /work:mode=1733,size=2g
+    cap_drop: [ALL]
+    cap_add: [SETUID, SETGID, KILL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+    mem_limit: 6g                 # above the per-job 4 GiB address-space limit, so prlimit trips first
+    cpus: 4
+    volumes:
+      - blocking-jobs:/jobs
+
+  web:
+    build:
+      context: ../apps/web
+      args:
+        STUDIO_API_URL: http://api:8000
+    image: studio-web:local
+    restart: unless-stopped
+    environment:
+      # OpenTelemetry for the web server: off while empty (docs/self-hosting/observability.md)
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      OTEL_SERVICE_NAME: studio-web
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${STUDIO_WEB_PORT:-3480}:3000"
+
+volumes:
+  pgdata:
+  objects:
+  blocking-jobs:

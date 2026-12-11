@@ -1,0 +1,53 @@
+entries:
+- id: size-medium
+  kind: preset
+  title: Medium shot
+  group: size
+  label: Medium
+  phrase: medium shot, waist up
+  why: Body language and face together.
+  match: {size: [MS, medium]}
+  sources: [{title: Shot sizes, url: "https://en.wikipedia.org/wiki/Medium_shot"}]
+- id: size-close-up
+  kind: preset
+  title: Close-up
+  group: size
+  label: Close-up
+  phrase: close-up on the face
+  why: Feelings read on the face.
+  match: {size: [CU, close-up]}
+  sources: [{title: Close-up, url: "https://en.wikipedia.org/wiki/Close-up"}]
+- id: lens-35
+  kind: preset
+  title: 35 mm
+  group: lens
+  label: 35 mm
+  phrase: moderately wide field of view with natural perspective
+  why: People with their surroundings.
+  match: {lens_mm: [32, 35, 40]}
+  sources: [{title: Normal lens, url: "https://en.wikipedia.org/wiki/Normal_lens"}]
+- id: lens-50
+  kind: preset
+  title: 50 mm
+  group: lens
+  label: 50 mm
+  phrase: normal field of view, perspective close to the human eye
+  why: A neutral default.
+  match: {lens_mm: [50]}
+  sources: [{title: Normal lens, url: "https://en.wikipedia.org/wiki/Normal_lens"}]
+- id: light-key
+  kind: preset
+  title: Soft key
+  group: light
+  label: Soft key
+  phrase: soft key light from a large window at frame left
+  why: Gentle modelling.
+  sources: [{title: Three-point lighting, url: "https://en.wikipedia.org/wiki/Three-point_lighting"}]
+- id: light-rim
+  kind: preset
+  title: Rim light
+  group: light
+  label: Rim
+  phrase: thin rim light separating the subject from the background
+  why: Separation.
+  sources: [{title: Backlighting, url: "https://en.wikipedia.org/wiki/Backlighting_(lighting_design)"}]

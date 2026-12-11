@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# A provider plugin for the web e2e test of Settings → Installed plugins (open-source-release 7.5): it declares
+# an SDK range this Studio does not ship, so Studio skips it and shows why. Installed only into a test API.
+[project]
+name = "studio-provider-oldsdk"
+version = "0.9.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.entry-points."studio.providers"]
+oldsdk = "studio_provider_oldsdk:OldSdkProvider"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/studio_provider_oldsdk"]

@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: CC-BY-4.0
+name: scenarios
+title: Scenarios and benchmark priors
+version: 1.0.0
+licence: CC-BY-4.0
+description: Kinds of shot (scenarios) matched from the shot plan, used to group verdicts and rank models, and each
+  model's public benchmark score as the starting prior before the team's own verdicts take over.
+maintainers:
+- Studio

@@ -1,0 +1,45 @@
+schema: spec-driven
+
+context: |
+  Product: Studio, an AI film production app for solo makers and production houses.
+  Product reference: docs/product-overview.md (use-case IDs S1..O5 are cited in proposals).
+  Visual reference: ../studio-design/mock/web (tokens in styles.css, one function per screen in preview.js)
+  and ../studio-design/screens/*.png. Craft rules for prompts: craft/house-lessons.md.
+  The original prototype (stdlib Python + Preact) lives in prototype/ and is reference only; its briefs
+  (prototype/server/briefs.py) hold the writing craft and are ported, not rewritten.
+
+  Decisions (2026-12-10, defaults chosen by the orchestrator, user may revisit):
+  - Rebuild on the planned stack rather than grow the prototype.
+  - Monorepo: apps/api (Python 3.12, FastAPI, SQLAlchemy 2, Alembic, Pydantic v2, managed with uv),
+    apps/web (Next.js App Router, TypeScript, typed client generated from the API's OpenAPI),
+    packs/ (content packs as YAML/Markdown), deploy/ (docker compose).
+  - Database: Postgres 17. Every tenant table carries company_id; row-level security enforces isolation.
+    Dev DB runs in Docker on a dev box (loopback port 55440, reached via SSH tunnel); URLs in .env.
+  - Auth: self-hosted email + password (argon2), server-side sessions in an HttpOnly cookie, CSRF and
+    Origin checks. No third-party identity provider.
+  - Jobs: Postgres queue (SELECT ... FOR UPDATE SKIP LOCKED), worker pools llm, gen, render; retries with
+    backoff; progress streamed to the browser with SSE.
+  - LLM calls go through an adapter. Default adapter shells out to the logged-in `claude -p` CLI (as the
+    prototype does); an Anthropic API adapter is used when ANTHROPIC_API_KEY is set; a fake adapter is used
+    in tests. Tests never call a real model.
+  - Generation providers are plugins with estimate(), generate(), status(). Ship: a mock provider (tests,
+    demos), local ComfyUI on the dev box GPU. Hosted vendors are bring-your-own-key.
+  - Objects: existing storage adapters (local disk or S3-compatible), signed URLs for media.
+  - Licence AGPL-3.0 for core; packs CC-BY-4.0.
+
+  Principles every change must keep:
+  - A solo maker never sees a team feature they do not need.
+  - The copilot and MCP server use the same API and permissions as the buttons; no private endpoints.
+  - Nothing paid runs without a quote and an explicit yes.
+  - Every output records what made it (prompt, presets, references, model, seed, settings, versions).
+  - Nothing is rewritten silently: versions are append-only; upstream changes flag downstream "needs a look".
+
+rules:
+  proposal:
+    - Cite the use-case IDs from docs/product-overview.md that the change delivers.
+    - State what is out of scope for this change.
+  tasks:
+    - Every task that adds behaviour includes its tests (pytest for the API, Playwright for key web flows).
+    - Keep tasks small enough to finish and verify in one sitting.
+  design:
+    - Name the tables, endpoints and screens added, and how permissions apply to each.

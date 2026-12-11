@@ -1,0 +1,8 @@
+# Gate A (premise). Ported word for word from prototype/server/films.py GATES["premise"]
+# (FILM_HARNESS.md §4). Shipped by development-stages.
+checks:
+  - One-Sentence Ache written
+  - Send Test passes with a specific person type
+  - Most people who aren't doing well would recognise themselves
+  - "Irony engine named: what we know that the characters don't"
+  - "The clip identified: one scene that stands alone at 60–90s"

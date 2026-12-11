@@ -1,0 +1,100 @@
+# SPDX-License-Identifier: CC-BY-4.0
+entries:
+- id: lens-24
+  kind: preset
+  title: 24 mm wide
+  group: lens
+  label: 24 mm wide
+  phrase: wide-angle field of view, deep focus, near things look large and far things small
+  why: Takes in the whole space and exaggerates depth; keep faces away from the frame edge.
+  match:
+    lens_mm:
+    - 18
+    - 21
+    - 24
+    - 25
+    - 28
+  sources:
+  - title: 'Focal Length: An Easy Guide to Using and Understanding Camera Lenses (StudioBinder)'
+    url: https://www.studiobinder.com/blog/focal-length-camera-lenses-explained/
+    accessed: '2026-12-10'
+  - title: Wide-angle lens - Wikipedia
+    url: https://en.wikipedia.org/wiki/Wide-angle_lens
+    accessed: '2026-12-10'
+- id: lens-35
+  kind: preset
+  title: 35 mm
+  group: lens
+  label: 35 mm
+  phrase: moderately wide field of view with natural perspective
+  why: Shows people with their surroundings without obvious distortion.
+  match:
+    lens_mm:
+    - 32
+    - 35
+    - 40
+  sources:
+  - title: 'Focal Length: An Easy Guide to Using and Understanding Camera Lenses (StudioBinder)'
+    url: https://www.studiobinder.com/blog/focal-length-camera-lenses-explained/
+    accessed: '2026-12-10'
+  - title: Normal lens - Wikipedia
+    url: https://en.wikipedia.org/wiki/Normal_lens
+    accessed: '2026-12-10'
+- id: lens-50
+  kind: preset
+  title: 50 mm
+  group: lens
+  label: 50 mm
+  phrase: normal field of view, perspective close to the human eye
+  why: Feels like looking at the scene in person; a neutral default.
+  match:
+    lens_mm:
+    - 45
+    - 50
+    - 55
+  sources:
+  - title: Normal lens - Wikipedia
+    url: https://en.wikipedia.org/wiki/Normal_lens
+    accessed: '2026-12-10'
+  - title: 'Lens Basics #5: Perspective (Canon)'
+    url: https://snapshot.asia.canon/en/article/lens-basics-5-perspective
+    accessed: '2026-12-10'
+- id: lens-85
+  kind: preset
+  title: 85 mm portrait
+  group: lens
+  label: 85 mm portrait
+  phrase: short telephoto field of view, shallow depth of field, soft background
+  why: 'Flattering for faces: features keep their proportions and the background falls away.'
+  match:
+    lens_mm:
+    - 75
+    - 85
+    - 90
+    - 100
+  sources:
+  - title: Telephoto lens - Wikipedia
+    url: https://en.wikipedia.org/wiki/Telephoto_lens
+    accessed: '2026-12-10'
+  - title: 'Focal Length: An Easy Guide to Using and Understanding Camera Lenses (StudioBinder)'
+    url: https://www.studiobinder.com/blog/focal-length-camera-lenses-explained/
+    accessed: '2026-12-10'
+- id: lens-135
+  kind: preset
+  title: 135 mm telephoto
+  group: lens
+  label: 135 mm telephoto
+  phrase: telephoto field of view, background compressed close behind the subject
+  why: Stacks layers together and isolates a person; reads as watched from a distance.
+  match:
+    lens_mm:
+    - 135
+    - 150
+    - 200
+  sources:
+  - title: Telephoto lens - Wikipedia
+    url: https://en.wikipedia.org/wiki/Telephoto_lens
+    accessed: '2026-12-10'
+  - title: Perspective distortion - Wikipedia
+    url: https://en.wikipedia.org/wiki/Perspective_distortion
+    accessed: '2026-12-10'

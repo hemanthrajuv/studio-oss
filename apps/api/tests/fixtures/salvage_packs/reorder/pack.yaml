@@ -1,0 +1,4 @@
+name: salvage-reorder
+version: "0.1.0"
+licence: CC-BY-4.0
+description: Fixture salvage ladder that puts punch-in before retrim (takes-and-edits tests).

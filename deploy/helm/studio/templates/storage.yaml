@@ -1,0 +1,15 @@
+{{/* SPDX-License-Identifier: AGPL-3.0-or-later */}}
+{{- if eq .Values.objects.backend "local" }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-objects
+  labels: {{- include "studio.labels" . | nindent 4 }}
+  annotations: {"helm.sh/resource-policy": keep}   # media survives `helm uninstall`
+spec:
+  accessModes: [{{ .Values.objects.persistence.accessMode }}]
+  {{- with .Values.objects.persistence.storageClass }}
+  storageClassName: {{ . }}
+  {{- end }}
+  resources: {requests: {storage: {{ .Values.objects.persistence.size }}}}
+{{- end }}

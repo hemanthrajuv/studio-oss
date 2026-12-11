@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Paths that never leave the private repository. Read by scripts/export-public.sh (not copied),
+# scripts/check_headers.py and scripts/check_private.py (not checked: they are not public).
+# One git pathspec-style prefix per line; a trailing slash means a folder.
+#
+# Personal agent tooling and session state
+.claude/
+.wolf/
+apps/api/.wolf/
+apps/web/.wolf/
+CLAUDE.md
+apps/web/AGENTS.md
+apps/web/CLAUDE.md
+# Dev-box tooling of the prototype
+prototype/devbox/
+# Local databases and objects
+data/
+recordings/
+# Private craft notes: the internal craft database is not part of the open product.
+# craft/house-lessons.md stays here until the owner clears it (open question in the design).
+craft/
+# Secrets (only the .example files are tracked; listed so a stray copy is never exported)
+.env
+deploy/.env

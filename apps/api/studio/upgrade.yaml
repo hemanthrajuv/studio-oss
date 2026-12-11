@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# What each release asks of an install. `python -m studio.doctor --env .env` and the API's start-up check
+# read this file; every release adds an entry here and a section to UPGRADING.md (the `notes` anchor).
+#
+# required: settings that must be set in production. `alternatives` satisfy the same need; `when` limits
+# the requirement to installs where another setting has the given value.
+releases:
+  - version: 0.1.0
+    notes: "UPGRADING.md#010"
+    required:
+      - name: STUDIO_SECRET_KEY
+        help: "Signs sessions and encrypts provider keys. Generate with: openssl rand -hex 32"
+      - name: STUDIO_DATABASE_URL
+        help: "Postgres URL of the owner role, e.g. postgresql+psycopg://studio:<password>@postgres:5432/studio"
+      - name: STUDIO_APP_DB_PASSWORD
+        alternatives: [STUDIO_APP_DATABASE_URL]
+        help: "Password of the studio_app role (row-level security applies to it)"
+      - name: STUDIO_APP_ORIGIN
+        help: "The address people open in the browser, e.g. https://studio.example.org"
+      - name: STUDIO_OBJECTS_BUCKET
+        when: {STUDIO_OBJECTS_BACKEND: s3}
+        help: "Bucket for media when the object store is S3-compatible"

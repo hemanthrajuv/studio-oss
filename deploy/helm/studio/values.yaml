@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Studio Helm chart values (docs/self-hosting/helm.md). One release per namespace: the web image reaches the
+# API at http://api:8000, so the API Service is named `api`.
+
+image:
+  prefix: ghcr.io/studio-org          # images: <prefix>/studio-api, studio-web, studio-blender-sandbox
+  tag: ""                             # default: the chart's appVersion
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+# The address people open (checked against the Origin header). Required.
+publicUrl: ""
+
+# Secrets come from a Kubernetes Secret you create (never from values). Keys:
+#   secret-key          required  STUDIO_SECRET_KEY (openssl rand -hex 32)
+#   app-db-password     required  password the migrations give the studio_app role
+#   database-url        required unless postgres.bundled: postgresql+psycopg://studio:<pw>@<host>:5432/studio
+#   anthropic-api-key, sentry-dsn, aws-access-key-id, aws-secret-access-key, smtp-url   optional
+existingSecret: ""
+
+postgres:
+  # true: a CloudNativePG Cluster (the CloudNativePG operator must be installed in the cluster first)
+  bundled: false
+  instances: 1
+  storage: 10Gi
+  storageClass: ""
+
+objects:
+  backend: s3                         # s3 (recommended on a cluster) or local (a shared volume)
+  bucket: studio
+  endpoint: ""
+  region: ""
+  # backend local: one volume mounted by the API and every worker. Several nodes need ReadWriteMany.
+  persistence:
+    size: 50Gi
+    accessMode: ReadWriteMany
+    storageClass: ""
+
+llmAdapter: auto                      # auto | anthropic | fake
+mail:
+  backend: console                    # console | smtp (smtp-url in the secret)
+  from: "Studio <studio@localhost>"
+
+observability:
+  otlpEndpoint: ""                    # e.g. http://otel-collector.observability:4318
+  logFormat: json
+
+api:
+  replicas: 2
+  resources: {requests: {cpu: 250m, memory: 512Mi}, limits: {memory: 2Gi}}
+
+web:
+  replicas: 2
+  resources: {requests: {cpu: 100m, memory: 256Mi}, limits: {memory: 1Gi}}
+
+# one Deployment per pool, so a busy pool never blocks another
+workers:
+  llm: {replicas: 1, concurrency: 2, resources: {requests: {cpu: 100m, memory: 512Mi}, limits: {memory: 2Gi}}}
+  gen: {replicas: 1, concurrency: 2, resources: {requests: {cpu: 100m, memory: 512Mi}, limits: {memory: 2Gi}}}
+  render: {replicas: 1, concurrency: 1, resources: {requests: {cpu: "1", memory: 2Gi}, limits: {memory: 6Gi}}}
+
+# Blender blocking renders: a pod with no network (NetworkPolicy) sharing a jobs volume with the render worker.
+# Off by default: it needs a ReadWriteMany volume or both pods on one node, and a CNI that enforces NetworkPolicy.
+blenderSandbox:
+  enabled: false
+  jobsVolume: {size: 10Gi, accessMode: ReadWriteMany, storageClass: ""}
+
+migrations:
+  backoffLimit: 0                     # a failed migration stops the upgrade; the old version keeps serving
+  activeDeadlineSeconds: 900
+
+ingress:
+  enabled: true
+  className: ""
+  host: ""                            # e.g. studio.example.org
+  annotations: {}
+  tls: []                             # [{secretName: studio-tls, hosts: [studio.example.org]}]

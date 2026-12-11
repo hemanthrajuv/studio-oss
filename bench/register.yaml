@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The benchmark register. Every benchmark the harness runs has an entry, and `python -m bench run` refuses any
+# entry without `checked_on` and `checked_by`: someone verified the name, version, source and licence (of the
+# data and of the scorer's code and weights) on that date. Re-check and update the date when a version changes.
+benchmarks:
+  geneval:
+    name: "GenEval: An Object-Focused Framework for Evaluating Text-to-Image Alignment"
+    version: "djghosh13/geneval@af4902f24d3ca90ebbb446dd9891a59e0f82725f (553 prompts, prompts/evaluation_metadata.jsonl)"
+    source_url: "https://github.com/djghosh13/geneval"
+    paper_url: "https://arxiv.org/abs/2310.11513"
+    licence: >-
+      MIT (code and prompts). Scorer weights: Mask2Former Swin-S COCO from OpenMMLab mmdetection (Apache-2.0)
+      and CLIP ViT-L-14 OpenAI weights through open_clip (MIT).
+    scorer: >-
+      evaluation/evaluate_images.py at the pinned commit (Mask2Former detection plus CLIP colour
+      classification); an image is correct or not, and the score is the share of correct images.
+    kind: image
+    adapter: geneval
+    checked_on: "2026-12-11"
+    checked_by: "st-lsweb (open-source-release 8.1)"
+  arcface-cast-set:
+    name: "Cast-set identity check (ArcFace cosine similarity against a fixed cast of reference faces)"
+    version: "insightface 2.1 (PyPI), ArcFace model pack buffalo_l; cast set not yet assembled"
+    source_url: "https://github.com/deepinsight/insightface"
+    licence: >-
+      InsightFace code: MIT. Its pretrained recognition models (buffalo_l included) are for non-commercial
+      research only, and since 2025-11-24 InsightFace asks for licensing contact for them. The cast set itself
+      must be Studio's own consented or openly licensed faces, never scraped.
+    scorer: "Mean cosine similarity between ArcFace embeddings of each output face and its cast member's reference"
+    kind: image
+    adapter: null
+    # Unchecked on purpose, so the CLI refuses it (no checked_on / checked_by).
+    dropped: >-
+      Dropped from the first benchmark (decided 2026-12-11 for the owner): the pretrained ArcFace weights are
+      non-commercial. Verified 2026-12-11 by st-lsweb; a run needs a commercially licensed face model or the
+      owner's decision on these weights and how results may be published, then a fresh check.

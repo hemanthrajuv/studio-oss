@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: CC-BY-4.0
+name: composition-rubric
+title: Composition rubric
+version: 1.1.0
+licence: CC-BY-4.0
+description: The rubrics automatic checks score keyframes and takes against (keyframe-basics, take-basics), plus
+  short composition notes. Criteria keys match review-and-approval's built-in rubric file so earlier check results
+  keep their keys.
+maintainers:
+- Studio

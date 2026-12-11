@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: CC-BY-4.0
+tests:
+- rule: one_default_scenario
+- rule: benchmarks_reference_scenarios
+- rule: linked_source

@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Licences of files that cannot carry an inline SPDX header (JSON, lock files, media, plain docs).
+# Read by scripts/check_headers.py and compatible with the REUSE tool (https://reuse.software).
+# Source files always carry their own header; see CONTRIBUTING.md for the folder rules.
+version = 1
+
+[[annotations]]
+path = ["packs/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Studio contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["packages/studio-plugin-sdk/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Studio contributors"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["plugins/template-provider/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Studio contributors"
+SPDX-License-Identifier = "MIT-0"
+
+# Third-party code vendored by the prototype (reference only), kept under its own licence.
+[[annotations]]
+path = ["prototype/web/vendor/preact.module.js"]
+precedence = "override"
+SPDX-FileCopyrightText = "Jason Miller and Preact contributors"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["prototype/web/vendor/htm.module.js"]
+precedence = "override"
+SPDX-FileCopyrightText = "Google LLC (htm, developit/htm)"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Everything else in the repository: core (data files, docs, configs, generated sample media).
+[[annotations]]
+path = ["**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Studio contributors"
+SPDX-License-Identifier = "AGPL-3.0-or-later"

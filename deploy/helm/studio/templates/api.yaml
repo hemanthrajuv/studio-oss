@@ -1,0 +1,61 @@
+{{/* SPDX-License-Identifier: AGPL-3.0-or-later */}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-api
+  labels: {{- include "studio.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+spec:
+  replicas: {{ .Values.api.replicas }}
+  selector:
+    matchLabels: {app.kubernetes.io/instance: {{ .Release.Name }}, app.kubernetes.io/component: api}
+  template:
+    metadata:
+      labels: {{- include "studio.labels" . | nindent 8 }}
+        app.kubernetes.io/component: api
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- include "studio.podSecurity" . | nindent 6 }}
+      initContainers:
+        - name: wait-for-schema
+          image: {{ include "studio.apiImage" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["python", "-m", "studio.ops.wait_schema", "--timeout", "900"]
+          env: {{- include "studio.env" . | nindent 12 }}
+          {{- include "studio.containerSecurity" . | nindent 10 }}
+      containers:
+        - name: api
+          image: {{ include "studio.apiImage" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["uvicorn", "studio.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers",
+                    "--forwarded-allow-ips=*"]
+          env:
+            {{- include "studio.env" . | nindent 12 }}
+            - {name: OTEL_SERVICE_NAME, value: studio-api}
+          ports: [{name: http, containerPort: 8000}]
+          livenessProbe:
+            httpGet: {path: /api/health, port: http}
+            periodSeconds: 10
+            failureThreshold: 6
+          readinessProbe:
+            httpGet: {path: /api/ready, port: http}
+            periodSeconds: 5
+            failureThreshold: 3
+          resources: {{- toYaml .Values.api.resources | nindent 12 }}
+          volumeMounts: {{- include "studio.objectsMount" . | nindent 12 }}
+            - {name: tmp, mountPath: /tmp}
+          {{- include "studio.containerSecurity" . | nindent 10 }}
+      volumes: {{- include "studio.objectsVolume" . | nindent 8 }}
+        - {name: tmp, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api   # the web image reaches the API at http://api:8000
+  labels: {{- include "studio.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+spec:
+  selector: {app.kubernetes.io/instance: {{ .Release.Name }}, app.kubernetes.io/component: api}
+  ports: [{name: http, port: 8000, targetPort: http}]

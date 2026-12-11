@@ -1,0 +1,64 @@
+# Optional observability for the compose stack, all on this machine (docs/self-hosting/observability.md):
+#   docker compose -f deploy/compose.yaml -f deploy/compose.observability.yaml --env-file deploy/.env \
+#     --profile observability up -d
+# Then set OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-lgtm:4318 and SENTRY_DSN (a GlitchTip project's DSN)
+# in deploy/.env and run the same command again, so the API and workers pick them up.
+services:
+  # Grafana with Tempo (traces), Prometheus (metrics) and Loki (logs) behind one OTLP endpoint.
+  otel-lgtm:
+    image: grafana/otel-lgtm:0.42.0
+    profiles: ["observability"]
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in deploy/.env for the observability profile}
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3481}:3000"
+    volumes:
+      - lgtm:/data
+
+  # GlitchTip: error reports over the Sentry protocol. Create a project in its UI and put its DSN in SENTRY_DSN.
+  glitchtip-postgres:
+    image: postgres:17
+    profiles: ["observability"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: glitchtip
+      POSTGRES_DB: glitchtip
+      POSTGRES_PASSWORD: ${GLITCHTIP_DB_PASSWORD:?set GLITCHTIP_DB_PASSWORD in deploy/.env for the observability profile}
+    volumes:
+      - glitchtip-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U glitchtip -d glitchtip"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  glitchtip-valkey:
+    image: valkey/valkey:8-alpine
+    profiles: ["observability"]
+    restart: unless-stopped
+  glitchtip:
+    image: glitchtip/glitchtip:7.0.1
+    profiles: ["observability"]
+    restart: unless-stopped
+    depends_on:
+      glitchtip-postgres:
+        condition: service_healthy
+      glitchtip-valkey:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgres://glitchtip:${GLITCHTIP_DB_PASSWORD}@glitchtip-postgres:5432/glitchtip
+      VALKEY_URL: redis://glitchtip-valkey:6379/0
+      SECRET_KEY: ${GLITCHTIP_SECRET_KEY:?set GLITCHTIP_SECRET_KEY in deploy/.env for the observability profile}
+      GLITCHTIP_DOMAIN: ${GLITCHTIP_URL:-http://localhost:3482}
+      PORT: "8000"
+      EMAIL_URL: consolemail://
+      ENABLE_USER_REGISTRATION: "true"   # sign up the first account, then set it to false
+    ports:
+      - "127.0.0.1:${GLITCHTIP_PORT:-3482}:8000"
+    volumes:
+      - glitchtip-uploads:/code/uploads
+
+volumes:
+  lgtm:
+  glitchtip-pgdata:
+  glitchtip-uploads:

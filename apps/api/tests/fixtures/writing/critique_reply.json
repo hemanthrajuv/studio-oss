@@ -1,0 +1,50 @@
+{
+  "working": ["The empty hook: one image carries the whole loss."],
+  "false": [
+    {"quote": "You're still up? It's nearly two — come to bed.",
+     "why": "Daniel speaks as if nothing is wrong on the night a man is missing.",
+     "better": "He puts a second mug down beside her and says nothing.",
+     "criterion": "specificity"}
+  ],
+  "gate_b": {
+    "invariants": [{"check": "The ache is visible in the first image", "status": "present", "note": "The empty hook."}],
+    "plants_payoffs": [{"plant": "The empty hook", "payoff": "Mara hangs the last tag back", "orphan": false},
+                       {"plant": "The pencil is almost gone", "payoff": "", "orphan": true}],
+    "timeline": [{"at": "Act one", "ages_dates": "Mara 40s; the night of the collapse", "contradiction": ""}],
+    "conveniences": [{"quote": "The cage rises.", "note": "The rescue happens off screen, at the writer's convenience."}],
+    "fresh_mind": [{"quote": "Mara hangs the last tag back on its hook.", "problem": "attribution: whose tag?", "rewrite": "Mara hangs Tomas's tag back on its hook."}]
+  },
+  "hook_coherence_payoff": [
+    {"check": "hook", "verdict": "strong", "quote": "Eleven hang. One hook is empty.", "why": "A countable absence.", "fix": "Keep it."},
+    {"check": "coherence", "verdict": "weak", "quote": "The cage rises.", "why": "Nothing causes the rescue.", "fix": "Mara rings the pit bell once before the cage rises."},
+    {"check": "payoff", "verdict": "missing", "quote": "Mara hangs the last tag back on its hook.", "why": "Eleven men came up; whose tag does she hang?", "fix": "Show the twelfth tag still in her hand."}
+  ],
+  "muted_read": "With the sound off the story still reads up to the pithead.",
+  "montage": "",
+  "gaps": [
+    {"question": "What happened to the twelfth miner?", "where": "EXT. PITHEAD - DAWN", "quote": "Eleven men step out into the grey light.",
+     "open_on_purpose": false, "what_openness_does": "", "fill": "Insert: the twelfth tag in Mara's fist as the cage empties."},
+    {"question": "Who was the twelfth miner to Mara?", "where": "INT. MINE OFFICE - NIGHT", "quote": "",
+     "open_on_purpose": true, "what_openness_does": "The ache is carried out of the room.", "fill": ""}
+  ],
+  "diagnostics": [{"test": "so-what", "failure": "Daniel's scene changes nothing."}],
+  "summary": ["Make the payoff a visible choice: whose tag she hangs.", "Fill the twelfth miner gap with one insert.", "Give the rescue a cause."],
+  "notes": [
+    {"kind": "false", "quote": "You're still up? It's nearly two — come to bed.", "issue": "False normality.", "fix": "A silent second mug.", "criterion": "specificity"},
+    {"kind": "fix", "quote": "Mara hangs the last tag back on its hook.", "issue": "The payoff is unclear.", "fix": "Show whose tag.", "criterion": "payoff"},
+    {"kind": "gap", "quote": "The twelfth man walks out whistling.", "issue": "Paraphrased: this line is not in the draft.", "fix": "None.", "criterion": null}
+  ],
+  "facts": [
+    {"fact": "Twelve men went down; eleven tags hang on the board.", "kind": "decided", "where": "INT. MINE OFFICE - NIGHT"},
+    {"fact": "Who the twelfth miner was to Mara", "kind": "open", "where": "whole film"}
+  ],
+  "rubric_scores": {
+    "hook": {"score": 0.9, "reason": "The empty hook is a promise."},
+    "coherence": {"score": 0.5, "reason": "The rescue has no cause."},
+    "payoff": {"score": 0.4, "reason": "The final choice is unclear."},
+    "want_vs_need": {"score": 0.7, "reason": "She wants them all up; she needs to let one go."},
+    "specificity": {"score": 0.8, "reason": "Brass tags, the pencil."},
+    "turns_not_polish": {"score": 0.6, "reason": "Daniel's scene does not turn."},
+    "one_pass_clarity": {"score": 0.7, "reason": "One attribution slip."}
+  }
+}

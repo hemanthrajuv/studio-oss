@@ -1,0 +1,3 @@
+# The shipped library: show SQL in local diffs (textconv set by `make setup`), never text-merge the binary.
+# Resolve conflicts in library/library.sql, then `python -m studio.library build`.
+library/*.sqlite diff=sqlite3 merge=binary

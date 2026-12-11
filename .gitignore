@@ -1,0 +1,30 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# local storage (sqlite db + local object store)
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# local secrets
+.env
+.env.*
+!.env.example
+
+# python (apps/api)
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# node (apps/web)
+node_modules/
+.next/
+apps/web/test-results/
+apps/web/playwright-report/
+*.tsbuildinfo
+
+# recorded videos, traces and screenshots from e2e and QA runs
+/recordings/

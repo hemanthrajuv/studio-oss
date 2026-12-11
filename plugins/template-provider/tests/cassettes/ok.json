@@ -1,0 +1,72 @@
+{
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "url": "https://api.vendor.example/v1/jobs"
+   },
+   "response": {
+    "status": 200,
+    "json": {
+     "id": "job-1"
+    }
+   },
+   "paid": true
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "https://api.vendor.example/v1/jobs/job-1"
+   },
+   "response": {
+    "status": 200,
+    "json": {
+     "state": "queued",
+     "progress": 0.5
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "https://api.vendor.example/v1/jobs/job-1"
+   },
+   "response": {
+    "status": 200,
+    "json": {
+     "state": "running",
+     "progress": 0.5
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "https://api.vendor.example/v1/jobs/job-1"
+   },
+   "response": {
+    "status": 200,
+    "json": {
+     "state": "done",
+     "images": [
+      "https://cdn.vendor.example/job-1/0.png"
+     ],
+     "cost_usd": 0.04
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "https://cdn.vendor.example/job-1/0.png"
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "content-type": "image/png"
+    },
+    "body_base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP43+AAAARBAcAM0e2RAAAAAElFTkSuQmCC"
+   }
+  }
+ ]
+}

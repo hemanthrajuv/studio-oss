@@ -1,0 +1,217 @@
+# SPDX-License-Identifier: CC-BY-4.0
+entries:
+- id: light-three-point
+  kind: preset
+  title: Three-point
+  group: light
+  label: Three-point
+  phrase: soft key light from one side at about 45 degrees, gentle fill from the other, a back light rimming the
+    hair
+  why: 'The clean, readable default: shapes the face and separates it from the background.'
+  sources:
+  - title: Three-point lighting - Wikipedia
+    url: https://en.wikipedia.org/wiki/Three-point_lighting
+    accessed: '2026-12-10'
+  - title: 'Three-Point Video Lighting: Key, Fill, & Backlight Setup Guide (StudioBinder)'
+    url: https://www.studiobinder.com/blog/three-point-lighting/
+    accessed: '2026-12-10'
+- id: light-high-key
+  kind: preset
+  title: High key
+  group: light
+  label: High key
+  phrase: bright, even, low-contrast light with soft shadows
+  why: Upbeat and open; suits comedy, daytime interiors and product moments.
+  sources:
+  - title: High-key lighting - Wikipedia
+    url: https://en.wikipedia.org/wiki/High-key_lighting
+    accessed: '2026-12-10'
+  - title: What is High Key Lighting — Examples & Creative Uses (StudioBinder)
+    url: https://www.studiobinder.com/blog/what-is-high-key-lighting/
+    accessed: '2026-12-10'
+- id: light-low-key
+  kind: preset
+  title: Low key
+  group: light
+  label: Low key
+  phrase: single hard key light, little fill, deep shadows and high contrast
+  why: Moody and tense; suits night, secrets, thrillers.
+  sources:
+  - title: Low-key lighting - Wikipedia
+    url: https://en.wikipedia.org/wiki/Low-key_lighting
+    accessed: '2026-12-10'
+  - title: What is Low Key Lighting — Definition, Examples in Photo & Film (StudioBinder)
+    url: https://www.studiobinder.com/blog/what-is-low-key-lighting/
+    accessed: '2026-12-10'
+- id: light-rembrandt
+  kind: preset
+  title: Rembrandt
+  group: light
+  label: Rembrandt
+  phrase: key light high and to one side, a small triangle of light on the shadowed cheek
+  why: Sculpted, painterly faces with drama but full readability.
+  sources:
+  - title: Rembrandt lighting - Wikipedia
+    url: https://en.wikipedia.org/wiki/Rembrandt_lighting
+    accessed: '2026-12-10'
+  - title: 9 Types of Portrait Lighting | PPMag | Professional Photographers of America
+    url: https://www.ppa.com/ppmag/articles/9-types-of-portrait-lighting
+    accessed: '2026-12-10'
+- id: light-butterfly
+  kind: preset
+  title: Butterfly
+  group: light
+  label: Butterfly
+  phrase: key light high and straight in front of the face, a small shadow under the nose
+  why: Glamorous and symmetrical; flatters cheekbones.
+  sources:
+  - title: What is Butterfly Lighting — Definition, Examples and Setups (StudioBinder)
+    url: https://www.studiobinder.com/blog/what-is-butterfly-lighting/
+    accessed: '2026-12-10'
+  - title: 9 Types of Portrait Lighting | PPMag | Professional Photographers of America
+    url: https://www.ppa.com/ppmag/articles/9-types-of-portrait-lighting
+    accessed: '2026-12-10'
+- id: light-split
+  kind: preset
+  title: Split
+  group: light
+  label: Split
+  phrase: light fully from one side, half the face lit and half in shadow
+  why: Stark and divided; a person torn or hiding something.
+  sources:
+  - title: Portrait Lighting Setup Guide — 8 Ways to Shoot Great Portraits (StudioBinder)
+    url: https://www.studiobinder.com/blog/portrait-lighting-setup-guide/
+    accessed: '2026-12-10'
+  - title: 9 Types of Portrait Lighting | PPMag | Professional Photographers of America
+    url: https://www.ppa.com/ppmag/articles/9-types-of-portrait-lighting
+    accessed: '2026-12-10'
+- id: light-rim
+  kind: preset
+  title: Rim light
+  group: light
+  label: Rim light
+  phrase: light from behind the subject outlining hair and shoulders
+  why: Lifts a person off a dark background; adds a halo of separation.
+  sources:
+  - title: Backlighting (lighting design) - Wikipedia
+    url: https://en.wikipedia.org/wiki/Backlighting_(lighting_design)
+    accessed: '2026-12-10'
+  - title: 9 Types of Portrait Lighting | PPMag | Professional Photographers of America
+    url: https://www.ppa.com/ppmag/articles/9-types-of-portrait-lighting
+    accessed: '2026-12-10'
+- id: light-silhouette
+  kind: preset
+  title: Silhouette
+  group: light
+  label: Silhouette
+  phrase: subject in dark silhouette against a bright window or sky
+  why: Hides the face and keeps the shape; mystery, anonymity or a graphic image.
+  sources:
+  - title: Silhouette - Wikipedia
+    url: https://en.wikipedia.org/wiki/Silhouette
+    accessed: '2026-12-10'
+  - title: All You Need to Create Stunning Lighting—A Window | No Film School
+    url: https://nofilmschool.com/create-cinematic-lighting-with-window
+    accessed: '2026-12-10'
+- id: light-motivated-practical
+  kind: preset
+  title: Practical source
+  group: light
+  label: Practical source
+  phrase: light coming from a lamp visible in the frame, falling off into the room
+  why: 'Believable: the viewer sees where the light comes from.'
+  sources:
+  - title: What is Motivated Lighting in Film — Building a World with Light (StudioBinder)
+    url: https://www.studiobinder.com/blog/what-is-motivated-lighting/
+    accessed: '2026-12-10'
+  - title: What is Practical Lighting in Film? Tips and Techniques Explained (StudioBinder)
+    url: https://www.studiobinder.com/blog/what-is-practical-lighting/
+    accessed: '2026-12-10'
+  - title: What Is Motivated Lighting in Film? Definition and Techniques for Filmmakers | No Film School
+    url: https://nofilmschool.com/motivated-lighting
+    accessed: '2026-12-10'
+  - House lessons (craft/house-lessons.md), "relight from the room's own visible source"
+- id: light-soft-window
+  kind: preset
+  title: Soft window light
+  group: light
+  label: Soft window light
+  phrase: soft daylight from a large window to one side, gentle gradual shadows
+  why: Natural and intimate; a big nearby source wraps the face softly.
+  sources:
+  - title: 'Shot Craft: Light Quality 101 (American Society of Cinematographers)'
+    url: https://theasc.com/articles/shot-craft-light-quality-101
+    accessed: '2026-12-10'
+  - title: Achieve Perfect Natural Window Lighting with These Tips | No Film School
+    url: https://nofilmschool.com/tips-for-windows-and-lighting
+    accessed: '2026-12-10'
+  - title: 'Lighting Basic: Hard and Soft Light (Canon)'
+    url: https://snapshot.canon-asia.com/article/lighting-basic-hard-and-soft-light
+    accessed: '2026-12-10'
+- id: light-hard-sun
+  kind: preset
+  title: Hard sunlight
+  group: light
+  label: Hard sunlight
+  phrase: direct midday sun, crisp hard-edged shadows
+  why: Heat, exposure, harshness; nowhere to hide.
+  sources:
+  - title: 'Shot Craft: Light Quality 101 (American Society of Cinematographers)'
+    url: https://theasc.com/articles/shot-craft-light-quality-101
+    accessed: '2026-12-10'
+  - title: 'Lighting Basic: Hard and Soft Light (Canon)'
+    url: https://snapshot.canon-asia.com/article/lighting-basic-hard-and-soft-light
+    accessed: '2026-12-10'
+- id: light-golden-hour
+  kind: preset
+  title: Golden hour
+  group: light
+  label: Golden hour
+  phrase: low warm sun just before sunset, long soft shadows
+  why: Warm, nostalgic, romantic; flattering on skin.
+  sources:
+  - title: Golden hour (photography) - Wikipedia
+    url: https://en.wikipedia.org/wiki/Golden_hour_(photography)
+    accessed: '2026-12-10'
+  - title: When is Golden Hour? How to Capture the Perfect Light (StudioBinder)
+    url: https://www.studiobinder.com/blog/when-is-golden-hour/
+    accessed: '2026-12-10'
+- id: light-blue-hour
+  kind: preset
+  title: Blue hour
+  group: light
+  label: Blue hour
+  phrase: deep blue twilight after sunset, the sky still bright, windows lit warm
+  why: Quiet and melancholy; the day ending.
+  sources:
+  - title: Blue hour - Wikipedia
+    url: https://en.wikipedia.org/wiki/Blue_hour
+    accessed: '2026-12-10'
+- id: light-moonlight
+  kind: preset
+  title: Moonlight
+  group: light
+  label: Moonlight
+  phrase: dim cool moonlight from one direction, soft shadows, faces still readable
+  why: Night that the viewer can still see into; cool and hushed.
+  sources:
+  - title: Day for night - Wikipedia
+    url: https://en.wikipedia.org/wiki/Day_for_night
+    accessed: '2026-12-10'
+  - title: 5 Tips for Shooting Night Exteriors | No Film School
+    url: https://nofilmschool.com/tips-shooting-night-exteriors
+    accessed: '2026-12-10'
+- id: light-tungsten-daylight-mix
+  kind: preset
+  title: Warm inside, cool outside
+  group: light
+  label: Warm inside, cool outside
+  phrase: warm lamp light indoors against cool blue daylight through the window
+  why: Mixed colour temperatures separate inside from outside and set a mood.
+  sources:
+  - title: Color temperature - Wikipedia
+    url: https://en.wikipedia.org/wiki/Color_temperature
+    accessed: '2026-12-10'
+  - title: What is Color Temperature & Why It's Important in Photo & Film (StudioBinder)
+    url: https://www.studiobinder.com/blog/what-is-color-temperature/
+    accessed: '2026-12-10'

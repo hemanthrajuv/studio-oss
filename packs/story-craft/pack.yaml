@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: CC-BY-4.0
+id: story-craft
+version: 1
+name: story-craft
+title: Story craft
+licence: CC-BY-4.0
+description: >
+  Short craft notes the writing stages give the model with every premise, script and critique run.
+  Written fresh for Studio; each note cites where its ideas come from.
+files:
+  - premise.md
+  - script.md
+  - critique.md
+sources:
+  - Kenn Adams, the story spine, as used in Pixar in a Box, Khan Academy (2015).
+  - Robert McKee, Story (1997).
+  - Lisa Cron, Wired for Story (2012).
+  - Blake Snyder, Save the Cat! (2005).
+  - K. M. Weiland, Creating Character Arcs (2016).
+  - Trey Parker and Matt Stone, "but / therefore", NYU guest lecture (2011).
+  - Jonah Berger, Contagious (2013): why people share (the send test).

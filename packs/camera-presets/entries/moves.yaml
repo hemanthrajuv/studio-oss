@@ -1,0 +1,175 @@
+# SPDX-License-Identifier: CC-BY-4.0
+entries:
+- id: move-static
+  kind: preset
+  title: Static
+  group: move
+  label: Static
+  phrase: locked-off static camera, only the people move
+  why: Lets the performance carry the shot; the frame works as a window.
+  match:
+    move:
+    - static
+    - locked
+    - locked-off
+    - fixed
+    - none
+  sources:
+  - title: Definitive Guide to Every Type of Camera Movement in Film (StudioBinder)
+    url: https://www.studiobinder.com/blog/different-types-of-camera-movements-in-film/
+    accessed: '2026-12-10'
+  - title: An Evergreen Guide to Camera Movement | No Film School
+    url: https://nofilmschool.com/2017/09/camera-movement-guide
+    accessed: '2026-12-10'
+- id: move-push-in
+  kind: preset
+  title: Push in
+  group: move
+  label: Push in
+  phrase: slow push in toward the subject
+  why: Builds tension or intimacy and draws the viewer into what the person feels.
+  match:
+    move:
+    - push
+    - push in
+    - push-in
+    - dolly in
+    - dolly-in
+  sources:
+  - title: Definitive Guide to Every Type of Camera Movement in Film (StudioBinder)
+    url: https://www.studiobinder.com/blog/different-types-of-camera-movements-in-film/
+    accessed: '2026-12-10'
+  - title: Camera dolly - Wikipedia
+    url: https://en.wikipedia.org/wiki/Camera_dolly
+    accessed: '2026-12-10'
+- id: move-pull-out
+  kind: preset
+  title: Pull out
+  group: move
+  label: Pull out
+  phrase: slow pull back away from the subject
+  why: Reveals the setting or other people, or leaves the person isolated.
+  match:
+    move:
+    - pull
+    - pull out
+    - pull-out
+    - dolly out
+    - dolly-out
+  sources:
+  - title: Definitive Guide to Every Type of Camera Movement in Film (StudioBinder)
+    url: https://www.studiobinder.com/blog/different-types-of-camera-movements-in-film/
+    accessed: '2026-12-10'
+- id: move-pan
+  kind: preset
+  title: Pan
+  group: move
+  label: Pan
+  phrase: slow horizontal pan from a fixed position
+  why: Brings off-screen space into view or follows a look across the room.
+  match:
+    move:
+    - pan
+    - pan left
+    - pan right
+  sources:
+  - title: Panning (camera) - Wikipedia
+    url: https://en.wikipedia.org/wiki/Panning_(camera)
+    accessed: '2026-12-10'
+  - title: An Evergreen Guide to Camera Movement | No Film School
+    url: https://nofilmschool.com/2017/09/camera-movement-guide
+    accessed: '2026-12-10'
+- id: move-tilt
+  kind: preset
+  title: Tilt
+  group: move
+  label: Tilt
+  phrase: slow vertical tilt from a fixed position
+  why: Reveals height (a building, a person standing up) or moves from ground to sky.
+  match:
+    move:
+    - tilt
+    - tilt up
+    - tilt down
+  sources:
+  - title: Tilt (camera) - Wikipedia
+    url: https://en.wikipedia.org/wiki/Tilt_(camera)
+    accessed: '2026-12-10'
+- id: move-track
+  kind: preset
+  title: Tracking
+  group: move
+  label: Tracking
+  phrase: camera tracks alongside the moving subject, keeping them in frame
+  why: Travels with a person so the viewer moves through the space with them.
+  match:
+    move:
+    - track
+    - tracking
+    - follow
+    - dolly
+  sources:
+  - title: Tracking shot - Wikipedia
+    url: https://en.wikipedia.org/wiki/Tracking_shot
+    accessed: '2026-12-10'
+  - title: Definitive Guide to Every Type of Camera Movement in Film (StudioBinder)
+    url: https://www.studiobinder.com/blog/different-types-of-camera-movements-in-film/
+    accessed: '2026-12-10'
+- id: move-handheld
+  kind: preset
+  title: Handheld
+  group: move
+  label: Handheld
+  phrase: handheld camera with slight natural shake
+  why: Feels immediate and documentary; adds nerves to a tense scene.
+  match:
+    move:
+    - handheld
+    - hand-held
+  sources:
+  - title: Shaky camera - Wikipedia
+    url: https://en.wikipedia.org/wiki/Shaky_camera
+    accessed: '2026-12-10'
+  - title: 50+ Types of Camera Shots, Angles, and Techniques (StudioBinder)
+    url: https://www.studiobinder.com/blog/ultimate-guide-to-camera-shots/
+    accessed: '2026-12-10'
+- id: move-crane
+  kind: preset
+  title: Crane
+  group: move
+  label: Crane
+  phrase: camera rises smoothly on a crane above the scene
+  why: A grand opening or ending; lifts from the people to the whole place.
+  match:
+    move:
+    - crane
+    - jib
+    - boom
+    - crane up
+    - crane down
+  sources:
+  - title: Crane shot - Wikipedia
+    url: https://en.wikipedia.org/wiki/Crane_shot
+    accessed: '2026-12-10'
+  - title: Definitive Guide to Every Type of Camera Movement in Film (StudioBinder)
+    url: https://www.studiobinder.com/blog/different-types-of-camera-movements-in-film/
+    accessed: '2026-12-10'
+- id: move-arc
+  kind: preset
+  title: Arc
+  group: move
+  label: Arc
+  phrase: camera arcs slowly around the subject
+  why: Adds energy to a still moment and shows a person from changing sides.
+  match:
+    move:
+    - arc
+    - orbit
+  sources:
+  - title: Definitive Guide to Every Type of Camera Movement in Film (StudioBinder)
+    url: https://www.studiobinder.com/blog/different-types-of-camera-movements-in-film/
+    accessed: '2026-12-10'
+  - title: Text-to-video image-to-video prompt guide | Wan video generation - Alibaba Cloud Model Studio
+    url: https://www.alibabacloud.com/help/en/model-studio/text-to-video-prompt
+    accessed: '2026-12-10'
+    note: keep generated orbits small; the guide advises under 45 degrees

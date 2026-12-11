@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Every media file in the repository, with its licence and where it came from.
+# scripts/check_private.py fails on a media file missing here; scripts/notices.py copies this list into
+# THIRD_PARTY_NOTICES.md. Only generated or clearly licensed media may be committed (no film stills).
+- path: apps/api/studio/generation/providers/fixtures/mock_audio.wav
+  licence: CC0-1.0
+  source: generated for Studio with ffmpeg's lavfi sine source (1 s tone), used by the mock provider
+- path: apps/api/studio/generation/providers/fixtures/mock_video.mp4
+  licence: CC0-1.0
+  source: generated for Studio with ffmpeg's lavfi test source (64x64, 1 s), used by the mock provider
+- path: apps/web/public/dev/review/take-a.webm
+  licence: CC0-1.0
+  source: generated for Studio with ffmpeg's lavfi test pattern (192x108, 3 s), dev review fixture
+- path: apps/web/public/dev/review/take-b.webm
+  licence: CC0-1.0
+  source: generated for Studio with ffmpeg's lavfi test pattern (192x108, 2 s), dev review fixture

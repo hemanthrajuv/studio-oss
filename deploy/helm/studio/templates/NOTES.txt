@@ -1,0 +1,11 @@
+Studio {{ include "studio.tag" . }} is installed as release {{ .Release.Name }}.
+
+  kubectl -n {{ .Release.Namespace }} get pods -l app.kubernetes.io/instance={{ .Release.Name }}
+{{- if .Values.ingress.enabled }}
+  Open {{ .Values.publicUrl }} and sign up; the first account owns its workspace.
+{{- else }}
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ .Release.Name }}-web 3480:80   # then open http://localhost:3480
+{{- end }}
+Readiness: the api pods' /api/ready names anything not usable (database, object store, schema).
+Upgrades: read UPGRADING.md. The migration Job runs the new release's doctor first and stops the upgrade,
+with the old version serving, if a required setting is missing (kubectl logs job/{{ .Release.Name }}-migrate-<revision>).

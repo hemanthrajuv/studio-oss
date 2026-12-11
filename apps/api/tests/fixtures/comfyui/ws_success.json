@@ -1,0 +1,15 @@
+[
+  {"type": "status", "data": {"status": {"exec_info": {"queue_remaining": 1}}, "sid": "CLIENT"}},
+  {"type": "execution_start", "data": {"prompt_id": "5c0f6a1e-rec0-4b7e-9d3a-0c1f2e3d4a5b", "timestamp": 1765386000000}},
+  {"type": "execution_cached", "data": {"nodes": ["37", "38", "39"], "prompt_id": "5c0f6a1e-rec0-4b7e-9d3a-0c1f2e3d4a5b", "timestamp": 1765386000010}},
+  {"type": "executing", "data": {"node": "6", "display_node": "6", "prompt_id": "5c0f6a1e-rec0-4b7e-9d3a-0c1f2e3d4a5b"}},
+  {"type": "executing", "data": {"node": "3", "display_node": "3", "prompt_id": "5c0f6a1e-rec0-4b7e-9d3a-0c1f2e3d4a5b"}},
+  {"type": "progress", "data": {"value": 1, "max": 4, "prompt_id": "5c0f6a1e-rec0-4b7e-9d3a-0c1f2e3d4a5b", "node": "3"}},
+  {"type": "progress", "data": {"value": 2, "max": 4, "prompt_id": "5c0f6a1e-rec0-4b7e-9d3a-0c1f2e3d4a5b", "node": "3"}},
+  {"type": "progress", "data": {"value": 3, "max": 4, "prompt_id": "5c0f6a1e-rec0-4b7e-9d3a-0c1f2e3d4a5b", "node": "3"}},
+  {"type": "progress", "data": {"value": 4, "max": 4, "prompt_id": "5c0f6a1e-rec0-4b7e-9d3a-0c1f2e3d4a5b", "node": "3"}},
+  {"type": "executing", "data": {"node": "8", "display_node": "8", "prompt_id": "5c0f6a1e-rec0-4b7e-9d3a-0c1f2e3d4a5b"}},
+  {"type": "executed", "data": {"node": "60", "display_node": "60", "output": {"images": [{"filename": "keyframe_00001_.png", "subfolder": "studio", "type": "output"}]}, "prompt_id": "5c0f6a1e-rec0-4b7e-9d3a-0c1f2e3d4a5b"}},
+  {"type": "execution_success", "data": {"prompt_id": "5c0f6a1e-rec0-4b7e-9d3a-0c1f2e3d4a5b", "timestamp": 1765386012000}},
+  {"type": "executing", "data": {"node": null, "prompt_id": "5c0f6a1e-rec0-4b7e-9d3a-0c1f2e3d4a5b"}}
+]

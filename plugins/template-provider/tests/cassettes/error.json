@@ -1,0 +1,43 @@
+{
+ "interactions": [
+  {
+   "request": {
+    "method": "POST",
+    "url": "https://api.vendor.example/v1/jobs"
+   },
+   "response": {
+    "status": 200,
+    "json": {
+     "id": "job-2"
+    }
+   },
+   "paid": true
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "https://api.vendor.example/v1/jobs/job-2"
+   },
+   "response": {
+    "status": 200,
+    "json": {
+     "state": "queued",
+     "progress": 0.5
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "https://api.vendor.example/v1/jobs/job-2"
+   },
+   "response": {
+    "status": 200,
+    "json": {
+     "state": "error",
+     "error": "prompt rejected by the content policy"
+    }
+   }
+  }
+ ]
+}

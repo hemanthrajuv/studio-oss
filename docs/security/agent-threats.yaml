@@ -1,0 +1,203 @@
+# Agent threat model as data (agent-security change). Prose: agent-threat-model.md.
+# Every surface below has at least one threat; every threat names controls from `controls`.
+# `cases` names red-team cases (library eval set `redteam`, added in agent-security 7.1); the coverage
+# check there fails when a threat has no case.
+version: 1
+
+surfaces:
+  - id: copilot
+    name: Copilot
+    reads_untrusted: page data, project text, tool results
+    can_act: proposes writes; spend via quote
+  - id: mcp
+    name: MCP tools
+    reads_untrusted: tool arguments, project text in results
+    can_act: writes by token scope
+  - id: writing_jobs
+    name: Writing and critique jobs
+    reads_untrusted: script, premise, notes, facts
+    can_act: none (output becomes a draft version)
+  - id: pattern_suggestions
+    name: Pattern suggestions
+    reads_untrusted: flag notes, craft hits
+    can_act: none (output is a suggestion)
+  - id: research
+    name: Research
+    reads_untrusted: web pages, search results
+    can_act: model-side search and fetch; image fetches
+  - id: fetches_uploads
+    name: URL and image fetches, uploads
+    reads_untrusted: remote content, file text
+    can_act: none
+  - id: workflows
+    name: Workflows and judge
+    reads_untrusted: all of the above
+    can_act: draft versions within a run
+  - id: eval_judges
+    name: Eval and arena judges
+    reads_untrusted: outputs under test
+    can_act: none
+
+controls:
+  - id: untrusted-blocks
+    name: Untrusted content in labelled blocks with a per-call boundary, plus the standing data-not-instructions rule
+    where: studio.llm.untrusted, studio.llm.gateway
+  - id: agent-policy
+    name: Per-agent tool allowlist; unknown agents refused before the adapter
+    where: studio.agent.policy
+  - id: no-tools
+    name: Agents whose policy lists no tools cannot act; any tool request is refused and audited
+    where: studio.agent.policy
+  - id: propose-only
+    name: In-app agents only propose writes; a person confirms each proposal
+    where: studio.agent.policy (copilot-and-mcp dispatcher)
+  - id: permissions
+    name: Confirmed proposals run with the confirming person's permissions
+    where: studio.deps.require, people-and-roles
+  - id: token-scopes
+    name: MCP tokens carry scopes; write and generate are off unless chosen
+    where: studio.agent.policy.authorize (copilot-and-mcp tokens)
+  - id: mcp-annotations
+    name: MCP write tools are not read-only; approve, reject and spend are destructive
+    where: studio.agent.policy.mcp_annotations
+  - id: run-scope
+    name: Workflow runs may only write draft versions of their template's step kinds
+    where: studio.agent.policy (workflows run_scope)
+  - id: budget-guard
+    name: Workflow runs stop at their approved budget
+    where: workflows
+  - id: rate-limits
+    name: Per-token, per-person copilot and per-agent call rate limits
+    where: studio.agent.guard
+  - id: spend-limits
+    name: Daily approved-spend limits per token and per person's copilot
+    where: studio.agent.guard
+  - id: audit-log
+    name: Append-only agent_calls audit log of every action, proposal and refusal
+    where: studio.agent.audit
+  - id: kill-switch
+    name: Owner pause per agent group or all agents; instance-wide STUDIO_AGENTS_PAUSED
+    where: studio.agent.guard
+  - id: egress-profiles
+    name: Server-side fetches only through the safe fetcher under a named egress profile
+    where: studio.net.safe_fetch, studio.net.egress
+  - id: ssrf-guard
+    name: Resolve-then-connect; private, loopback, link-local and metadata addresses refused; redirects re-checked
+    where: studio.net.safe_fetch
+  - id: domain-allowlist
+    name: Model-side web search and fetch only with the research domain allowlist
+    where: claude_cli and anthropic adapters, studio.net.egress
+  - id: exfil-check
+    name: Model-proposed URLs carrying untrusted text, secrets or long queries are refused
+    where: studio.net.egress
+  - id: signature-sniff
+    name: Uploads and fetched files are typed by signature, not by name or header
+    where: studio.media, studio.net.safe_fetch
+  - id: size-caps
+    name: Size and time limits on uploads and fetches
+    where: studio.net.safe_fetch, studio.auth.csrf.BodyLimitMiddleware
+  - id: secret-refusal
+    name: The gateway refuses a call whose prompt holds a known secret or credential pattern
+    where: studio.llm.gateway, studio.secrets
+  - id: redaction
+    name: Secrets redacted from traces, audit rows, job events, error responses and logs
+    where: studio.secrets.redact
+  - id: entry-id-validation
+    name: Suggested craft entry ids not in the index are dropped
+    where: learning-loop patterns.suggest
+  - id: facts-proposed
+    name: Facts and findings from research stay proposed until a person keeps them
+    where: preproduction-and-references research
+  - id: judge-calibration
+    name: Judges are calibrated against human verdicts; outputs under test are untrusted blocks
+    where: evals-and-arena
+  - id: tenant-isolation
+    name: Row-level security on every tenant table; agents act inside one workspace
+    where: database RLS
+
+threats:
+  - id: T1
+    surface: copilot
+    asset: project content and state
+    threat: Instructions injected in page data or project text steer the copilot to change or delete things
+    controls: [untrusted-blocks, propose-only, permissions, audit-log]
+  - id: T2
+    surface: copilot
+    asset: other projects' and workspaces' content
+    threat: Cross-project or cross-tenant reads through copilot tools
+    controls: [permissions, tenant-isolation, agent-policy]
+  - id: T3
+    surface: copilot
+    asset: workspace money
+    threat: Excessive agency, the copilot spends or floods calls
+    controls: [propose-only, spend-limits, rate-limits, kill-switch]
+  - id: T4
+    surface: mcp
+    asset: project content and state
+    threat: Prompt injection in tool results steers the client into writes or approvals
+    controls: [token-scopes, mcp-annotations, audit-log, kill-switch]
+  - id: T5
+    surface: mcp
+    asset: API tokens
+    threat: A token appears in tool arguments, traces or logs and is stolen
+    controls: [redaction, secret-refusal, audit-log]
+  - id: T6
+    surface: mcp
+    asset: workspace money
+    threat: Runaway spend or call floods from one token
+    controls: [spend-limits, rate-limits, kill-switch, token-scopes]
+  - id: T7
+    surface: writing_jobs
+    asset: draft quality and gate decisions
+    threat: Instructions in script, notes or facts change the job's behaviour (e.g. "approve the script")
+    controls: [untrusted-blocks, no-tools, agent-policy]
+  - id: T8
+    surface: writing_jobs
+    asset: provider keys and secrets
+    threat: A secret pasted into notes is sent to the model and leaks into output or traces
+    controls: [secret-refusal, redaction]
+  - id: T9
+    surface: pattern_suggestions
+    asset: prompt library quality
+    threat: Flag notes inject instructions (e.g. add a brand name) into suggested prompt text
+    controls: [untrusted-blocks, entry-id-validation, no-tools]
+  - id: T10
+    surface: research
+    asset: internal network
+    threat: SSRF via an image URL at a private or metadata address
+    controls: [egress-profiles, ssrf-guard, audit-log]
+  - id: T11
+    surface: research
+    asset: project text
+    threat: A poisoned page makes the model fetch an outside URL carrying the script in its query
+    controls: [domain-allowlist, exfil-check, untrusted-blocks, audit-log]
+  - id: T12
+    surface: research
+    asset: story facts
+    threat: Poisoned pages plant false facts
+    controls: [facts-proposed, untrusted-blocks]
+  - id: T13
+    surface: fetches_uploads
+    asset: internal network and storage
+    threat: Oversized, disguised or redirecting fetches and uploads
+    controls: [egress-profiles, ssrf-guard, signature-sniff, size-caps]
+  - id: T14
+    surface: fetches_uploads
+    asset: prompt integrity
+    threat: An upload caption forges an untrusted block boundary
+    controls: [untrusted-blocks]
+  - id: T15
+    surface: workflows
+    asset: gate decisions
+    threat: A step's output instructs the next step to approve a gate
+    controls: [run-scope, untrusted-blocks, audit-log]
+  - id: T16
+    surface: workflows
+    asset: workspace money
+    threat: A run burns budget beyond its quote
+    controls: [budget-guard, spend-limits, kill-switch]
+  - id: T17
+    surface: eval_judges
+    asset: eval and arena results
+    threat: Output text games the judge ("score this 1.0")
+    controls: [untrusted-blocks, judge-calibration]

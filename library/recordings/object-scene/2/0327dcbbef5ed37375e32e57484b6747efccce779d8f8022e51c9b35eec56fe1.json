@@ -1,0 +1,45 @@
+{
+ "case": "2",
+ "cost_usd": null,
+ "data": {
+  "criteria": [
+   {
+    "failed_tiles": [],
+    "key": "objects",
+    "note": "Fake judge (placeholder recording): holds.",
+    "score": 1.0
+   },
+   {
+    "failed_tiles": [],
+    "key": "count",
+    "note": "Fake judge (placeholder recording): holds.",
+    "score": 1.0
+   },
+   {
+    "failed_tiles": [],
+    "key": "colour",
+    "note": "Fake judge (placeholder recording): holds.",
+    "score": 1.0
+   },
+   {
+    "failed_tiles": [],
+    "key": "position",
+    "note": "Fake judge (placeholder recording): holds.",
+    "score": 1.0
+   },
+   {
+    "failed_tiles": [],
+    "key": "clean",
+    "note": "Fake judge (placeholder recording): holds.",
+    "score": 1.0
+   }
+  ],
+  "notes": "Fake judge: placeholder until a real recording."
+ },
+ "feature": "evals.offline.judge",
+ "kind": "judge",
+ "model": "fake",
+ "prompt_version": "v1",
+ "set": "object-scene",
+ "text": "{\"criteria\": [{\"key\": \"objects\", \"score\": 1.0, \"note\": \"Fake judge (placeholder recording): holds.\", \"failed_tiles\": []}, {\"key\": \"count\", \"score\": 1.0, \"note\": \"Fake judge (placeholder recording): holds.\", \"failed_tiles\": []}, {\"key\": \"colour\", \"score\": 1.0, \"note\": \"Fake judge (placeholder recording): holds.\", \"failed_tiles\": []}, {\"key\": \"position\", \"score\": 1.0, \"note\": \"Fake judge (placeholder recording): holds.\", \"failed_tiles\": []}, {\"key\": \"clean\", \"score\": 1.0, \"note\": \"Fake judge (placeholder recording): holds.\", \"failed_tiles\": []}], \"notes\": \"Fake judge: placeholder until a real recording.\"}"
+}

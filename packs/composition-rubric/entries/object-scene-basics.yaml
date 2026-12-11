@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: CC-BY-4.0
+id: object-scene-basics
+kind: rubric
+title: Object scene basics
+version: 1
+pass_threshold: 0.7
+applies_to:
+- image
+scale: 0 to 1 per criterion; 1 = the picture shows exactly what was asked for this
+criteria:
+- key: objects
+  name: Objects
+  how: Every object the prompt names is in the picture and is clearly that kind of object.
+  weight: 0.3
+  critical: true
+  source:
+    title: 'GenEval: An Object-Focused Framework for Evaluating Text-to-Image Alignment (arXiv 2310.11513)'
+    url: https://arxiv.org/abs/2310.11513
+    accessed: '2026-12-11'
+- key: count
+  name: Count
+  how: Each named object appears exactly as many times as the prompt says, no more and no fewer.
+  weight: 0.25
+  critical: true
+  source:
+    title: Text-to-Image Diffusion Models Cannot Count, and Prompt Refinement Cannot Help (arXiv 2503.06884)
+    url: https://arxiv.org/abs/2503.06884
+    accessed: '2026-12-11'
+- key: colour
+  name: Colour
+  how: Each object has the colour the prompt gives it, and colours are not swapped between objects.
+  weight: 0.2
+  critical: false
+  source:
+    title: 'T2I-CompBench: A Comprehensive Benchmark for Open-world Compositional Text-to-image Generation (arXiv
+      2307.06350)'
+    url: https://arxiv.org/abs/2307.06350
+    accessed: '2026-12-11'
+- key: position
+  name: Position
+  how: Objects stand in the relation the prompt names (left of, right of, above, below) as the viewer sees
+    the picture; with no relation named, every object is fully in frame.
+  weight: 0.15
+  critical: false
+  source:
+    title: 'GenEval: An Object-Focused Framework for Evaluating Text-to-Image Alignment (arXiv 2310.11513)'
+    url: https://arxiv.org/abs/2310.11513
+    accessed: '2026-12-11'
+- key: clean
+  name: Nothing extra
+  how: 'Nothing that was not asked for is in frame: no extra objects, people, text or lettering.'
+  weight: 0.1
+  critical: false
+  source:
+    title: Image prompting (OpenAI API docs)
+    url: https://developers.openai.com/api/docs/guides/image-prompting
+    accessed: '2026-12-11'
+sources:
+- title: 'GenEval: An Object-Focused Framework for Evaluating Text-to-Image Alignment (arXiv 2310.11513)'
+  url: https://arxiv.org/abs/2310.11513
+  accessed: '2026-12-11'
