@@ -190,7 +190,7 @@ def plan(lib: loader.Library, s: loader.EvalSet, *, model_id: str = "mock:image"
     base = lib.baseline(s.key, live.id)
     judge = lib.judges.get(base.judge_key) if base else None
     jm = judge_model or (judge.judge_model if judge else None) or _default_judge_model()
-    jkey = judge.key if judge else judge_key_for(rkey, rv.number, jm)
+    jkey = judge.key if judge and judge.judge_model == jm else judge_key_for(rkey, rv.number, jm)
     pictures, video = _makes_pictures(lib, s.prompt_key), _is_video(s.prompt_key)
     if video and model_id == "mock:image":
         model_id = "mock:video"
@@ -405,7 +405,8 @@ def record(*, sets: list[str], provider_id: str, model_id: str | None = None, ye
     missing = [k for k in sets if k not in lib.eval_sets]
     if missing:
         raise ValueError(f"no shipped eval set {', '.join(missing)}")
-    plans = [plan(lib, s, model_id=model_id) for s in chosen]
+    # the judge asked for now, never the old baseline's (a placeholder judged by `fake` would pin it forever)
+    plans = [plan(lib, s, model_id=model_id, judge_model=_default_judge_model()) for s in chosen]
     q = quote(plans, provider, account)
     out("Quote for recording:")
     for line in q.lines:

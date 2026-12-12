@@ -1,0 +1,135 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Release: runs only when a version tag is pushed (v0.1.0, or v0.1.0-rc.1 for a release candidate).
+# Checks the version everywhere, builds and pushes the three images to ghcr.io/hemanthrajuv, smoke-tests
+# them (Compose, and Helm on kind) as pulled from the registry, pushes the chart, and attaches the notices.
+# Release candidates are never tagged `latest`. Nothing here runs on a branch push or a pull request.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PREFIX: ghcr.io/hemanthrajuv
+
+jobs:
+  check:
+    name: Version, upgrade notes and notices
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      rc: ${{ steps.v.outputs.rc }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - id: v
+        name: The tag matches the chart, the API and the web app versions
+        run: |
+          V="${GITHUB_REF_NAME#v}"; BASE="${V%%-*}"
+          chart=$(sed -n 's/^appVersion: "\(.*\)"/\1/p' deploy/helm/studio/Chart.yaml)
+          api=$(sed -n 's/^version = "\(.*\)"/\1/p' apps/api/pyproject.toml | head -1)
+          web=$(python3 -c 'import json;print(json.load(open("apps/web/package.json"))["version"])')
+          for x in "chart $chart" "api $api" "web $web"; do
+            set -- $x; [ "$2" = "$BASE" ] || { echo "$1 version $2 does not match tag $GITHUB_REF_NAME"; exit 1; }
+          done
+          grep -q "^## $BASE\b" UPGRADING.md || { echo "UPGRADING.md has no '## $BASE' section"; exit 1; }
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          case "$V" in *-*) echo "rc=true" >> "$GITHUB_OUTPUT";; *) echo "rc=false" >> "$GITHUB_OUTPUT";; esac
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1  # v4
+        with:
+          package_json_file: apps/web/package.json
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: apps/web/pnpm-lock.yaml
+      - name: Notices are current and every licence allowed
+        run: |
+          (cd apps/api && uv sync --frozen --extra s3)
+          (cd apps/web && pnpm install --frozen-lockfile)
+          cd apps/api && uv run python ../../scripts/notices.py --check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: notices
+          path: THIRD_PARTY_NOTICES.md
+
+  images:
+    name: Build and push images
+    needs: check
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Log in to ghcr.io
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Build api, web and blender-sandbox
+        run: |
+          docker build --progress=plain -f apps/api/Dockerfile -t $PREFIX/studio-api:$VERSION .
+          docker build --progress=plain -t $PREFIX/studio-web:$VERSION apps/web
+          docker build --progress=plain -f apps/blender-sandbox/Dockerfile -t $PREFIX/studio-blender-sandbox:$VERSION .
+      - name: Push (and `latest` for a final release)
+        run: |
+          for i in studio-api studio-web studio-blender-sandbox; do
+            docker push -q $PREFIX/$i:$VERSION
+            if [ "${{ needs.check.outputs.rc }}" = false ]; then
+              docker tag $PREFIX/$i:$VERSION $PREFIX/$i:latest && docker push -q $PREFIX/$i:latest
+            fi
+          done
+
+  smoke-compose:
+    name: Compose stack from the pushed images
+    needs: [check, images]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Pull and start; sign-up page loads, /api/ready is ready
+        run: deploy/scripts/smoke-compose.sh $PREFIX ${{ needs.check.outputs.version }}
+
+  smoke-helm:
+    name: Helm chart on kind from the pushed images
+    needs: [check, images]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Install kind and helm
+        run: |
+          mkdir -p "$HOME/bin" && cd "$HOME/bin"
+          curl -fsSLo kind https://kind.sigs.k8s.io/dl/v0.31.0/kind-linux-amd64 && chmod +x kind
+          curl -fsSL https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz | tar -xz --strip-components=1 linux-amd64/helm
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+      - name: Pull the images, install the chart, becomes ready
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          for i in studio-api studio-web studio-blender-sandbox; do docker pull -q $PREFIX/$i:$VERSION; done
+          deploy/scripts/smoke-helm.sh $PREFIX $VERSION
+
+  chart:
+    name: Push the chart
+    needs: [check, smoke-compose, smoke-helm]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Install helm
+        run: curl -fsSL https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz | sudo tar -xz --strip-components=1 -C /usr/local/bin linux-amd64/helm
+      - name: Package with the tag's version and push to oci://ghcr.io/hemanthrajuv/charts
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io -u "${{ github.actor }}" --password-stdin
+          helm package deploy/helm/studio --version "$VERSION" --app-version "$VERSION" -d dist
+          helm push "dist/studio-$VERSION.tgz" oci://ghcr.io/hemanthrajuv/charts

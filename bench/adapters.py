@@ -136,7 +136,20 @@ class GenEval(Adapter):
         return out
 
 
-ADAPTERS: dict[str, type[Adapter]] = {"tiny": Tiny, "geneval": GenEval}
+class TinyGenEval(GenEval):
+    """GenEval's item format and Studio arm (object-scene prompt and rubric) on bench/fixtures/tiny/geneval, scored
+    by the tiny deterministic scorer, so the GenEval path runs end to end on the mock provider in tests."""
+    key = "tiny-geneval"
+    scorer_version = Tiny.scorer_version
+
+    def _root(self, data: pathlib.Path | None) -> pathlib.Path:
+        return data or HERE / "fixtures" / "tiny" / "geneval"
+
+    def score(self, pictures: Pictures, work: pathlib.Path, items: dict[str, Item]) -> Scores:
+        return Tiny().score(pictures, work, items)
+
+
+ADAPTERS: dict[str, type[Adapter]] = {"tiny": Tiny, "geneval": GenEval, "tiny-geneval": TinyGenEval}
 
 
 def get(name: str | None) -> Adapter:

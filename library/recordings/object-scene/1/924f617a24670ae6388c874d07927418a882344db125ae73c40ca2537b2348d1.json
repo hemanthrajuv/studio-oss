@@ -1,0 +1,45 @@
+{
+ "case": "1",
+ "cost_usd": "0.0463702",
+ "data": {
+  "criteria": [
+   {
+    "failed_tiles": [],
+    "key": "objects",
+    "note": "A teapot is clearly shown, with body, spout, handle, lid and knob all visible and easy to recognise.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "count",
+    "note": "There is exactly one teapot. No second teapot or partial duplicate appears anywhere.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "colour",
+    "note": "The teapot is a terracotta brown that looks like natural unglazed clay (Yixing style). There is no unnatural colour cast.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "position",
+    "note": "No relation was named. The teapot sits fully in frame and centred, with margin on all sides.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "clean",
+    "note": "Only the teapot is on a plain light surface against a plain grey-green wall. There are no extra objects, people, text or lettering. Its cast shadow is a natural part of the scene, not clutter.",
+    "score": 1
+   }
+  ],
+  "notes": "The picture fully meets all five rubric criteria. It shows one whole, sharply focused clay teapot on a plain background with nothing else in frame. On style, which the rubric doesn't score: the light reads as directional, fairly crisp sunlight (a strong light band and hard-edged shadow) rather than truly soft daylight. It is also brighter than ideal. The focus on the teapot is sharp."
+ },
+ "feature": "evals.offline.judge",
+ "kind": "judge",
+ "model": "claude-opus-5-5",
+ "prompt_version": "v1",
+ "set": "object-scene",
+ "text": "{\"criteria\": [{\"key\": \"objects\", \"score\": 1, \"note\": \"A teapot is clearly shown, with body, spout, handle, lid and knob all visible and easy to recognise.\", \"failed_tiles\": []}, {\"key\": \"count\", \"score\": 1, \"note\": \"There is exactly one teapot. No second teapot or partial duplicate appears anywhere.\", \"failed_tiles\": []}, {\"key\": \"colour\", \"score\": 1, \"note\": \"The teapot is a terracotta brown that looks like natural unglazed clay (Yixing style). There is no unnatural colour cast.\", \"failed_tiles\": []}, {\"key\": \"position\", \"score\": 1, \"note\": \"No relation was named. The teapot sits fully in frame and centred, with margin on all sides.\", \"failed_tiles\": []}, {\"key\": \"clean\", \"score\": 1, \"note\": \"Only the teapot is on a plain light surface against a plain grey-green wall. There are no extra objects, people, text or lettering. Its cast shadow is a natural part of the scene, not clutter.\", \"failed_tiles\": []}], \"notes\": \"The picture fully meets all five rubric criteria. It shows one whole, sharply focused clay teapot on a plain background with nothing else in frame. On style, which the rubric doesn't score: the light reads as directional, fairly crisp sunlight (a strong light band and hard-edged shadow) rather than truly soft daylight. It is also brighter than ideal. The focus on the teapot is sharp.\"}"
+}

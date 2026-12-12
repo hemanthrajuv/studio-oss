@@ -1,0 +1,45 @@
+{
+ "case": "10",
+ "cost_usd": "0.0407738",
+ "data": {
+  "criteria": [
+   {
+    "failed_tiles": [],
+    "key": "objects",
+    "note": "Both named objects are there and easy to recognise: an upright piano and a table lamp with a fabric shade on a brass stand. The piano is cut off at the right and bottom edges, so it isn't whole as the prompt asked, but it is still clearly a piano.",
+    "score": 0.9
+   },
+   {
+    "failed_tiles": [],
+    "key": "count",
+    "note": "There is exactly one piano and exactly one lamp, with no duplicates.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "colour",
+    "note": "Colours look natural: a black lacquered piano with white and black keys, a cream shade and a brass base. The lit lamp casts a warm cast, which pulls slightly away from neutral daylight.",
+    "score": 0.9
+   },
+   {
+    "failed_tiles": [],
+    "key": "position",
+    "note": "The lamp sits on top of the piano, so it is clearly above the piano as the viewer sees it.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "clean",
+    "note": "The background is a plain wall, with no people, text or extra objects. The only extra detail is the lamp's power cord, which belongs to the lamp, and the small brass fittings on the piano.",
+    "score": 0.9
+   }
+  ],
+  "notes": "The picture meets both critical criteria: one piano and one lamp, and the lamp sits on top of the piano. Two problems fall outside the rubric's scored criteria. First, the piano is cut off at the frame edges, although the prompt asks for every object to be whole. Second, the style asks for soft daylight and sharp focus, but the light comes mainly from the lit lamp and is warm. The depth of field is also shallow, so the keys in the foreground and the lamp are somewhat soft rather than sharp."
+ },
+ "feature": "evals.offline.judge",
+ "kind": "judge",
+ "model": "claude-opus-5-5",
+ "prompt_version": "v1",
+ "set": "object-scene",
+ "text": "{\"criteria\": [{\"key\": \"objects\", \"score\": 0.9, \"note\": \"Both named objects are there and easy to recognise: an upright piano and a table lamp with a fabric shade on a brass stand. The piano is cut off at the right and bottom edges, so it isn't whole as the prompt asked, but it is still clearly a piano.\", \"failed_tiles\": []}, {\"key\": \"count\", \"score\": 1, \"note\": \"There is exactly one piano and exactly one lamp, with no duplicates.\", \"failed_tiles\": []}, {\"key\": \"colour\", \"score\": 0.9, \"note\": \"Colours look natural: a black lacquered piano with white and black keys, a cream shade and a brass base. The lit lamp casts a warm cast, which pulls slightly away from neutral daylight.\", \"failed_tiles\": []}, {\"key\": \"position\", \"score\": 1, \"note\": \"The lamp sits on top of the piano, so it is clearly above the piano as the viewer sees it.\", \"failed_tiles\": []}, {\"key\": \"clean\", \"score\": 0.9, \"note\": \"The background is a plain wall, with no people, text or extra objects. The only extra detail is the lamp's power cord, which belongs to the lamp, and the small brass fittings on the piano.\", \"failed_tiles\": []}], \"notes\": \"The picture meets both critical criteria: one piano and one lamp, and the lamp sits on top of the piano. Two problems fall outside the rubric's scored criteria. First, the piano is cut off at the frame edges, although the prompt asks for every object to be whole. Second, the style asks for soft daylight and sharp focus, but the light comes mainly from the lit lamp and is warm. The depth of field is also shallow, so the keys in the foreground and the lamp are somewhat soft rather than sharp.\"}"
+}

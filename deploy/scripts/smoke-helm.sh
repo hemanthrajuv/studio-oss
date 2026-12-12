@@ -13,7 +13,15 @@ CHART=$(cd "$(dirname "$0")/../helm/studio" && pwd)
 NS=studio
 K=(kubectl --context "kind-$CLUSTER" -n "$NS")
 
-cleanup() { [ "${KEEP:-0}" = 1 ] || kind delete cluster --name "$CLUSTER" >/dev/null 2>&1 || true; }
+diagnose() {  # on failure: what did not become ready, and why
+  echo "== pods"; "${K[@]}" get pods -o wide 2>&1 || true
+  echo "== node capacity and requests"; kubectl --context "kind-$CLUSTER" describe nodes 2>&1 | sed -n '/^Allocatable/,/^Events/p' || true
+  echo "== pods not ready"
+  for p in $("${K[@]}" get pods --no-headers 2>/dev/null | awk '{split($2, r, "/")} r[1] != r[2] && $3 != "Completed" {print $1}'); do
+    "${K[@]}" describe pod "$p" 2>&1 | sed -n '/^Events/,$p'; "${K[@]}" logs "$p" --all-containers --tail 30 2>&1 || true
+  done
+}
+cleanup() { rc=$?; [ $rc = 0 ] || diagnose; [ "${KEEP:-0}" = 1 ] || kind delete cluster --name "$CLUSTER" >/dev/null 2>&1 || true; exit $rc; }
 trap cleanup EXIT
 kind get clusters 2>/dev/null | grep -qx "$CLUSTER" || kind create cluster --name "$CLUSTER" --wait 120s
 for t in $TAG $UPGRADE $FAILING; do
@@ -57,7 +65,10 @@ YAML
 VALUES=(--set image.prefix="$PREFIX" --set image.pullPolicy=Never --set existingSecret=studio
         --set publicUrl=http://localhost:3480 --set ingress.enabled=false --set llmAdapter=fake
         --set objects.backend=local --set objects.persistence.accessMode=ReadWriteOnce
-        --set objects.persistence.size=1Gi --set api.replicas=1 --set web.replicas=1)
+        --set objects.persistence.size=1Gi --set api.replicas=1 --set web.replicas=1
+        # CI runners have 2 CPUs and kind's own pods request about 1; the render worker's default request
+        # (1 CPU) would leave it Pending and the install would time out
+        --set workers.render.resources.requests.cpu=250m)
 H=(helm --kube-context "kind-$CLUSTER" -n "$NS")
 
 ready() {  # the API's own readiness answer, from inside its pod

@@ -1,0 +1,45 @@
+{
+ "case": "7",
+ "cost_usd": "0.0361058",
+ "data": {
+  "criteria": [
+   {
+    "failed_tiles": [],
+    "key": "objects",
+    "note": "The picture clearly shows a farm tractor, with a hood, grille, exhaust stack, steering wheel, seat and large rear tyres.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "count",
+    "note": "There is exactly one tractor and no second or partial tractor.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "colour",
+    "note": "The body, fenders and wheel rims are all yellow. The tyres are black and the exhaust is rust-brown, which is normal and doesn't break the brief.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "position",
+    "note": "No relation was named. The whole tractor is in frame, including the exhaust tip, both rear and front wheels and the front weight, with space on every side.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "clean",
+    "note": "The background is plain and pale, with no people or other objects. However, there is a small nameplate badge on the side of the hood with faint, unreadable lettering, which counts as unrequested text.",
+    "score": 0.8
+   }
+  ],
+  "notes": "This is a strong match: one whole yellow tractor on a plain background in soft daylight. The only fault is the small badge on the hood with unreadable lettering. The front of the tractor is sharp, but the rear wheel and seat area are slightly soft because of the shallow depth of field. This affects the style request, which isn't a scored criterion."
+ },
+ "feature": "evals.offline.judge",
+ "kind": "judge",
+ "model": "claude-opus-5-5",
+ "prompt_version": "v1",
+ "set": "object-scene",
+ "text": "{\"criteria\": [{\"key\": \"objects\", \"score\": 1, \"note\": \"The picture clearly shows a farm tractor, with a hood, grille, exhaust stack, steering wheel, seat and large rear tyres.\", \"failed_tiles\": []}, {\"key\": \"count\", \"score\": 1, \"note\": \"There is exactly one tractor and no second or partial tractor.\", \"failed_tiles\": []}, {\"key\": \"colour\", \"score\": 1, \"note\": \"The body, fenders and wheel rims are all yellow. The tyres are black and the exhaust is rust-brown, which is normal and doesn't break the brief.\", \"failed_tiles\": []}, {\"key\": \"position\", \"score\": 1, \"note\": \"No relation was named. The whole tractor is in frame, including the exhaust tip, both rear and front wheels and the front weight, with space on every side.\", \"failed_tiles\": []}, {\"key\": \"clean\", \"score\": 0.8, \"note\": \"The background is plain and pale, with no people or other objects. However, there is a small nameplate badge on the side of the hood with faint, unreadable lettering, which counts as unrequested text.\", \"failed_tiles\": []}], \"notes\": \"This is a strong match: one whole yellow tractor on a plain background in soft daylight. The only fault is the small badge on the hood with unreadable lettering. The front of the tractor is sharp, but the rear wheel and seat area are slightly soft because of the shallow depth of field. This affects the style request, which isn't a scored criterion.\"}"
+}

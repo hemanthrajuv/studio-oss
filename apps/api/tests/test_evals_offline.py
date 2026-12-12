@@ -139,6 +139,19 @@ def test_record_with_a_yes_writes_recordings_and_one_baseline_then_offline_passe
     assert FAKE.calls == []
 
 
+def test_re_recording_uses_the_judge_asked_for_not_the_old_baselines(lib_dir, monkeypatch):
+    """A placeholder baseline judged by `fake` must not pin later recordings to `fake`: record mode judges with
+    the configured judge (STUDIO_JUDGE_MODEL) and the new baseline names it."""
+    recorded(lib_dir)                                     # baseline judged by judge-model-x
+    monkeypatch.setenv("STUDIO_JUDGE_MODEL", "judge-model-y")
+    FAKE.reset()
+    FAKE.reply(offline.JUDGE_FEATURE, data=JUDGE)
+    recorded(lib_dir)
+    assert {c.model for c in FAKE.calls if c.feature == offline.JUDGE_FEATURE} == {"judge-model-y"}
+    lib = loader.load(tool.sqlite_path(lib_dir))
+    assert "judge-model-y" in {lib.judges[b.judge_key].judge_model for b in lib.eval_baselines}
+
+
 def test_record_quote_includes_the_provider_price(lib_dir):
     lib = loader.load(tool.sqlite_path(lib_dir))
     p = offline.plan(lib, lib.eval_sets["stills"])

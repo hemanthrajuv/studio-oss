@@ -1,0 +1,45 @@
+{
+ "case": "11",
+ "cost_usd": "0.035431",
+ "data": {
+  "criteria": [
+   {
+    "failed_tiles": [],
+    "key": "objects",
+    "note": "There is a clear ceramic mug with a handle and a clear electric kettle with a spout, lid and handle. Both are easy to recognise.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "count",
+    "note": "The picture has exactly one mug and exactly one kettle.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "colour",
+    "note": "The mug is red and the kettle is green, as asked. The colours are not swapped. The kettle's metal spout and lid trim are normal parts of a kettle.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "position",
+    "note": "The prompt names no relation. Both objects are fully in frame with space around them, and they stand clearly apart.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "clean",
+    "note": "The background is plain and there is no text and no people. A small silver bit sticks out behind the kettle's right side. It is probably part of the kettle base or its cord, but it is a small unexplained item.",
+    "score": 0.9
+   }
+  ],
+  "notes": "The picture meets the request well. The red mug and green kettle are in soft daylight, both fully in frame, in focus and apart from each other, on a plain background. The only flaw is a small silver piece behind the kettle's right side."
+ },
+ "feature": "evals.offline.judge",
+ "kind": "judge",
+ "model": "claude-opus-5-5",
+ "prompt_version": "v1",
+ "set": "object-scene",
+ "text": "{\"criteria\": [{\"key\": \"objects\", \"score\": 1, \"note\": \"There is a clear ceramic mug with a handle and a clear electric kettle with a spout, lid and handle. Both are easy to recognise.\", \"failed_tiles\": []}, {\"key\": \"count\", \"score\": 1, \"note\": \"The picture has exactly one mug and exactly one kettle.\", \"failed_tiles\": []}, {\"key\": \"colour\", \"score\": 1, \"note\": \"The mug is red and the kettle is green, as asked. The colours are not swapped. The kettle's metal spout and lid trim are normal parts of a kettle.\", \"failed_tiles\": []}, {\"key\": \"position\", \"score\": 1, \"note\": \"The prompt names no relation. Both objects are fully in frame with space around them, and they stand clearly apart.\", \"failed_tiles\": []}, {\"key\": \"clean\", \"score\": 0.9, \"note\": \"The background is plain and there is no text and no people. A small silver bit sticks out behind the kettle's right side. It is probably part of the kettle base or its cord, but it is a small unexplained item.\", \"failed_tiles\": []}], \"notes\": \"The picture meets the request well. The red mug and green kettle are in soft daylight, both fully in frame, in focus and apart from each other, on a plain background. The only flaw is a small silver piece behind the kettle's right side.\"}"
+}

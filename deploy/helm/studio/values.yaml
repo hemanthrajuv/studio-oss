@@ -3,7 +3,7 @@
 # API at http://api:8000, so the API Service is named `api`.
 
 image:
-  prefix: ghcr.io/studio-org          # images: <prefix>/studio-api, studio-web, studio-blender-sandbox
+  prefix: ghcr.io/hemanthrajuv          # images: <prefix>/studio-api, studio-web, studio-blender-sandbox
   tag: ""                             # default: the chart's appVersion
   pullPolicy: IfNotPresent
 imagePullSecrets: []

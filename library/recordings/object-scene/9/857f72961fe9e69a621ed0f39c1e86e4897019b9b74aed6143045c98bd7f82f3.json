@@ -1,0 +1,45 @@
+{
+ "case": "9",
+ "cost_usd": "0.038819400000000004",
+ "data": {
+  "criteria": [
+   {
+    "failed_tiles": [],
+    "key": "objects",
+    "note": "A red fox and a wooden barrel with metal hoops are both clearly shown and easy to recognise.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "count",
+    "note": "There is exactly one fox and exactly one barrel.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "colour",
+    "note": "Both have natural colours: the fox is orange-red with a white chest and dark legs, and the barrel is weathered wood with rusty brown hoops.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "position",
+    "note": "From the viewer's side the fox sits to the left of the barrel. Both are whole, in frame and clearly apart.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "clean",
+    "note": "The background is a plain sky over sandy ground. There is a small, faint mark that looks like a watermark in the bottom-right corner, and a small tuft of grass at the barrel's base. The cast shadow on the barrel is fox-shaped, but it does not match where the fox sits.",
+    "score": 0.8
+   }
+  ],
+  "notes": "The picture meets both critical criteria: one fox and one barrel, both clearly recognisable. The fox is correctly to the left of the barrel, and the colours are natural. The light is soft daylight and the focus is sharp. Points come off only for 'clean', because of a faint mark that looks like a watermark in the bottom-right corner and a small tuft of grass at the barrel's base. One small realism problem: the cast shadow on the barrel is fox-shaped, but it does not line up with where the fox actually sits."
+ },
+ "feature": "evals.offline.judge",
+ "kind": "judge",
+ "model": "claude-opus-5-5",
+ "prompt_version": "v1",
+ "set": "object-scene",
+ "text": "{\"criteria\": [{\"key\": \"objects\", \"score\": 1, \"note\": \"A red fox and a wooden barrel with metal hoops are both clearly shown and easy to recognise.\", \"failed_tiles\": []}, {\"key\": \"count\", \"score\": 1, \"note\": \"There is exactly one fox and exactly one barrel.\", \"failed_tiles\": []}, {\"key\": \"colour\", \"score\": 1, \"note\": \"Both have natural colours: the fox is orange-red with a white chest and dark legs, and the barrel is weathered wood with rusty brown hoops.\", \"failed_tiles\": []}, {\"key\": \"position\", \"score\": 1, \"note\": \"From the viewer's side the fox sits to the left of the barrel. Both are whole, in frame and clearly apart.\", \"failed_tiles\": []}, {\"key\": \"clean\", \"score\": 0.8, \"note\": \"The background is a plain sky over sandy ground. There is a small, faint mark that looks like a watermark in the bottom-right corner, and a small tuft of grass at the barrel's base. The cast shadow on the barrel is fox-shaped, but it does not match where the fox sits.\", \"failed_tiles\": []}], \"notes\": \"The picture meets both critical criteria: one fox and one barrel, both clearly recognisable. The fox is correctly to the left of the barrel, and the colours are natural. The light is soft daylight and the focus is sharp. Points come off only for 'clean', because of a faint mark that looks like a watermark in the bottom-right corner and a small tuft of grass at the barrel's base. One small realism problem: the cast shadow on the barrel is fox-shaped, but it does not line up with where the fox actually sits.\"}"
+}

@@ -1,0 +1,45 @@
+{
+ "case": "12",
+ "cost_usd": "0.0563622",
+ "data": {
+  "criteria": [
+   {
+    "failed_tiles": [],
+    "key": "objects",
+    "note": "A blue snare-style drum and an orange wide-brimmed felt hat are both present, and each is clearly recognisable.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "count",
+    "note": "There is exactly one drum and exactly one hat. No duplicates.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "colour",
+    "note": "The drum shell is blue and the hat is orange. The colours are not swapped.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "position",
+    "note": "No spatial relation was named. Both objects are fully inside the frame and nothing is cropped at the edges.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "clean",
+    "note": "Plain grey-white background with no other objects, people or readable text. The drum's small badges have no legible lettering. The hat leans on the drum and overlaps it, so the two are not clearly apart as the prompt asks; this costs a small amount here.",
+    "score": 0.9
+   }
+  ],
+  "notes": "The picture meets every critical criterion: one blue drum and one orange hat, with the right colours and both fully in frame, shot as a soft-daylight photograph in sharp focus. The only problem is that the hat leans against the drum and covers its right edge. The prompt asked for every object to be clearly apart from the others, so this costs a small amount under clean."
+ },
+ "feature": "evals.offline.judge",
+ "kind": "judge",
+ "model": "claude-opus-5-5",
+ "prompt_version": "v1",
+ "set": "object-scene",
+ "text": "{\"criteria\": [{\"key\": \"objects\", \"score\": 1, \"note\": \"A blue snare-style drum and an orange wide-brimmed felt hat are both present, and each is clearly recognisable.\", \"failed_tiles\": []}, {\"key\": \"count\", \"score\": 1, \"note\": \"There is exactly one drum and exactly one hat. No duplicates.\", \"failed_tiles\": []}, {\"key\": \"colour\", \"score\": 1, \"note\": \"The drum shell is blue and the hat is orange. The colours are not swapped.\", \"failed_tiles\": []}, {\"key\": \"position\", \"score\": 1, \"note\": \"No spatial relation was named. Both objects are fully inside the frame and nothing is cropped at the edges.\", \"failed_tiles\": []}, {\"key\": \"clean\", \"score\": 0.9, \"note\": \"Plain grey-white background with no other objects, people or readable text. The drum's small badges have no legible lettering. The hat leans on the drum and overlaps it, so the two are not clearly apart as the prompt asks; this costs a small amount here.\", \"failed_tiles\": []}], \"notes\": \"The picture meets every critical criterion: one blue drum and one orange hat, with the right colours and both fully in frame, shot as a soft-daylight photograph in sharp focus. The only problem is that the hat leans against the drum and covers its right edge. The prompt asked for every object to be clearly apart from the others, so this costs a small amount under clean.\"}"
+}

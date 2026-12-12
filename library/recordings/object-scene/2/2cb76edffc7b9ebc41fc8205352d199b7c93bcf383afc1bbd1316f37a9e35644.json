@@ -1,0 +1,45 @@
+{
+ "case": "2",
+ "cost_usd": "0.036225799999999996",
+ "data": {
+  "criteria": [
+   {
+    "failed_tiles": [],
+    "key": "objects",
+    "note": "The picture clearly shows a hurricane/kerosene lantern, with its bail handle, top vent cap, glass globe with a lit flame, wire guard, side frame tubes and fuel base.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "count",
+    "note": "There is exactly one lantern and no second or partial lantern anywhere in the frame.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "colour",
+    "note": "The colours look natural: dark olive-grey metal, frosted clear glass and a warm amber flame. Nothing looks recoloured or odd.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "position",
+    "note": "The prompt names no relation. The whole lantern, from the top of the bail handle to the bottom of the base, is inside the frame with margin on every side.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "clean",
+    "note": "The background is a plain grey-beige wall. There are no other objects, people, text or lettering. No hook or support is shown, so the lantern seems to float, but nothing extra has been added.",
+    "score": 1
+   }
+  ],
+  "notes": "The picture fully meets every criterion. It shows one complete, sharply focused lantern in soft light against a plain, uncluttered background. One small note: there is no visible hook or support, so the lantern seems to hang in mid-air. This does not break any rubric criterion."
+ },
+ "feature": "evals.offline.judge",
+ "kind": "judge",
+ "model": "claude-opus-5-5",
+ "prompt_version": "v1",
+ "set": "object-scene",
+ "text": "{\"criteria\": [{\"key\": \"objects\", \"score\": 1, \"note\": \"The picture clearly shows a hurricane/kerosene lantern, with its bail handle, top vent cap, glass globe with a lit flame, wire guard, side frame tubes and fuel base.\", \"failed_tiles\": []}, {\"key\": \"count\", \"score\": 1, \"note\": \"There is exactly one lantern and no second or partial lantern anywhere in the frame.\", \"failed_tiles\": []}, {\"key\": \"colour\", \"score\": 1, \"note\": \"The colours look natural: dark olive-grey metal, frosted clear glass and a warm amber flame. Nothing looks recoloured or odd.\", \"failed_tiles\": []}, {\"key\": \"position\", \"score\": 1, \"note\": \"The prompt names no relation. The whole lantern, from the top of the bail handle to the bottom of the base, is inside the frame with margin on every side.\", \"failed_tiles\": []}, {\"key\": \"clean\", \"score\": 1, \"note\": \"The background is a plain grey-beige wall. There are no other objects, people, text or lettering. No hook or support is shown, so the lantern seems to float, but nothing extra has been added.\", \"failed_tiles\": []}], \"notes\": \"The picture fully meets every criterion. It shows one complete, sharply focused lantern in soft light against a plain, uncluttered background. One small note: there is no visible hook or support, so the lantern seems to hang in mid-air. This does not break any rubric criterion.\"}"
+}

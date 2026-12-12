@@ -1,0 +1,5 @@
+{"tag": "single_object", "include": [{"class": "teapot", "count": 1}], "prompt": "a photo of a teapot"}
+{"tag": "two_object", "include": [{"class": "guitar", "count": 1}, {"class": "lamp", "count": 1}], "prompt": "a photo of a guitar and a lamp"}
+{"tag": "counting", "include": [{"class": "lemon", "count": 3}], "exclude": [{"class": "lemon", "count": 4}], "prompt": "a photo of three lemons"}
+{"tag": "colors", "include": [{"class": "bucket", "count": 1, "color": "pink"}], "prompt": "a photo of a pink bucket"}
+{"tag": "position", "include": [{"class": "barrel", "count": 1}, {"class": "fox", "count": 1, "position": ["left of", 0]}], "prompt": "a photo of a fox left of a barrel"}

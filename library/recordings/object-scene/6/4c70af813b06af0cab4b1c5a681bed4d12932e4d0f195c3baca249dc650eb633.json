@@ -1,0 +1,45 @@
+{
+ "case": "6",
+ "cost_usd": "0.0320774",
+ "data": {
+  "criteria": [
+   {
+    "failed_tiles": [],
+    "key": "objects",
+    "note": "Four lit pillar candles. Each one is clearly a candle, with a wick and a flame.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "count",
+    "note": "There are exactly four candles, each separate from the others.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "colour",
+    "note": "The candles are cream, ivory and peach, which are all natural wax colours. The flames look natural too. No colours are odd or swapped.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "position",
+    "note": "The prompt names no relation between objects. All four candles, including their flames, are fully inside the frame.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "clean",
+    "note": "The grey wall and surface are plain. There are no extra objects, people or text.",
+    "score": 1
+   }
+  ],
+  "notes": "The picture meets every criterion. It shows four distinct lit candles with sharp focus and soft, even light on a clean background. Small point: the warm candlelight works against the 'soft daylight' look a little, but no criterion scores lighting."
+ },
+ "feature": "evals.offline.judge",
+ "kind": "judge",
+ "model": "claude-opus-5-5",
+ "prompt_version": "v1",
+ "set": "object-scene",
+ "text": "{\"criteria\": [{\"key\": \"objects\", \"score\": 1, \"note\": \"Four lit pillar candles. Each one is clearly a candle, with a wick and a flame.\", \"failed_tiles\": []}, {\"key\": \"count\", \"score\": 1, \"note\": \"There are exactly four candles, each separate from the others.\", \"failed_tiles\": []}, {\"key\": \"colour\", \"score\": 1, \"note\": \"The candles are cream, ivory and peach, which are all natural wax colours. The flames look natural too. No colours are odd or swapped.\", \"failed_tiles\": []}, {\"key\": \"position\", \"score\": 1, \"note\": \"The prompt names no relation between objects. All four candles, including their flames, are fully inside the frame.\", \"failed_tiles\": []}, {\"key\": \"clean\", \"score\": 1, \"note\": \"The grey wall and surface are plain. There are no extra objects, people or text.\", \"failed_tiles\": []}], \"notes\": \"The picture meets every criterion. It shows four distinct lit candles with sharp focus and soft, even light on a clean background. Small point: the warm candlelight works against the 'soft daylight' look a little, but no criterion scores lighting.\"}"
+}

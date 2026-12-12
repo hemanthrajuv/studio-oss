@@ -11,6 +11,16 @@ benchmarks:
     adapter: tiny
     checked_on: "2026-12-11"
     checked_by: "st-lsweb (fixture)"
+  tiny-geneval:
+    name: "Tiny fixture benchmark in GenEval's format"
+    version: "bench/fixtures/tiny/geneval v1 (5 items, GenEval metadata: one per kind but colour attribution)"
+    source_url: "bench/fixtures/tiny/geneval/prompts/evaluation_metadata.jsonl"
+    licence: "AGPL-3.0-or-later (written for Studio's tests)"
+    scorer: "sha256 of the picture's bytes, first byte / 255 (deterministic; measures nothing)"
+    kind: image
+    adapter: tiny-geneval
+    checked_on: "2026-12-11"
+    checked_by: "st-lsweb (fixture)"
   unchecked:
     name: "Unchecked fixture entry"
     version: "v0"

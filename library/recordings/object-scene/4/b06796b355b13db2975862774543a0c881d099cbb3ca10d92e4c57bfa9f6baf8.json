@@ -1,0 +1,45 @@
+{
+ "case": "4",
+ "cost_usd": "0.0357102",
+ "data": {
+  "criteria": [
+   {
+    "failed_tiles": [],
+    "key": "objects",
+    "note": "There is a clearly recognisable portable manual typewriter with a paper sheet loaded, and a clearly recognisable yellow-green pear.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "count",
+    "note": "There is exactly one typewriter and exactly one pear. No duplicates.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "colour",
+    "note": "Both keep natural colours: the typewriter has a pale sage/cream body with dark grey keys, and the pear is yellow-green with a faint blush and a brown stem.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "position",
+    "note": "The prompt names no relation. Both objects are fully in frame and clearly apart, with the typewriter on the left and the pear on the right.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "clean",
+    "note": "The background is a plain wall and tabletop with no extra objects, people or readable text. The keycaps carry faint, illegible legend marks, which is a very minor issue.",
+    "score": 0.9
+   }
+  ],
+  "notes": "This is a strong match: a soft-daylight photograph with sharp focus and a minimal, uncluttered setting. The paper in the typewriter is blank and belongs to the object. The only small deduction is for faint marks on the keycaps."
+ },
+ "feature": "evals.offline.judge",
+ "kind": "judge",
+ "model": "claude-opus-5-5",
+ "prompt_version": "v1",
+ "set": "object-scene",
+ "text": "{\"criteria\": [{\"key\": \"objects\", \"score\": 1, \"note\": \"There is a clearly recognisable portable manual typewriter with a paper sheet loaded, and a clearly recognisable yellow-green pear.\", \"failed_tiles\": []}, {\"key\": \"count\", \"score\": 1, \"note\": \"There is exactly one typewriter and exactly one pear. No duplicates.\", \"failed_tiles\": []}, {\"key\": \"colour\", \"score\": 1, \"note\": \"Both keep natural colours: the typewriter has a pale sage/cream body with dark grey keys, and the pear is yellow-green with a faint blush and a brown stem.\", \"failed_tiles\": []}, {\"key\": \"position\", \"score\": 1, \"note\": \"The prompt names no relation. Both objects are fully in frame and clearly apart, with the typewriter on the left and the pear on the right.\", \"failed_tiles\": []}, {\"key\": \"clean\", \"score\": 0.9, \"note\": \"The background is a plain wall and tabletop with no extra objects, people or readable text. The keycaps carry faint, illegible legend marks, which is a very minor issue.\", \"failed_tiles\": []}], \"notes\": \"This is a strong match: a soft-daylight photograph with sharp focus and a minimal, uncluttered setting. The paper in the typewriter is blank and belongs to the object. The only small deduction is for faint marks on the keycaps.\"}"
+}

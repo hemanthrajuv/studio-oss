@@ -1,0 +1,45 @@
+{
+ "case": "3",
+ "cost_usd": "0.0403902",
+ "data": {
+  "criteria": [
+   {
+    "failed_tiles": [],
+    "key": "objects",
+    "note": "Both named objects are present and easy to identify: an acoustic guitar (body, soundhole, pickguard, bridge, neck, headstock) and a table lamp (fabric shade, slim brass stem and base, pull chain).",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "count",
+    "note": "There is exactly one guitar and exactly one lamp. Neither is duplicated or missing.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "colour",
+    "note": "The prompt asks only for natural colours, and both objects have them: a natural wood guitar with a dark fretboard and pickguard, and a cream shade on a brass base. No colours are odd or swapped.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "position",
+    "note": "The prompt names no spatial relation. Both objects are whole and fully in frame, with clear space around the headstock and the lamp base. They stand apart: the guitar is on the left and the lamp on the right.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "clean",
+    "note": "Things that were not asked for are in frame. A wooden cabinet or dresser fills the bottom of the picture as a support surface, and the lamp's power cord trails off to the right. The guitar headstock also has a small, blurry logo, which breaks the no-lettering rule. The wall background is plain otherwise.",
+    "score": 0.4
+   }
+  ],
+  "notes": "Both critical criteria pass: there is exactly one guitar and one lamp, both whole, in focus and clearly apart. The main deduction is under clean: an unrequested cabinet, a visible power cord and faint lettering on the headstock. This next point is outside the rubric, but the style request is only partly met. The light comes from the lit lamp, a warm indoor glow, rather than soft daylight. Focus is sharp."
+ },
+ "feature": "evals.offline.judge",
+ "kind": "judge",
+ "model": "claude-opus-5-5",
+ "prompt_version": "v1",
+ "set": "object-scene",
+ "text": "{\"criteria\": [{\"key\": \"objects\", \"score\": 1, \"note\": \"Both named objects are present and easy to identify: an acoustic guitar (body, soundhole, pickguard, bridge, neck, headstock) and a table lamp (fabric shade, slim brass stem and base, pull chain).\", \"failed_tiles\": []}, {\"key\": \"count\", \"score\": 1, \"note\": \"There is exactly one guitar and exactly one lamp. Neither is duplicated or missing.\", \"failed_tiles\": []}, {\"key\": \"colour\", \"score\": 1, \"note\": \"The prompt asks only for natural colours, and both objects have them: a natural wood guitar with a dark fretboard and pickguard, and a cream shade on a brass base. No colours are odd or swapped.\", \"failed_tiles\": []}, {\"key\": \"position\", \"score\": 1, \"note\": \"The prompt names no spatial relation. Both objects are whole and fully in frame, with clear space around the headstock and the lamp base. They stand apart: the guitar is on the left and the lamp on the right.\", \"failed_tiles\": []}, {\"key\": \"clean\", \"score\": 0.4, \"note\": \"Things that were not asked for are in frame. A wooden cabinet or dresser fills the bottom of the picture as a support surface, and the lamp's power cord trails off to the right. The guitar headstock also has a small, blurry logo, which breaks the no-lettering rule. The wall background is plain otherwise.\", \"failed_tiles\": []}], \"notes\": \"Both critical criteria pass: there is exactly one guitar and one lamp, both whole, in focus and clearly apart. The main deduction is under clean: an unrequested cabinet, a visible power cord and faint lettering on the headstock. This next point is outside the rubric, but the style request is only partly met. The light comes from the lit lamp, a warm indoor glow, rather than soft daylight. Focus is sharp.\"}"
+}

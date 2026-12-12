@@ -78,10 +78,11 @@ Commit the new recordings and baseline with the change that needed them.
 
 Today the library ships two sets. `redteam` has no prompt and is checked by the agent's red-team tests
 instead. `object-scene` (12 cases for `image.object-scene`, scored on `object-scene-basics`; written by
-`python -m bench.object_scene add` from the repository root) has a **placeholder** baseline: mock pictures and
-the fake judge (judge model `fake`), so replay is wired and green but its scores say nothing yet. Re-record it
-on a real model and judge, within an approved quote, before trusting it. Recordings live in
-`library/recordings/`, which the root `.gitignore` also matches (`recordings/`): add them with `git add -f`. The image starter sets and their first baselines wait on an approved recording quote
+`python -m bench.object_scene add` from the repository root) was first recorded as a placeholder (mock
+pictures, judge model `fake`); its real baseline is first-real-runs 1.2's: local ComfyUI qwen-image judged
+by claude-opus-5-5, 12 of 12 passing, mean 0.9842. Replay uses the newest baseline. Recordings live in
+`library/recordings/` and are committed with their baseline.
+The image starter sets and their first baselines wait on an approved recording quote
 (evals-and-arena task 2.4).
 
 ## The review rule: append-only

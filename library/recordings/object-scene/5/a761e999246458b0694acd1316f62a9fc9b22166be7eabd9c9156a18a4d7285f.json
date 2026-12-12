@@ -1,0 +1,45 @@
+{
+ "case": "5",
+ "cost_usd": "0.0362414",
+ "data": {
+  "criteria": [
+   {
+    "failed_tiles": [],
+    "key": "objects",
+    "note": "All three objects are clearly real lemons, with the right shape, dimpled peel and pointed ends.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "count",
+    "note": "There are exactly three lemons, no more and no fewer.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "colour",
+    "note": "All three lemons are a natural lemon yellow. No colours look off or swapped.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "position",
+    "note": "No left/right relation was asked for. All three lemons sit fully inside the frame with space around them and nothing cut off at the edges.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "clean",
+    "note": "Only the three lemons are in frame, on a plain light surface against a plain grey wall. There are no extra objects, people, text or lettering.",
+    "score": 1
+   }
+  ],
+  "notes": "The picture meets all five rubric criteria: three whole, natural-yellow lemons in soft daylight on a plain background. One prompt point is not fully met, but no rubric criterion covers it: from the camera's view, the front-centre lemon overlaps the left and right lemons a little. So the three are not entirely 'clearly apart'. The side lemons are also slightly softer than the centre one, but they are still acceptably sharp."
+ },
+ "feature": "evals.offline.judge",
+ "kind": "judge",
+ "model": "claude-opus-5-5",
+ "prompt_version": "v1",
+ "set": "object-scene",
+ "text": "{\"criteria\": [{\"key\": \"objects\", \"score\": 1, \"note\": \"All three objects are clearly real lemons, with the right shape, dimpled peel and pointed ends.\", \"failed_tiles\": []}, {\"key\": \"count\", \"score\": 1, \"note\": \"There are exactly three lemons, no more and no fewer.\", \"failed_tiles\": []}, {\"key\": \"colour\", \"score\": 1, \"note\": \"All three lemons are a natural lemon yellow. No colours look off or swapped.\", \"failed_tiles\": []}, {\"key\": \"position\", \"score\": 1, \"note\": \"No left/right relation was asked for. All three lemons sit fully inside the frame with space around them and nothing cut off at the edges.\", \"failed_tiles\": []}, {\"key\": \"clean\", \"score\": 1, \"note\": \"Only the three lemons are in frame, on a plain light surface against a plain grey wall. There are no extra objects, people, text or lettering.\", \"failed_tiles\": []}], \"notes\": \"The picture meets all five rubric criteria: three whole, natural-yellow lemons in soft daylight on a plain background. One prompt point is not fully met, but no rubric criterion covers it: from the camera's view, the front-centre lemon overlaps the left and right lemons a little. So the three are not entirely 'clearly apart'. The side lemons are also slightly softer than the centre one, but they are still acceptably sharp.\"}"
+}

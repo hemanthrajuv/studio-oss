@@ -12,7 +12,7 @@
 name: studio
 
 x-images:
-  api: &api-image ${STUDIO_IMAGE_PREFIX:-ghcr.io/studio-org}/studio-api:${STUDIO_VERSION:?set STUDIO_VERSION in deploy/.env.prod}
+  api: &api-image ${STUDIO_IMAGE_PREFIX:-ghcr.io/hemanthrajuv}/studio-api:${STUDIO_VERSION:?set STUDIO_VERSION in deploy/.env.prod}
 
 x-api-env: &api-env
   STUDIO_ENV: prod
@@ -119,7 +119,7 @@ services:
   # Blender blocking renders: no network, separate uids, memory and process caps (docs/blender-sandbox.md).
   # Needs no host changes; AppArmor and user namespaces are optional hardening (docs/self-hosting/compose.md).
   blender-sandbox:
-    image: ${STUDIO_IMAGE_PREFIX:-ghcr.io/studio-org}/studio-blender-sandbox:${STUDIO_VERSION}
+    image: ${STUDIO_IMAGE_PREFIX:-ghcr.io/hemanthrajuv}/studio-blender-sandbox:${STUDIO_VERSION}
     restart: unless-stopped
     user: "0:0"
     group_add: ["10200"]
@@ -139,7 +139,7 @@ services:
       - blocking-jobs:/jobs
 
   web:
-    image: ${STUDIO_IMAGE_PREFIX:-ghcr.io/studio-org}/studio-web:${STUDIO_VERSION}
+    image: ${STUDIO_IMAGE_PREFIX:-ghcr.io/hemanthrajuv}/studio-web:${STUDIO_VERSION}
     restart: unless-stopped
     environment:
       # OpenTelemetry for the web server: off while empty (docs/self-hosting/observability.md)

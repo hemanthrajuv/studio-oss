@@ -7,7 +7,7 @@
 # UPGRADE_TO=<tag> then upgrades to a release with a new migration; FAILING_TO=<tag> to one whose migration
 # fails, and checks the old API keeps serving.
 set -euo pipefail
-PREFIX=${1:?image prefix, e.g. ghcr.io/studio-org}
+PREFIX=${1:?image prefix, e.g. ghcr.io/hemanthrajuv}
 VERSION=${2:?version tag}
 PROJECT=${3:-studio-smoke}
 PORT=${4:-3490}

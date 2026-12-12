@@ -1,0 +1,45 @@
+{
+ "case": "8",
+ "cost_usd": "0.047741599999999995",
+ "data": {
+  "criteria": [
+   {
+    "failed_tiles": [],
+    "key": "objects",
+    "note": "Clearly a bucket: tapered body, rolled rim, ribbed bands and a bail handle. The left handle mount has an odd flap shape, but it doesn't change what the object reads as.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "count",
+    "note": "There is exactly one bucket and no other buckets anywhere in the frame.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "colour",
+    "note": "The whole bucket, handle included, is an even light pink.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "position",
+    "note": "No relation was named. The whole bucket is in frame, from the top of the handle to the base, with margin on every side.",
+    "score": 1
+   },
+   {
+    "failed_tiles": [],
+    "key": "clean",
+    "note": "Nothing else is in frame: a plain grey wall, a white surface and soft daylight shadows. There are no other objects, people, text or lettering.",
+    "score": 1
+   }
+  ],
+  "notes": "Picture 1 meets every criterion. It shows one pink bucket, whole and sharply focused, in soft daylight against a plain background. The only flaw is a slightly odd handle mount on the left, which does not affect any score."
+ },
+ "feature": "evals.offline.judge",
+ "kind": "judge",
+ "model": "claude-opus-5-5",
+ "prompt_version": "v1",
+ "set": "object-scene",
+ "text": "{\"criteria\": [{\"key\": \"objects\", \"score\": 1, \"note\": \"Clearly a bucket: tapered body, rolled rim, ribbed bands and a bail handle. The left handle mount has an odd flap shape, but it doesn't change what the object reads as.\", \"failed_tiles\": []}, {\"key\": \"count\", \"score\": 1, \"note\": \"There is exactly one bucket and no other buckets anywhere in the frame.\", \"failed_tiles\": []}, {\"key\": \"colour\", \"score\": 1, \"note\": \"The whole bucket, handle included, is an even light pink.\", \"failed_tiles\": []}, {\"key\": \"position\", \"score\": 1, \"note\": \"No relation was named. The whole bucket is in frame, from the top of the handle to the base, with margin on every side.\", \"failed_tiles\": []}, {\"key\": \"clean\", \"score\": 1, \"note\": \"Nothing else is in frame: a plain grey wall, a white surface and soft daylight shadows. There are no other objects, people, text or lettering.\", \"failed_tiles\": []}], \"notes\": \"Picture 1 meets every criterion. It shows one pink bucket, whole and sharply focused, in soft daylight against a plain background. The only flaw is a slightly odd handle mount on the left, which does not affect any score.\"}"
+}
